@@ -4,7 +4,6 @@ using Tanks.Client.Rendering;
 using Tanks.Shared.Entities;
 using Tanks.Shared.Entities.Health;
 using Tanks.Shared.Teams;
-using Unity.Mathematics;
 using UnityEngine;
 
 namespace Tanks.UI.Gameplay.PlayerNames
@@ -69,34 +68,14 @@ namespace Tanks.UI.Gameplay.PlayerNames
                 }
 
                 entry.IsVisible = false;
-                if (camera == null) continue;
 
-                IEntityRenderer renderer = entity.Require<IEntityRenderer>();
-                if (renderer == null) continue;
-
-                int visibleSpriteCount = 0;
-
-                foreach (SpriteRenderer sprite in renderer.GetAllSpriteRenderers())
+                if (TankOverlayProjection.TryProject(
+                    entity, camera, out Vector2 position) == false)
                 {
-                    if (sprite.enabled) visibleSpriteCount++;
+                    continue;
                 }
 
-                if (visibleSpriteCount == 0) continue;
-
-                float2 position = entity.Transform.WorldPosition;
-                float2 viewport = camera.WorldToRenderedViewportPoint(position);
-                if (IsOnScreen(viewport) == false) continue;
-
-                position.y += entity.Size.y * 0.5f;
-                viewport = camera.WorldToRenderedViewportPoint(position);
-
-                if (IsOnScreen(viewport) == false) continue;
-                Rect rect = camera.ViewportRect;
-
-                entry.ScreenPosition = new Vector2(
-                    rect.x + viewport.x * rect.width,
-                    1 - (rect.y + viewport.y * rect.height));
-
+                entry.ScreenPosition = position;
                 entry.DisplayName = state.DisplayName;
                 entry.IsVisible = true;
             }
@@ -108,12 +87,6 @@ namespace Tanks.UI.Gameplay.PlayerNames
             }
 
             foreach (IEntityBehaviour entity in _removed) _entries.Remove(entity);
-        }
-
-        private static bool IsOnScreen(float2 position)
-        {
-            return math.all(math.isfinite(position)) &&
-                math.all(position >= 0) && math.all(position <= 1);
         }
     }
 }

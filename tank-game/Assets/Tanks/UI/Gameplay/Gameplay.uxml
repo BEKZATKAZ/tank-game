@@ -3,6 +3,10 @@
     <Style src="project://database/Assets/Tanks/UI/PlayerNames.uss?fileID=7433441132597879392&amp;guid=d709c0e2e2f94a7b81703dd81f41caf6&amp;type=3#PlayerNames"/>
     <Style src="project://database/Assets/Tanks/UI/Gameplay/Gameplay.uss?fileID=7433441132597879392&amp;guid=bb33b2d21da019b438ce1d0ab390cff8&amp;type=3#Gameplay"/>
     <ui:VisualElement name="PlayerNames" picking-mode="Ignore" class="player-names"/>
+    <ui:VisualElement name="PlayerAmmo" picking-mode="Ignore" class="player-ammo-overlay">
+        <ui:Label name="PlayerAmmoName" picking-mode="Ignore" enable-rich-text="false" class="player-name player-ammo-name"/>
+        <ui:VisualElement name="PlayerAmmoSlots" picking-mode="Ignore" class="player-ammo"/>
+    </ui:VisualElement>
     <ui:Label text="GO!" name="StartText" class="start-counter" style="display: none;"/>
     <ui:VisualElement name="EliminatedContainer" class="eliminated" style="display: none;">
         <ui:Label name="EliminatedText" focusable="true" class="eliminated-title">
@@ -24,7 +28,6 @@
     </ui:VisualElement>
     <ui:VisualElement name="PlayerHealth" class="player-stats">
         <ui:VisualElement name="PlayerTank" class="player-stats__tank" style="-unity-material: url(&quot;project://database/Assets/Tanks/Shaders/TankHP.shadergraph?fileID=-876546973899608171&amp;guid=30d36fd8c31436746931c48cd0dac5af&amp;type=3#TankHP&quot;);"/>
-        <ui:VisualElement name="PlayerAmmo" picking-mode="Ignore" class="player-ammo"/>
         <ui:VisualElement name="PlayerEffects" picking-mode="Ignore" class="player-effects"/>
     </ui:VisualElement>
     <ui:VisualElement name="PlayerStats" class="stats">

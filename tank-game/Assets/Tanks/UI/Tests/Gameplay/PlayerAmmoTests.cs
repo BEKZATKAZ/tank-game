@@ -1,6 +1,7 @@
 using NSubstitute;
 using NUnit.Framework;
 using Tanks.Client.Entities;
+using Tanks.Client.Rendering;
 using Tanks.Shared.Entities;
 using Tanks.Shared.Weapons;
 using Tanks.Shared.Weapons.Data;
@@ -26,7 +27,9 @@ namespace Tanks.UI.Tests.Gameplay
 
             SetAmmo(_weaponHolder, new FixedAmmo(5));
 
-            return new PlayerAmmoViewModel(_clientEntityService);
+            ICameraMainService camera = Substitute.For<ICameraMainService>();
+
+            return new PlayerAmmoViewModel(_clientEntityService, camera);
         }
 
         [Test]
