@@ -47,7 +47,7 @@ namespace Tanks.Server.Tests.Items.Behaviours
 
             _entityService.GetAllEntities().Returns(entities);
 
-            Behaviour.OnPickup(MockOwner);
+            Behaviour.OnPickup();
             uint expectedDamage = (uint)Config.GetStat("damage").Value;
 
             _damageService.Received(1).Damage(
@@ -69,7 +69,7 @@ namespace Tanks.Server.Tests.Items.Behaviours
                 .Returns(new HealthState(remainingHealth, 100));
 
             _entityService.GetAllEntities().Returns(new IEntityBehaviour[] { entity });
-            Behaviour.OnPickup(MockOwner);
+            Behaviour.OnPickup();
 
             uint expectedDamage = (uint)remainingHealth - 1;
 
@@ -88,7 +88,7 @@ namespace Tanks.Server.Tests.Items.Behaviours
                 .Returns(new HealthState(1, 100));
 
             _entityService.GetAllEntities().Returns(new IEntityBehaviour[] { entity });
-            Behaviour.OnPickup(MockOwner);
+            Behaviour.OnPickup();
 
             _damageService.DidNotReceiveWithAnyArgs().Damage(
                 default, default, default, default, default);

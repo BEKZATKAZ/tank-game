@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using NSubstitute;
 using NUnit.Framework;
 using Tanks.Audio;
@@ -25,10 +26,22 @@ namespace Tanks.UI.Tests.Gameplay
             _items.Clear();
 
             _player.IsValid.Returns(true);
-            _player.GetBehaviour<IItemOwnerBehaviour>().Items.Returns(_items);
+            StubInventory(_player, _items);
             _entities.GetPossessedEntity().Returns(_player);
 
             return new EffectsViewModel(_entities, _audio);
+        }
+
+        private static void StubInventory(
+            IEntityBehaviour player,
+            List<ItemIdentifier> items)
+        {
+            IItemOwnerBehaviour owner = player.GetBehaviour<IItemOwnerBehaviour>();
+
+            ItemIdentifier retrofier = new ItemIdentifier("retrofier");
+
+            owner.GetInstanceCountOf(retrofier)
+                .Returns(_ => items.Count(id => id == retrofier));
         }
 
         [Test]
@@ -93,7 +106,7 @@ namespace Tanks.UI.Tests.Gameplay
             List<float> updates = new();
 
             next.IsValid.Returns(true);
-            next.GetBehaviour<IItemOwnerBehaviour>().Items.Returns(nextItems);
+            StubInventory(next, nextItems);
             if (ownsItem) nextItems.Add(new ItemIdentifier("retrofier"));
             _items.Add(new ItemIdentifier("retrofier"));
             ViewModel.Tick();

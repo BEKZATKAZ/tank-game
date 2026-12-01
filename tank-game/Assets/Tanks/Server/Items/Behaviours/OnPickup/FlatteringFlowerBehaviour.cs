@@ -1,7 +1,6 @@
 using Tanks.Shared.Effects;
 using Tanks.Shared.Entities;
 using Tanks.Shared.Entities.Health;
-using Tanks.Shared.Items;
 using Tanks.Shared.Items.Behaviours;
 using Tanks.Shared.Teams;
 
@@ -14,7 +13,7 @@ namespace Tanks.Server.Items.Behaviours.OnPickup
 
         private readonly IEntityService _entities;
 
-        public override void OnPickup(IItemOwnerBehaviour owner)
+        public override void OnPickup()
         {
             float duration = Config.GetStat("duration").Value;
             string producer = Config.Identifier.ToString();
@@ -30,7 +29,8 @@ namespace Tanks.Server.Items.Behaviours.OnPickup
                 IEffectOwnerBehaviour effectOwner = entity
                     .GetBehaviour<IEffectOwnerBehaviour>();
 
-                effectOwner.ApplyEffect(EffectType.Healing, duration, producer, owner.Entity);
+                effectOwner.ApplyEffect(
+                    EffectType.Healing, duration, producer, Owner.Entity);
             }
         }
     }

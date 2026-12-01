@@ -9,7 +9,6 @@ using Tanks.Shared.Items.Data;
 using Tanks.Shared.Stats;
 using Tanks.Shared.Tests.Items;
 using UnityEngine;
-using EntityId = Tanks.Shared.Entities.EntityId;
 
 namespace Tanks.Server.Tests.Items.Behaviours
 {
@@ -58,7 +57,7 @@ namespace Tanks.Server.Tests.Items.Behaviours
         {
             for (int i = 0; i < 100; i++)
             {
-                Behaviour.OnPickup(MockOwner);
+                PickUpCopy();
 
                 var boost = _added[i * 2];
                 var penalty = _added[i * 2 + 1];
@@ -74,7 +73,7 @@ namespace Tanks.Server.Tests.Items.Behaviours
         [Test]
         public void Pickup_AllStatsUseConfiguredValuesAndTypes()
         {
-            for (int i = 0; i < 100; i++) Behaviour.OnPickup(MockOwner);
+            for (int i = 0; i < 100; i++) PickUpCopy();
 
             foreach (StatType type in Enum.GetValues(typeof(StatType)))
             {
@@ -111,7 +110,7 @@ namespace Tanks.Server.Tests.Items.Behaviours
                 Type = ItemStatType.Flat
             });
 
-            Behaviour.OnPickup(MockOwner);
+            Behaviour.OnPickup();
 
             Assert.That(_added.Select(x => x.Value), Is.EqualTo(new float[] { 123, -77 }));
             Assert.That(_added.All(x => x.ValueType == StatValueType.Flat), Is.True);
@@ -124,7 +123,7 @@ namespace Tanks.Server.Tests.Items.Behaviours
 
             for (int i = 0; i < 500; i++)
             {
-                Behaviour.OnPickup(MockOwner);
+                PickUpCopy();
                 pairs.Add((_added[i * 2].Type, _added[i * 2 + 1].Type));
             }
 
@@ -134,9 +133,9 @@ namespace Tanks.Server.Tests.Items.Behaviours
         [Test]
         public void Pickup_Repeated_AddsModifiersWithoutReplacingPreviousOnes()
         {
-            Behaviour.OnPickup(MockOwner);
-            Behaviour.OnPickup(MockOwner);
-            Behaviour.OnPickup(MockOwner);
+            Behaviour.OnPickup();
+            PickUpCopy();
+            PickUpCopy();
 
             Assert.That(_added.Count, Is.EqualTo(6));
             _stats.DidNotReceiveWithAnyArgs().RemoveStat(default);
@@ -147,13 +146,14 @@ namespace Tanks.Server.Tests.Items.Behaviours
         public void Destroy_RemovesOnlyThisOwnersMutationsAndIsIdempotent()
         {
             IItemOwnerBehaviour other = Substitute.For<IItemOwnerBehaviour>();
-            other.Entity.Id.Returns(new EntityId(2));
-            Behaviour.OnPickup(MockOwner);
-            Behaviour.OnPickup(MockOwner);
-            Behaviour.OnPickup(other);
+            Behaviour.OnPickup();
+            DNAReconstructionBehaviour second = PickUpCopy();
+            DNAReconstructionBehaviour otherCopy = CreateInitializedBehaviour(other);
 
-            Behaviour.OnDestroy(MockOwner);
-            Behaviour.OnDestroy(MockOwner);
+            otherCopy.OnPickup();
+            second.OnDestroy();
+            Behaviour.OnDestroy();
+            Behaviour.OnDestroy();
 
             foreach (var stat in _added) _stats.Received(1).RemoveStat(stat.Id);
             other.GetBehaviour<IStatOwnerBehaviour>().DidNotReceiveWithAnyArgs().RemoveStat(default);
@@ -163,12 +163,12 @@ namespace Tanks.Server.Tests.Items.Behaviours
         [Test]
         public void Destroy_ThenPickup_StartsFresh()
         {
-            Behaviour.OnPickup(MockOwner);
-            Behaviour.OnDestroy(MockOwner);
+            Behaviour.OnPickup();
+            Behaviour.OnDestroy();
             _stats.ClearReceivedCalls();
 
-            Behaviour.OnPickup(MockOwner);
-            Behaviour.OnDestroy(MockOwner);
+            DNAReconstructionBehaviour second = PickUpCopy();
+            second.OnDestroy();
 
             _stats.DidNotReceive().RemoveStat(_added[0].Id);
             _stats.DidNotReceive().RemoveStat(_added[1].Id);
@@ -181,8 +181,8 @@ namespace Tanks.Server.Tests.Items.Behaviours
         {
             MockOwner.GetBehaviour<IStatOwnerBehaviour>().Returns((IStatOwnerBehaviour)null);
 
-            Assert.DoesNotThrow(() => Behaviour.OnPickup(MockOwner));
-            Assert.DoesNotThrow(() => Behaviour.OnDestroy(MockOwner));
+            Assert.DoesNotThrow(() => Behaviour.OnPickup());
+            Assert.DoesNotThrow(() => Behaviour.OnDestroy());
             Assert.That(_added, Is.Empty);
         }
 
@@ -199,9 +199,9 @@ namespace Tanks.Server.Tests.Items.Behaviours
                 MockOwner.GetBehaviour<IStatOwnerBehaviour>().Returns(stats);
 
                 UnityEngine.Random.InitState(42);
-                Behaviour.OnPickup(MockOwner);
+                Behaviour.OnPickup();
                 UnityEngine.Random.InitState(42);
-                Behaviour.OnPickup(MockOwner);
+                PickUpCopy();
 
                 UnityEngine.Random.InitState(42);
                 int boostIndex = UnityEngine.Random.Range(0, 5);
@@ -254,7 +254,7 @@ namespace Tanks.Server.Tests.Items.Behaviours
                 for (int i = 0; i < 3; i++)
                 {
                     UnityEngine.Random.InitState(42);
-                    Behaviour.OnPickup(MockOwner);
+                    PickUpCopy();
                 }
 
                 UnityEngine.Random.InitState(42);

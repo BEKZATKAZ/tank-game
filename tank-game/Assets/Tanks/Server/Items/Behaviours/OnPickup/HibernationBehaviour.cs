@@ -1,8 +1,6 @@
-using System;
-using System.Collections.Generic;
+using System.Linq;
 using Tanks.Shared.Effects;
 using Tanks.Shared.Entities.Health;
-using Tanks.Shared.Items;
 using Tanks.Shared.Items.Behaviours;
 
 namespace Tanks.Server.Items.Behaviours.OnPickup
@@ -10,74 +8,64 @@ namespace Tanks.Server.Items.Behaviours.OnPickup
     [ItemBehaviour("hibernation")]
     public sealed class HibernationBehaviour : ItemBehaviourBase
     {
-        private sealed class PlayerEntry
-        {
-            public IEffectOwnerBehaviour Effects;
-            public Action<EffectType, EffectEndReason> Handler;
-            public Action<EffectId, EffectType, EffectEndReason> EntryHandler;
-            public EffectId Id;
-            public bool Pending;
-        }
-
         public HibernationBehaviour(IDamageService damage) => _damage = damage;
 
         private readonly IDamageService _damage;
-        private readonly Dictionary<IItemOwnerBehaviour, PlayerEntry> _entries = new();
-        public override bool OncePerOwner => true;
+        private IEffectOwnerBehaviour _effects;
+        private EffectId _effectId;
+        private bool _pending;
 
-        public override void OnPickup(IItemOwnerBehaviour owner)
+        public override void OnPickup()
         {
-            if (_entries.TryGetValue(owner, out PlayerEntry entry) == false)
-            {
-                entry = new PlayerEntry
-                {
-                    Effects = owner.Entity.GetBehaviour<IEffectOwnerBehaviour>()
-                };
+            _effects = Owner.Entity.GetBehaviour<IEffectOwnerBehaviour>();
+            if (_effects is null) return;
 
-                if (entry.Effects == null) return;
-
-                PlayerEntry captured = entry;
-                entry.Handler = (type, reason) => OnEffectEnded(owner, captured, type, reason);
-                entry.EntryHandler = (id, type, reason) =>
-                {
-                    if (id.Equals(captured.Id) && reason != EffectEndReason.Expired)
-                    {
-                        captured.Pending = false;
-                    }
-                };
-
-                entry.Effects.Ended += entry.Handler;
-                entry.Effects.EntryEnded += entry.EntryHandler;
-                _entries.Add(owner, entry);
-            }
-
-            entry.Pending = true;
-            entry.Id = entry.Effects.ApplyEffect(
+            _effectId = _effects.ApplyEffect(
                 EffectType.Frozen, Config.GetStat("duration").Value,
-                Config.Identifier.ToString(), owner.Entity, restart: true);
+                Config.Identifier.ToString(), Owner.Entity, restart: true);
+
+            _pending = true;
+            _effects.Ended += OnEffectEnded;
+            _effects.EntryEnded += OnEntryEnded;
         }
 
-        private void OnEffectEnded(
-            IItemOwnerBehaviour owner, PlayerEntry entry, EffectType type, EffectEndReason reason)
+        private void OnEntryEnded(
+            EffectId id,
+            EffectType type,
+            EffectEndReason reason)
         {
-            if (type != EffectType.Frozen || entry.Pending == false) return;
-
-            entry.Pending = false;
-
-            if (reason != EffectEndReason.Expired) return;
-
-            HealthState state = owner.Entity.GetBehaviour<IHealthBehaviour>().ServerState.Value;
-            if (state.Current <= 0) return;
-
-            _damage.Heal(state.Max, owner.Entity);
+            if (id.Equals(_effectId) && reason != EffectEndReason.Expired)
+            {
+                Unsubscribe();
+            }
         }
 
-        public override void OnDestroy(IItemOwnerBehaviour owner)
+        private void OnEffectEnded(EffectType type, EffectEndReason reason)
         {
-            if (_entries.Remove(owner, out PlayerEntry entry) == false) return;
+            if (type != EffectType.Frozen || _pending == false) return;
 
-            entry.Effects.Ended -= entry.Handler;
-            entry.Effects.EntryEnded -= entry.EntryHandler;
+            HibernationBehaviour latest = Owner.GetAllBehaviours()
+                .OfType<HibernationBehaviour>().LastOrDefault(copy => copy._pending);
+
+            Unsubscribe();
+
+            if (reason != EffectEndReason.Expired || latest != this) return;
+
+            IHealthBehaviour health = Owner.Entity.GetBehaviour<IHealthBehaviour>();
+            HealthState state = health.ServerState.Value;
+
+            if (state.Current > 0) _damage.Heal(state.Max, Owner.Entity);
+        }
+
+        public override void OnDestroy() => Unsubscribe();
+
+        private void Unsubscribe()
+        {
+            if (_pending == false) return;
+
+            _pending = false;
+            _effects.Ended -= OnEffectEnded;
+            _effects.EntryEnded -= OnEntryEnded;
         }
     }
 }

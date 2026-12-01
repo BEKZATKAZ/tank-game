@@ -1,3 +1,4 @@
+using System.Linq;
 using NSubstitute;
 using NUnit.Framework;
 using Tanks.Server.Items.Behaviours.OnPickup;
@@ -17,14 +18,12 @@ namespace Tanks.Server.Tests.Items.Behaviours
 
         protected override void InitializeConfig() => AddItemStat("duration", new ItemStat { Value = 5 });
 
-        protected override HibernationBehaviour CreateBehaviour()
-        {
-            _damage = Substitute.For<IDamageService>();
-            return new HibernationBehaviour(_damage);
-        }
+        protected override HibernationBehaviour CreateBehaviour() =>
+            new HibernationBehaviour(_damage);
 
         public override void Setup()
         {
+            _damage = Substitute.For<IDamageService>();
             base.Setup();
             _effects = new GameObject().AddComponent<EffectOwnerBehaviour>();
             MockOwner.Entity.GetBehaviour<IEffectOwnerBehaviour>().Returns(_effects);
@@ -35,14 +34,14 @@ namespace Tanks.Server.Tests.Items.Behaviours
         [TearDown]
         public void TearDown()
         {
-            Behaviour.OnDestroy(MockOwner);
+            Behaviour.OnDestroy();
             Object.DestroyImmediate(_effects.gameObject);
         }
 
         [Test]
         public void NaturalExpiry_FullyHealsOnce()
         {
-            Behaviour.OnPickup(MockOwner);
+            Behaviour.OnPickup();
             _effects.OnTick(4, 1);
             _damage.DidNotReceiveWithAnyArgs().Heal(default, default);
 
@@ -55,7 +54,7 @@ namespace Tanks.Server.Tests.Items.Behaviours
         [Test]
         public void BurningThawsEarly_CancelsHealingPermanently()
         {
-            Behaviour.OnPickup(MockOwner);
+            Behaviour.OnPickup();
             _effects.OnTick(2, 1);
             _effects.AddEffect(EffectType.Burning, 1);
             _effects.AddEffect(EffectType.Frozen, 1);
@@ -67,14 +66,20 @@ namespace Tanks.Server.Tests.Items.Behaviours
         [Test]
         public void RepeatPickup_RestartsFreezeAndHealingTimer()
         {
-            Behaviour.OnPickup(MockOwner);
+            Behaviour.OnPickup();
+            EffectId id = _effects.Entries.Keys.Single();
+
             _effects.OnTick(3, 1);
-            Behaviour.OnPickup(MockOwner);
+            HibernationBehaviour second = PickUpCopy();
+
+            Assert.That(_effects.Entries.Keys, Is.EqualTo(new[] { id }));
+
             _effects.OnTick(5, 1);
 
             _damage.DidNotReceiveWithAnyArgs().Heal(default, default);
 
             _effects.OnTick(8, 1);
+            second.OnDestroy();
 
             _damage.Received(1).Heal(100, MockOwner.Entity);
         }
@@ -83,7 +88,7 @@ namespace Tanks.Server.Tests.Items.Behaviours
         public void Pickup_DoesNotRequireOwnerServerFlag()
         {
             MockOwner.IsServer.Returns(false);
-            Behaviour.OnPickup(MockOwner);
+            Behaviour.OnPickup();
 
             Assert.That(_effects.Effects.ContainsKey(EffectType.Frozen), Is.True);
         }
@@ -92,7 +97,7 @@ namespace Tanks.Server.Tests.Items.Behaviours
         public void OtherFrozenId_RemainsIndependentAndDelaysHealingUntilThaw()
         {
             EffectId other = _effects.AddEffect(EffectType.Frozen, 10);
-            Behaviour.OnPickup(MockOwner);
+            Behaviour.OnPickup();
             _effects.OnTick(5, 1);
 
             Assert.That(_effects.HasEffect(other), Is.True);
@@ -108,7 +113,7 @@ namespace Tanks.Server.Tests.Items.Behaviours
         public void RemovingHibernationId_CancelsHealingEvenIfAnotherFreezeRemains()
         {
             EffectId other = _effects.AddEffect(EffectType.Frozen, 10);
-            Behaviour.OnPickup(MockOwner);
+            Behaviour.OnPickup();
             EffectId hibernation = default;
 
             foreach (EffectId id in _effects.Entries.Keys)

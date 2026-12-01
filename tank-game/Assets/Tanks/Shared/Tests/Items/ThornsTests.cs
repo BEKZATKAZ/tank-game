@@ -29,8 +29,7 @@ namespace Tanks.Shared.Tests.Items
         {
             IEntityBehaviour attacker = Substitute.For<IEntityBehaviour>();
 
-            Behaviour.OnHealthChanged(
-                MockOwner, attacker, new HealthState(oldHealth, 100), new HealthState(newHealth, 100));
+            Behaviour.OnHealthChanged(attacker, new HealthState(oldHealth, 100), new HealthState(newHealth, 100));
 
             _damageService.Received(1).Damage(expected, attacker, MockOwner.Entity, includeStats: false);
         }
@@ -41,7 +40,7 @@ namespace Tanks.Shared.Tests.Items
         {
             IEntityBehaviour attacker = Substitute.For<IEntityBehaviour>();
 
-            Behaviour.OnHealthChanged(MockOwner, attacker, new HealthState(50, 100), new HealthState(health, 100));
+            Behaviour.OnHealthChanged(attacker, new HealthState(50, 100), new HealthState(health, 100));
 
             _damageService.DidNotReceiveWithAnyArgs().Damage(default, default);
         }
@@ -52,7 +51,7 @@ namespace Tanks.Shared.Tests.Items
         {
             IEntityBehaviour attacker = selfDamage ? MockOwner.Entity : null;
 
-            Behaviour.OnHealthChanged(MockOwner, attacker, new HealthState(100, 100), new HealthState(80, 100));
+            Behaviour.OnHealthChanged(attacker, new HealthState(100, 100), new HealthState(80, 100));
 
             _damageService.DidNotReceiveWithAnyArgs().Damage(default, default);
         }

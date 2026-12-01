@@ -18,7 +18,7 @@ namespace Tanks.Shared.Tests.Items
         [TestCase(0, 0)]
         public void DealDamage_SelfDamage_ReducesByConfiguredPercentage(float damage, float expected)
         {
-            Behaviour.OnDealDamage(MockOwner.Entity, MockOwner, ref damage);
+            Behaviour.OnDealDamage(MockOwner.Entity, ref damage);
 
             Assert.That(damage, Is.EqualTo(expected).Within(0.001f));
         }
@@ -29,7 +29,7 @@ namespace Tanks.Shared.Tests.Items
             IEntityBehaviour target = Substitute.For<IEntityBehaviour>();
             float damage = 100;
 
-            Behaviour.OnDealDamage(target, MockOwner, ref damage);
+            Behaviour.OnDealDamage(target, ref damage);
 
             Assert.That(damage, Is.EqualTo(100));
         }

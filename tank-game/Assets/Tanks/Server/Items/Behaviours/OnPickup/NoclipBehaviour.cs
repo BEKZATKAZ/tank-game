@@ -1,9 +1,7 @@
-using System;
-using System.Collections.Generic;
+using System.Linq;
 using Tanks.Shared.Effects;
 using Tanks.Shared.Entities;
 using Tanks.Shared.Entities.Health;
-using Tanks.Shared.Items;
 using Tanks.Shared.Items.Behaviours;
 using Unity.Mathematics;
 using UnityEngine;
@@ -13,53 +11,44 @@ namespace Tanks.Server.Items.Behaviours.OnPickup
     [ItemBehaviour("noclip")]
     public sealed class NoclipBehaviour : ItemBehaviourBase
     {
-        private sealed class PlayerEntry
-        {
-            public IEffectOwnerBehaviour Effects;
-            public Action<EffectType, EffectEndReason> Handler;
-        }
-
         public NoclipBehaviour(IDamageService damage) => _damage = damage;
 
         private readonly IDamageService _damage;
-        private readonly Dictionary<IItemOwnerBehaviour, PlayerEntry> _entries = new();
-        private readonly Collider2D[] _wallBuffer = new Collider2D[1];
-        public override bool OncePerOwner => true;
+        private Collider2D[] _wallBuffer;
+        private IEffectOwnerBehaviour _effects;
+        private bool _handlesExpiry;
 
-        public override void OnPickup(IItemOwnerBehaviour owner)
+        public override void OnPickup()
         {
-            if (_entries.TryGetValue(owner, out PlayerEntry entry) == false)
-            {
-                entry = new PlayerEntry
-                {
-                    Effects = owner.Entity.GetBehaviour<IEffectOwnerBehaviour>()
-                };
+            _effects = Owner.Entity.GetBehaviour<IEffectOwnerBehaviour>();
+            if (_effects is null) return;
 
-                if (entry.Effects == null) return;
+            _handlesExpiry = Owner.GetAllBehaviours().OfType<NoclipBehaviour>()
+                .Any(copy => copy._handlesExpiry) == false;
 
-                entry.Handler = (type, reason) =>
-                {
-                    if (type != EffectType.Noclip || reason != EffectEndReason.Expired) return;
+            if (_handlesExpiry) _effects.Ended += OnEffectEnded;
 
-                    EliminateIfInsideWall(owner);
-                };
-
-                entry.Effects.Ended += entry.Handler;
-                _entries.Add(owner, entry);
-            }
-
-            entry.Effects.ApplyEffect(
-                EffectType.Noclip,
-                Config.GetStat("duration").Value,
-                Config.Identifier.ToString(), owner.Entity);
+            _effects.ApplyEffect(
+                EffectType.Noclip, Config.GetStat("duration").Value,
+                Config.Identifier.ToString(), Owner.Entity);
         }
 
-        private void EliminateIfInsideWall(IItemOwnerBehaviour owner)
+        private void OnEffectEnded(EffectType type, EffectEndReason reason)
         {
-            IEntityBehaviour entity = owner.Entity;
+            if (type == EffectType.Noclip && reason == EffectEndReason.Expired)
+            {
+                EliminateIfInsideWall();
+            }
+        }
+
+        private void EliminateIfInsideWall()
+        {
+            IEntityBehaviour entity = Owner.Entity;
 
             float2 size = math.max(
                 entity.Size * math.abs(entity.Transform.WorldScale), 0.001f) * 0.5f;
+
+            _wallBuffer ??= new Collider2D[1];
 
             int count = Physics2D.OverlapBox(
                 entity.Transform.WorldPosition, size, entity.Transform.WorldRotation.Degrees,
@@ -77,11 +66,12 @@ namespace Tanks.Server.Items.Behaviours.OnPickup
             if (health > 0) _damage.Damage((uint)health, entity, includeStats: false);
         }
 
-        public override void OnDestroy(IItemOwnerBehaviour owner)
+        public override void OnDestroy()
         {
-            if (_entries.Remove(owner, out PlayerEntry entry) == false) return;
+            if (_handlesExpiry == false) return;
 
-            entry.Effects.Ended -= entry.Handler;
+            _effects.Ended -= OnEffectEnded;
+            _handlesExpiry = false;
         }
     }
 }

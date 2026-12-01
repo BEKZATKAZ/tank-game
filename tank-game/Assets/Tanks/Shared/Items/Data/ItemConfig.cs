@@ -2,6 +2,7 @@ using NaughtyAttributes;
 using System;
 using System.Collections.Generic;
 using Tanks.Shared.Stats;
+using Tanks.Shared.Weapons.Data;
 using UnityEngine;
 
 namespace Tanks.Shared.Items.Data
@@ -32,6 +33,12 @@ namespace Tanks.Shared.Items.Data
             : StatValueType.Flat;
     }
 
+    [Serializable]
+    public struct ActiveItemConfig
+    {
+        public float CooldownSeconds;
+    }
+
     public interface IItemConfig
     {
         ItemIdentifier Identifier { get; }
@@ -39,41 +46,36 @@ namespace Tanks.Shared.Items.Data
 
         IReadOnlyDictionary<StatType, PlayerStat> PlayerStats { get; }
         IReadOnlyDictionary<string, ItemStat> ItemStats { get; }
-        IEnumerable<ItemActionConfigBase> OnPickUpActions { get; }
+
+        ItemCategory Category { get; }
+        IWeaponConfig WeaponConfig { get; }
+        ActiveItemConfig ActiveConfig { get; }
 
         ItemStat GetStat(string name);
     }
 
     [Serializable]
-    public sealed class ItemConfig : IItemConfig
+    public class ItemConfig : IItemConfig
     {
-        [ReadOnly]
-        [SerializeField]
-        private string _identifier;
+        [ReadOnly, SerializeField] private string _identifier;
+        [ReadOnly, SerializeField] private ItemTier _tier;
+        [ReadOnly, SerializeField] private Dictionary<StatType, PlayerStat> _playerStats;
+        [ReadOnly, SerializeField] private Dictionary<string, ItemStat> _itemStats;
 
-        [ReadOnly]
-        [SerializeField]
-        private ItemTier _tier;
-
-        [ReadOnly]
-        [SerializeField]
-        private ItemActionConfigBase[] _onPickUpActions;
-
-        [ReadOnly]
-        [SerializeField]
-        private Dictionary<StatType, PlayerStat> _playerStats;
-
-        [ReadOnly]
-        [SerializeField]
-        private Dictionary<string, ItemStat> _itemStats;
+        [ReadOnly, SerializeField] private ItemCategory _category;
+        [ReadOnly, SerializeField] private WeaponConfig _weaponConfig;
+        [ReadOnly, SerializeField] private ActiveItemConfig _activeConfig;
 
         public ItemIdentifier Identifier => new ItemIdentifier(_identifier);
         public ItemTier Tier => _tier;
 
         public IReadOnlyDictionary<StatType, PlayerStat> PlayerStats => _playerStats;
         public IReadOnlyDictionary<string, ItemStat> ItemStats => _itemStats;
-        public IEnumerable<ItemActionConfigBase> OnPickUpActions => _onPickUpActions;
-        
+
+        public ItemCategory Category => _category;
+        public IWeaponConfig WeaponConfig => _weaponConfig;
+        public ActiveItemConfig ActiveConfig => _activeConfig;
+
         public ItemStat GetStat(string name)
         {
             if (_itemStats.TryGetValue(name, out ItemStat stat)) return stat;
@@ -91,9 +93,12 @@ namespace Tanks.Shared.Items.Data
             _itemStats = stats;
         }
 
-        public void InitializeActionsFromEditor(ItemActionConfigBase[] onPickUp)
+        public void InitializeCategoryFromEditor(
+            ItemCategory category, WeaponConfig weaponConfig, ActiveItemConfig activeConfig)
         {
-            _onPickUpActions = onPickUp;
+            _category = category;
+            _weaponConfig = weaponConfig;
+            _activeConfig = activeConfig;
         }
 #endif
     }

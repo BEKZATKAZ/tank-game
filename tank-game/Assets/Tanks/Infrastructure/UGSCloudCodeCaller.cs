@@ -19,12 +19,11 @@ namespace Tanks.Infrastructure
             try
             {
                 string json = await RequestAsync(payload, functionName);
-                Debug.Log($"Module '{functionName}' returned: {json}");
                 return CloudCodeResponseDecoder.Decode<TResponse>(json);
             }
-            catch (Exception exception)
+            catch (Exception ex)
             {
-                Debug.LogError($"Module '{functionName}' failed: {exception.GetType().Name}");
+                Debug.LogError($"Module '{functionName}' failed: {ex}");
                 return Result.Failure<TResponse>("unknown");
             }
         }
@@ -36,12 +35,11 @@ namespace Tanks.Infrastructure
             try
             {
                 string json = await RequestAsync(payload, functionName);
-                Debug.Log($"Module '{functionName}' returned: {json}");
                 return CloudCodeResponseDecoder.Decode(json);
             }
-            catch (Exception exception)
+            catch (Exception ex)
             {
-                Debug.LogError($"Module '{functionName}' failed: {exception.GetType().Name}");
+                Debug.LogError($"Module '{functionName}' failed: {ex}");
                 return Result.Failure("unknown");
             }
         }

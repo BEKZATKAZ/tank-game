@@ -1,6 +1,4 @@
-using System.Linq;
 using Tanks.Shared.Entities.Health;
-using Tanks.Shared.Items;
 using Tanks.Shared.Items.Behaviours;
 using Tanks.Shared.Stats;
 
@@ -13,21 +11,17 @@ namespace Tanks.Server.Items.Behaviours.OnPickup
 
         private readonly IDamageService _damage;
 
-        public override void OnPickup(IItemOwnerBehaviour owner)
+        public override void OnPickup()
         {
-            int copies = owner.Items.Count(x => x == Config.Identifier);
+            int copies = Owner.GetInstanceCountOf(Config.Identifier);
 
             if (copies >= 3)
             {
-                int health = owner.Entity
-                    .GetBehaviour<IHealthBehaviour>().ServerState.Value.Current;
-
-                if (health > 0) _damage.Damage((uint)health, owner.Entity, includeStats: false);
-
+                _damage.Damage(uint.MaxValue, Owner.Entity, includeStats: false);
                 return;
             }
 
-            owner.Entity.GetBehaviour<IStatOwnerBehaviour>()?.AddStat(
+            Owner.Entity.GetBehaviour<IStatOwnerBehaviour>()?.AddStat(
                 copies == 1 ? StatType.Defense : StatType.Damage,
                 StatValueType.Flat, Config.GetStat(copies == 1 ? "first" : "second").Value);
         }

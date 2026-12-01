@@ -41,17 +41,6 @@ namespace Tanks.Shared.Tests.Entities
 
     public class DamageServiceTests
     {
-        private sealed class DamageBonus : ItemBehaviourBase
-        {
-            private readonly bool _oncePerOwner;
-
-            public DamageBonus(bool oncePerOwner) => _oncePerOwner = oncePerOwner;
-            public override bool OncePerOwner => _oncePerOwner;
-
-            public override void OnDealDamage(
-                IEntityBehaviour target, IItemOwnerBehaviour owner, ref float damage) => damage += 10;
-        }
-
         private TestDamageService _service;
         private IEntityBehaviour _target;
         private IStatOwnerBehaviour _targetStatOwner;
@@ -111,25 +100,26 @@ namespace Tanks.Shared.Tests.Entities
             }
         }
 
-        [TestCase(true, 120)]
-        [TestCase(false, 130)]
-        public void Damage_RespectsOncePerOwnerWithoutSkippingDistinctBehaviours(bool oncePerOwner, int expected)
+        [Test]
+        public void Damage_AppliesDistinctInstancesInPickupOrder()
         {
             IItemOwnerBehaviour owner = Substitute.For<IItemOwnerBehaviour>();
-            DamageBonus first = new(oncePerOwner);
-            DamageBonus second = new(oncePerOwner);
-            owner.GetAllBehaviours().Returns(new ItemBehaviourBase[] { first, first, second });
+            TestDamageModifier first = new TestDamageModifier(2, 0);
+            TestDamageModifier second = new TestDamageModifier(1, 10);
+            TestDamageModifier third = new TestDamageModifier(2, 0);
+
+            owner.GetAllBehaviours().Returns(new ItemBehaviourBase[]
+            {
+                first, second, third
+            });
+
             _from.GetBehaviour<IItemOwnerBehaviour>().Returns(owner);
             _from.GetBehaviour<IStatOwnerBehaviour>().Returns((IStatOwnerBehaviour)null);
             _target.GetBehaviour<IStatOwnerBehaviour>().Returns((IStatOwnerBehaviour)null);
 
             _service.Damage(100, _target, _from);
 
-            Assert.That(_service.FullAmount, Is.EqualTo(expected));
-
-            _service.Damage(100, _target, _from);
-
-            Assert.That(_service.FullAmount, Is.EqualTo(expected));
+            Assert.That(_service.FullAmount, Is.EqualTo((100 * 2 + 10) * 2));
         }
 
         private static float GetDiminishingReturns(float value, int diminishingBase)

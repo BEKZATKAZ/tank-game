@@ -15,10 +15,9 @@ namespace Tanks.Shared.Items.Behaviours.DamageBased
         private readonly IDamageService _damageService;
 
         public override void OnHealthChanged(
-            IItemOwnerBehaviour owner, IEntityBehaviour from,
-            HealthState oldState, HealthState newState)
+            IEntityBehaviour from, HealthState oldState, HealthState newState)
         {
-            if (from is null || from == owner.Entity) return;
+            if (from is null || from == Owner.Entity) return;
 
             float damage = oldState.Current - newState.Current;
             if (damage <= 0) return;
@@ -27,7 +26,7 @@ namespace Tanks.Shared.Items.Behaviours.DamageBased
             damage *= multiplier;
 
             uint reflected = (uint)math.ceil(damage);
-            _damageService.Damage(reflected, from, owner.Entity, includeStats: false);
+            _damageService.Damage(reflected, from, Owner.Entity, includeStats: false);
         }
     }
 }

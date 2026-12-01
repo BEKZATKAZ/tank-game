@@ -62,8 +62,10 @@ namespace Tanks.Editor.Items
                     editorConfig.PlayerStats,
                     editorConfig.ItemStats);
 
-                sharedConfig.InitializeActionsFromEditor(
-                    editorConfig.OnPickUpActions);
+                sharedConfig.InitializeCategoryFromEditor(
+                    editorConfig.Category,
+                    editorConfig.WeaponConfig,
+                    editorConfig.ActiveConfig);
 
                 clientConfig.InitializeFromEditor(
                     editorConfig.Identifier);

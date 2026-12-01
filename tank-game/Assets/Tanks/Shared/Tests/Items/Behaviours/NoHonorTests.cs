@@ -4,7 +4,6 @@ using NUnit.Framework;
 using Tanks.Shared.Entities;
 using Tanks.Shared.Entities.Health;
 using Tanks.Shared.Items;
-using Tanks.Shared.Items.Behaviours;
 using Tanks.Shared.Items.Behaviours.DamageBased;
 using Tanks.Shared.Items.Data;
 using Tanks.Shared.Stats;
@@ -25,8 +24,6 @@ namespace Tanks.Shared.Tests.Items.Behaviours
         {
             base.Setup();
 
-            ItemIdentifier id = Config.Identifier;
-            MockOwner.Items.Returns(new[] { id, id });
             MockOwner.Entity.Transform.WorldPosition.Returns(new float2(5, 20));
             _target = Substitute.For<IEntityBehaviour>();
             _target.Transform.WorldPosition.Returns(new float2(10, 20));
@@ -37,15 +34,15 @@ namespace Tanks.Shared.Tests.Items.Behaviours
                 new PlayerState(1, "target", new TeamId(1)));
         }
 
-        [TestCase(0, 170)]
-        [TestCase(44, 170)]
-        [TestCase(45, 170)]
-        [TestCase(-45, 170)]
-        [TestCase(46, 100)]
-        [TestCase(-46, 100)]
-        [TestCase(90, 100)]
-        [TestCase(180, 100)]
-        public void DealDamage_RearConeUsesAttackerPosition(float degrees, float expected)
+        [TestCase(0, true)]
+        [TestCase(44, true)]
+        [TestCase(45, true)]
+        [TestCase(-45, true)]
+        [TestCase(46, false)]
+        [TestCase(-46, false)]
+        [TestCase(90, false)]
+        [TestCase(180, false)]
+        public void DealDamage_RearConeUsesAttackerPosition(float degrees, bool receivesBonus)
         {
             float radians = math.radians(degrees);
             float2 direction = new float2(math.cos(radians), math.sin(radians));
@@ -53,6 +50,8 @@ namespace Tanks.Shared.Tests.Items.Behaviours
             MockOwner.Entity.Transform.WorldPosition.Returns(position);
 
             float damage = Hit(_target);
+
+            float expected = receivesBonus ? ApplyBonus(100) : 100;
 
             Assert.That(damage, Is.EqualTo(expected).Within(0.0001f));
         }
@@ -63,7 +62,7 @@ namespace Tanks.Shared.Tests.Items.Behaviours
             _target.Transform.Right.Returns(new float2(0, 1));
             MockOwner.Entity.Transform.WorldPosition.Returns(new float2(10, 15));
 
-            Assert.That(Hit(_target), Is.EqualTo(170).Within(0.0001f));
+            Assert.That(Hit(_target), Is.EqualTo(ApplyBonus(100)).Within(0.0001f));
 
             MockOwner.Entity.Transform.WorldPosition.Returns(new float2(10, 25));
 
@@ -71,7 +70,7 @@ namespace Tanks.Shared.Tests.Items.Behaviours
 
             _target.Transform.Right.Returns(new float2(0, -1));
 
-            Assert.That(Hit(_target), Is.EqualTo(170).Within(0.0001f));
+            Assert.That(Hit(_target), Is.EqualTo(ApplyBonus(100)).Within(0.0001f));
         }
 
         [Test]
@@ -114,14 +113,13 @@ namespace Tanks.Shared.Tests.Items.Behaviours
             Assert.That(Hit(_target, amount), Is.EqualTo(amount));
         }
 
-        [TestCase(1, 135)]
-        [TestCase(2, 170)]
-        [TestCase(3, 205)]
-        public void DealDamage_DamageServiceStacksCopiesAdditively(int copies, int expected)
+        [TestCase(1)]
+        [TestCase(2)]
+        [TestCase(3)]
+        public void DealDamage_DamageServiceCompoundsCopies(int copies)
         {
-            ItemIdentifier id = Config.Identifier;
-            MockOwner.Items.Returns(Enumerable.Repeat(id, copies).ToArray());
-            MockOwner.GetAllBehaviours().Returns(Enumerable.Repeat<ItemBehaviourBase>(Behaviour, copies));
+            for (int i = 1; i < copies; i++) PickUpCopy();
+
             MockOwner.Entity.GetBehaviour<IItemOwnerBehaviour>().Returns(MockOwner);
             MockOwner.Entity.GetBehaviour<IStatOwnerBehaviour>().Returns((IStatOwnerBehaviour)null);
             _target.GetBehaviour<IStatOwnerBehaviour>().Returns((IStatOwnerBehaviour)null);
@@ -130,16 +128,22 @@ namespace Tanks.Shared.Tests.Items.Behaviours
 
             service.Damage(100, _target, MockOwner.Entity);
 
-            Assert.That(service.FullAmount, Is.EqualTo(expected));
+            float expected = Enumerable.Range(0, copies)
+                .Aggregate(100f, (damage, _) => ApplyBonus(damage));
+
+            Assert.That(service.FullAmount, Is.EqualTo(math.ceil(expected)));
 
             service.Damage(100, _target, MockOwner.Entity, includeStats: false);
 
             Assert.That(service.FullAmount, Is.EqualTo(100));
         }
 
+        private float ApplyBonus(float damage) =>
+            damage + damage * Config.GetStat("increase").Value * 0.01f;
+
         private float Hit(IEntityBehaviour target, float damage = 100)
         {
-            Behaviour.OnDealDamage(target, MockOwner, ref damage);
+            Behaviour.OnDealDamage(target, ref damage);
             return damage;
         }
     }

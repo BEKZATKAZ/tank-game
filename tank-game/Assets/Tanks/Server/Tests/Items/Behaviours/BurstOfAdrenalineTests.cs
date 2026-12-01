@@ -1,14 +1,12 @@
 using NSubstitute;
 using NUnit.Framework;
 using Tanks.Server.Items.Behaviours.HealthBased;
-using Tanks.Shared.Entities;
 using Tanks.Shared.Entities.Health;
 using Tanks.Shared.Items;
 using Tanks.Shared.Items.Data;
 using Tanks.Shared.Stats;
 using Tanks.Shared.Tests.Items;
 using UnityEngine;
-using EntityId = Tanks.Shared.Entities.EntityId;
 
 namespace Tanks.Server.Tests.Items.Behaviours
 {
@@ -26,7 +24,7 @@ namespace Tanks.Server.Tests.Items.Behaviours
         [TestCase(19)]
         public void HealthChanged_BelowThreshold_AppliesTemporaryBoosts(int health)
         {
-            Behaviour.OnHealthChanged(MockOwner, null, new HealthState(100, 100), new HealthState(health, 100));
+            Behaviour.OnHealthChanged(null, new HealthState(100, 100), new HealthState(health, 100));
 
             AssertBoosts(MockOwner);
         }
@@ -37,7 +35,7 @@ namespace Tanks.Server.Tests.Items.Behaviours
         [TestCase(100)]
         public void HealthChanged_DeadOrAboveThreshold_DoesNothing(int health)
         {
-            Behaviour.OnHealthChanged(MockOwner, null, default, new HealthState(health, 100));
+            Behaviour.OnHealthChanged(null, default, new HealthState(health, 100));
 
             MockOwner.GetBehaviour<IStatOwnerBehaviour>().DidNotReceiveWithAnyArgs()
                 .AddStat(default, default, default, default);
@@ -48,20 +46,19 @@ namespace Tanks.Server.Tests.Items.Behaviours
         {
             MockOwner.GetBehaviour<IHealthBehaviour>().ServerState.Value.Returns(new HealthState(19, 100));
 
-            Behaviour.OnPickup(MockOwner);
+            Behaviour.OnPickup();
 
             AssertBoosts(MockOwner);
         }
 
         [Test]
-        public void HealthChanged_RepeatedDamageHealingAndPickup_ActivatesOnlyOnce()
+        public void HealthChanged_RepeatedDamageAndHealing_ActivatesOnlyOnce()
         {
             MockOwner.GetBehaviour<IHealthBehaviour>().ServerState.Value.Returns(new HealthState(19, 100));
-            Behaviour.OnPickup(MockOwner);
-            Behaviour.OnHealthChanged(MockOwner, null, new HealthState(19, 100), new HealthState(10, 100));
-            Behaviour.OnHealthChanged(MockOwner, null, new HealthState(10, 100), new HealthState(100, 100));
-            Behaviour.OnHealthChanged(MockOwner, null, new HealthState(100, 100), new HealthState(19, 100));
-            Behaviour.OnPickup(MockOwner);
+            Behaviour.OnPickup();
+            Behaviour.OnHealthChanged(null, new HealthState(19, 100), new HealthState(10, 100));
+            Behaviour.OnHealthChanged(null, new HealthState(10, 100), new HealthState(100, 100));
+            Behaviour.OnHealthChanged(null, new HealthState(100, 100), new HealthState(19, 100));
 
             AssertBoosts(MockOwner);
         }
@@ -70,13 +67,25 @@ namespace Tanks.Server.Tests.Items.Behaviours
         public void HealthChanged_OwnersActivateIndependently()
         {
             IItemOwnerBehaviour other = Substitute.For<IItemOwnerBehaviour>();
-            other.Entity.Id.Returns(new EntityId(2));
+            BurstOfAdrenalineBehaviour otherCopy = CreateInitializedBehaviour(other);
 
-            Behaviour.OnHealthChanged(MockOwner, null, default, new HealthState(19, 100));
-            Behaviour.OnHealthChanged(other, null, default, new HealthState(19, 100));
+            Behaviour.OnHealthChanged(null, default, new HealthState(19, 100));
+            otherCopy.OnHealthChanged(null, default, new HealthState(19, 100));
 
             AssertBoosts(MockOwner);
             AssertBoosts(other);
+        }
+
+        [Test]
+        public void Pickup_AdditionalCopyCanActivateIndependently()
+        {
+            MockOwner.GetBehaviour<IHealthBehaviour>().ServerState.Value
+                .Returns(new HealthState(19, 100));
+
+            Behaviour.OnPickup();
+            PickUpCopy();
+
+            AssertBoosts(MockOwner, copies: 2);
         }
 
         [Test]
@@ -91,7 +100,7 @@ namespace Tanks.Server.Tests.Items.Behaviours
                 stats.Config = parameters;
                 MockOwner.GetBehaviour<IStatOwnerBehaviour>().Returns(stats);
 
-                Behaviour.OnHealthChanged(MockOwner, null, default, new HealthState(19, 100));
+                Behaviour.OnHealthChanged(null, default, new HealthState(19, 100));
 
                 Assert.That(stats.GetStat(StatType.Speed, 10), Is.EqualTo(15));
                 Assert.That(stats.GetStat(StatType.RateOfFire, 2), Is.EqualTo(3));
@@ -101,7 +110,7 @@ namespace Tanks.Server.Tests.Items.Behaviours
                 Assert.That(stats.GetStat(StatType.Speed, 10), Is.EqualTo(10));
                 Assert.That(stats.GetStat(StatType.RateOfFire, 2), Is.EqualTo(2));
 
-                Behaviour.OnHealthChanged(MockOwner, null, default, new HealthState(10, 100));
+                Behaviour.OnHealthChanged(null, default, new HealthState(10, 100));
                 Assert.That(stats.GetStat(StatType.Speed, 10), Is.EqualTo(10));
             }
             finally
@@ -111,11 +120,11 @@ namespace Tanks.Server.Tests.Items.Behaviours
             }
         }
 
-        private void AssertBoosts(IItemOwnerBehaviour owner)
+        private void AssertBoosts(IItemOwnerBehaviour owner, int copies = 1)
         {
             IStatOwnerBehaviour stats = owner.GetBehaviour<IStatOwnerBehaviour>();
-            stats.Received(1).AddStat(StatType.Speed, StatValueType.Percent, 50, 7.5f);
-            stats.Received(1).AddStat(StatType.RateOfFire, StatValueType.Percent, 50, 7.5f);
+            stats.Received(copies).AddStat(StatType.Speed, StatValueType.Percent, 50, 7.5f);
+            stats.Received(copies).AddStat(StatType.RateOfFire, StatValueType.Percent, 50, 7.5f);
         }
     }
 }

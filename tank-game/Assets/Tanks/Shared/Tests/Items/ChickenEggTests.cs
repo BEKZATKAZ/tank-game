@@ -32,7 +32,7 @@ namespace Tanks.Shared.Tests.Items
                 .Returns(new HealthState(1, 100));
             float damage = 100;
 
-            Behaviour.OnDealDamage(target, MockOwner, ref damage);
+            Behaviour.OnDealDamage(target, ref damage);
 
             Assert.That(damage, Is.EqualTo(expected).Within(0.001f));
         }
@@ -48,7 +48,7 @@ namespace Tanks.Shared.Tests.Items
 
             float damage = 40;
 
-            Behaviour.OnDealDamage(target, MockOwner, ref damage);
+            Behaviour.OnDealDamage(target, ref damage);
             Assert.That(damage, Is.EqualTo(46).Within(0.001f));
 
             target
@@ -56,7 +56,7 @@ namespace Tanks.Shared.Tests.Items
                 .Returns(new HealthState(50, 100));
 
             damage = 40;
-            Behaviour.OnDealDamage(target, MockOwner, ref damage);
+            Behaviour.OnDealDamage(target, ref damage);
 
             Assert.That(damage, Is.EqualTo(40));
         }

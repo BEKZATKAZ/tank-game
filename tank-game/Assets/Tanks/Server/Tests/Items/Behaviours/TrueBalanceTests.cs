@@ -1,6 +1,5 @@
 using NSubstitute;
 using NUnit.Framework;
-using System.Collections.Generic;
 using System.Linq;
 using Tanks.Server.Items.Behaviours.OnFire;
 using Tanks.Shared.Entities;
@@ -38,11 +37,8 @@ namespace Tanks.Server.Tests.Items.Behaviours
                     IEntityBehaviour entity = Substitute.For<IEntityBehaviour>();
                     IItemOwnerBehaviour itemOwner = entity.GetBehaviour<IItemOwnerBehaviour>();
 
-                    if (i < 5)
-                    {
-                        IEnumerable<ItemIdentifier> items = new ItemIdentifier[] { Config.Identifier };
-                        itemOwner.Items.Returns(items);
-                    }
+                    int count = i < 5 ? 1 : 0;
+                    itemOwner.GetInstanceCountOf(Config.Identifier).Returns(count);
 
                     return entity;
                 })
@@ -50,16 +46,15 @@ namespace Tanks.Server.Tests.Items.Behaviours
 
             _entityService.GetAllEntities().Returns(allEntities);
 
-            Behaviour.OnFire(MockOwner, default);
+            Behaviour.OnFire(default);
 
             uint healAmount = (uint)Config.GetStat("heal").Value;
 
-            foreach (IEntityBehaviour entity in allEntities)
+            for (int i = 0; i < allEntities.Length; i++)
             {
-                IItemOwnerBehaviour itemOwner = entity.GetBehaviour<IItemOwnerBehaviour>();
-                bool shouldAffect = itemOwner.Items.Contains(Config.Identifier) == false;
+                IEntityBehaviour entity = allEntities[i];
 
-                if (shouldAffect) _damageService.Received(1).Heal(healAmount, entity);
+                if (i >= 5) _damageService.Received(1).Heal(healAmount, entity);
                 else _damageService.DidNotReceive().Heal(healAmount, entity);
             }
         }

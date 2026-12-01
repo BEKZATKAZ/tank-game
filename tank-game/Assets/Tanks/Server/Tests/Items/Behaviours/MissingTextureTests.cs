@@ -1,7 +1,6 @@
 ﻿using NSubstitute;
 using NSubstitute.ReceivedExtensions;
 using NUnit.Framework;
-using System.Linq;
 using Tanks.Server.Items.Behaviours.OnPickup;
 using Tanks.Shared.Entities.Health;
 using Tanks.Shared.Tests.Items;
@@ -22,8 +21,8 @@ namespace Tanks.Server.Tests.Items.Behaviours
         [TestCase(1)]
         public void FirstPickUp_DoesNothing(int count)
         {
-            MockOwner.Items.Returns(Enumerable.Range(0, count).Select(_ => Config.Identifier));
-            Behaviour.OnPickup(MockOwner);
+            MockOwner.GetInstanceCountOf(Config.Identifier).Returns(count);
+            Behaviour.OnPickup();
             _damageService.DidNotReceiveWithAnyArgs().Damage(default, default);
         }
 
@@ -32,8 +31,8 @@ namespace Tanks.Server.Tests.Items.Behaviours
         [TestCase(10)]
         public void SecondOrFurtherPickUp_Kills(int count)
         {
-            MockOwner.Items.Returns(Enumerable.Range(0, count).Select(_ => Config.Identifier));
-            Behaviour.OnPickup(MockOwner);
+            MockOwner.GetInstanceCountOf(Config.Identifier).Returns(count);
+            Behaviour.OnPickup();
 
             _damageService
                 .Received(1)

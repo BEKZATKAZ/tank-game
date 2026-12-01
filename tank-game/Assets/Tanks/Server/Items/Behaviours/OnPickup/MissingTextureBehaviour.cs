@@ -1,6 +1,4 @@
-﻿using System.Linq;
-using Tanks.Shared.Entities.Health;
-using Tanks.Shared.Items;
+﻿using Tanks.Shared.Entities.Health;
 using Tanks.Shared.Items.Behaviours;
 
 namespace Tanks.Server.Items.Behaviours.OnPickup
@@ -15,12 +13,13 @@ namespace Tanks.Server.Items.Behaviours.OnPickup
 
         private readonly IDamageService _damageService;
 
-        public override void OnPickup(IItemOwnerBehaviour owner)
+        public override void OnPickup()
         {
-            int count = owner.Items.Count(x => x == Config.Identifier);
+            int count = Owner.GetInstanceCountOf(Config.Identifier);
+
             if (count < 2) return;
 
-            _damageService.Damage(uint.MaxValue, owner.Entity, owner.Entity, includeStats: false);
+            _damageService.Damage(uint.MaxValue, Owner.Entity, Owner.Entity, includeStats: false);
         }
     }
 }

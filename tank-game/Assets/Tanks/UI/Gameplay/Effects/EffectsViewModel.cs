@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using Tanks.Audio;
 using Tanks.Client.Entities;
 using Tanks.Shared.Effects;
@@ -58,7 +57,7 @@ namespace Tanks.UI.Gameplay.Effects
         public void Tick()
         {
             RetrofierOpacity.Value = _possessed is { IsValid: true } &&
-                _itemOwner?.Items.Contains(new ItemIdentifier("retrofier")) == true
+                _itemOwner?.GetInstanceCountOf(new ItemIdentifier("retrofier")) > 0
                 ? 1 : 0;
 
             if (_owner is null || _owner.Effects.Count == 0 || _owner.Entity.IsValid == false)

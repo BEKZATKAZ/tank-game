@@ -1,7 +1,5 @@
-using System.Linq;
 using Tanks.Shared.Entities;
 using Tanks.Shared.Entities.Health;
-using Tanks.Shared.Items;
 using Tanks.Shared.Items.Behaviours;
 using Tanks.Shared.Items.Data;
 using Tanks.Shared.Stats;
@@ -22,28 +20,27 @@ namespace Tanks.Server.Items.Behaviours.HealthBased
 
         private readonly IDamageService _damageService;
 
-        public override void OnPickup(IItemOwnerBehaviour owner)
+        public override void OnPickup()
         {
-            if (owner.Items.Count(x => x == Config.Identifier) > 1)
+            if (Owner.GetInstanceCountOf(Config.Identifier) > 1)
             {
                 _damageService.Damage(
-                    uint.MaxValue, owner.Entity, owner.Entity, includeStats: false);
+                    uint.MaxValue, Owner.Entity, Owner.Entity, includeStats: false);
 
                 return;
             }
 
-            IHealthBehaviour health = owner.GetBehaviour<IHealthBehaviour>();
-            IStatOwnerBehaviour statOwner = owner.GetBehaviour<IStatOwnerBehaviour>();
+            IHealthBehaviour health = Owner.GetBehaviour<IHealthBehaviour>();
+            IStatOwnerBehaviour statOwner = Owner.GetBehaviour<IStatOwnerBehaviour>();
 
             Override(statOwner, health.ServerState.Value);
         }
 
         public override void OnHealthChanged(
-            IItemOwnerBehaviour owner, IEntityBehaviour from,
-            HealthState oldState, HealthState newState)
+            IEntityBehaviour from, HealthState oldState, HealthState newState)
         {
             if (newState.Current <= 0) return;
-            Override(owner.GetBehaviour<IStatOwnerBehaviour>(), newState);
+            Override(Owner.GetBehaviour<IStatOwnerBehaviour>(), newState);
         }
 
         private void Override(IStatOwnerBehaviour statOwner, HealthState state)

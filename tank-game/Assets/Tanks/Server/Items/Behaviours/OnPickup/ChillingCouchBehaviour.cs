@@ -1,10 +1,8 @@
 using System;
-using System.Collections.Generic;
 using System.Linq;
 using Tanks.Server.Weapons.Projectiles;
 using Tanks.Shared.Adapters;
 using Tanks.Shared.Driving;
-using Tanks.Shared.Items;
 using Tanks.Shared.Items.Behaviours;
 using Tanks.Shared.Stats;
 using Tanks.Shared.Weapons;
@@ -17,48 +15,39 @@ namespace Tanks.Server.Items.Behaviours.OnPickup
     [ItemBehaviour("chilling-couch")]
     public sealed class ChillingCouchBehaviour : ItemBehaviourBase
     {
-        private sealed class PlayerEntry
+        private static readonly StatType[] _types =
+            (StatType[])Enum.GetValues(typeof(StatType));
+
+        private float2 _position;
+        private Angle _rotation;
+        private float _elapsed;
+
+        public override void OnPickup()
         {
-            public float2 Position;
-            public Angle Rotation;
-            public float Elapsed;
+            _position = Owner.Transform.WorldPosition;
+            _rotation = Owner.Transform.WorldRotation;
         }
 
-        private readonly Dictionary<IItemOwnerBehaviour, PlayerEntry> _entries = new();
-        private readonly StatType[] _types = (StatType[])Enum.GetValues(typeof(StatType));
-        public override bool OncePerOwner => true;
-
-        public override void OnPickup(IItemOwnerBehaviour owner)
+        public override void OnTick(int tick, float tickDelta)
         {
-            if (_entries.ContainsKey(owner)) return;
+            float2 position = Owner.Transform.WorldPosition;
+            Angle rotation = Owner.Transform.WorldRotation;
 
-            _entries.Add(owner, new PlayerEntry
-            {
-                Position = owner.Transform.WorldPosition,
-                Rotation = owner.Transform.WorldRotation
-            });
-        }
+            bool moved = math.distancesq(_position, position) > 0.000001f ||
+                math.abs(Mathf.DeltaAngle(_rotation.Degrees, rotation.Degrees)) > 0.01f;
 
-        public override void OnTick(IItemOwnerBehaviour owner, int tick, float tickDelta)
-        {
-            if (_entries.TryGetValue(owner, out PlayerEntry entry) == false) return;
-
-            float2 position = owner.Transform.WorldPosition;
-            Angle rotation = owner.Transform.WorldRotation;
-
-            bool moved = math.distancesq(entry.Position, position) > 0.000001f ||
-                math.abs(Mathf.DeltaAngle(entry.Rotation.Degrees, rotation.Degrees)) > 0.01f;
-
-            entry.Position = position;
-            entry.Rotation = rotation;
-            entry.Elapsed = moved ? 0 : entry.Elapsed + tickDelta;
+            _position = position;
+            _rotation = rotation;
+            _elapsed = moved ? 0 : _elapsed + tickDelta;
 
             float interval = Config.GetStat("interval").Value;
-            if (interval <= 0 || entry.Elapsed < interval) return;
+            if (interval <= 0 || _elapsed < interval) return;
 
-            entry.Elapsed %= interval;
+            _elapsed %= interval;
 
-            IStatOwnerBehaviour stats = owner.Entity.GetBehaviour<IStatOwnerBehaviour>();
+            IStatOwnerBehaviour stats = Owner.Entity
+                .GetBehaviour<IStatOwnerBehaviour>();
+
             if (stats == null) return;
 
             StatType? highest = null;
@@ -66,7 +55,7 @@ namespace Tanks.Server.Items.Behaviours.OnPickup
 
             foreach (StatType type in _types)
             {
-                float value = stats.GetStat(type, GetBaseValue(owner, type));
+                float value = stats.GetStat(type, GetBaseValue(type));
                 if (value >= stats.GetMaximum(type) || value <= highestValue) continue;
                 highest = type;
                 highestValue = value;
@@ -75,19 +64,20 @@ namespace Tanks.Server.Items.Behaviours.OnPickup
             if (highest.HasValue == false) return;
 
             float increase = Config.GetStat("increase").Value;
-            int copies = owner.Items.Count(x => x == Config.Identifier);
-
-            stats.AddStat(highest.Value, StatValueType.Flat, increase * copies);
+            stats.AddStat(highest.Value, StatValueType.Flat, increase);
         }
 
-        private static float GetBaseValue(IItemOwnerBehaviour owner, StatType type)
+        private float GetBaseValue(StatType type)
         {
             if (type == StatType.Speed)
             {
-                return owner.Entity.GetBehaviour<ITankDriveBehaviour>()?.DefaultSpeed ?? 0;
+                ITankDriveBehaviour drive = Owner.Entity
+                    .GetBehaviour<ITankDriveBehaviour>();
+
+                return drive?.DefaultSpeed ?? 0;
             }
 
-            IReadOnlyWeapon weapon = owner.Entity
+            IReadOnlyWeapon weapon = Owner.Entity
                 .GetBehaviour<IWeaponHolderBehaviour>()?.CurrentWeapon;
 
             if (type == StatType.RateOfFire)
@@ -106,7 +96,5 @@ namespace Tanks.Server.Items.Behaviours.OnPickup
 
             return modules.Length == 0 ? 0 : modules.Max(x => (float)x.MaxDamage);
         }
-
-        public override void OnDestroy(IItemOwnerBehaviour owner) => _entries.Remove(owner);
     }
 }

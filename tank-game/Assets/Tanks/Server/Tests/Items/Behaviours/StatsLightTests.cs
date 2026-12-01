@@ -1,7 +1,6 @@
 using NSubstitute;
 using NUnit.Framework;
 using Tanks.Server.Items.Behaviours.OnPickup;
-using Tanks.Shared.Entities;
 using Tanks.Shared.Items;
 using Tanks.Shared.Items.Data;
 using Tanks.Shared.Stats;
@@ -31,8 +30,8 @@ namespace Tanks.Server.Tests.Items.Behaviours
         [TestCase(0.02f)]
         public void Tick_FirstTick_StartsCycle(float tickDelta)
         {
-            Behaviour.OnPickup(MockOwner);
-            Behaviour.OnTick(MockOwner, 0, tickDelta);
+            Behaviour.OnPickup();
+            Behaviour.OnTick(0, tickDelta);
 
             MockOwner.GetBehaviour<IStatOwnerBehaviour>().Received(1)
                 .AddStat(StatType.Speed, StatValueType.Percent, 25, 9);
@@ -43,12 +42,12 @@ namespace Tanks.Server.Tests.Items.Behaviours
         {
             string[] names = { "speed-boost", "damage-boost", "defense-boost", "rate-of-fire-boost", "resistance-boost" };
             IStatOwnerBehaviour stats = MockOwner.GetBehaviour<IStatOwnerBehaviour>();
-            Behaviour.OnPickup(MockOwner);
+            Behaviour.OnPickup();
 
             for (int i = 0; i < 11; i++)
             {
                 stats.ClearReceivedCalls();
-                Behaviour.OnTick(MockOwner, i * 9, 1);
+                Behaviour.OnTick(i * 9, 1);
                 ItemStat boost = Config.GetStat(names[i % names.Length]);
                 stats.Received(1).AddStat(_cycle[i % _cycle.Length], boost.ValueType, boost.Value, 9);
             }
@@ -57,14 +56,14 @@ namespace Tanks.Server.Tests.Items.Behaviours
         [Test]
         public void Tick_BeforeInterval_DoesNotAdvance()
         {
-            Behaviour.OnPickup(MockOwner);
-            Behaviour.OnTick(MockOwner, 0, 0.5f);
+            Behaviour.OnPickup();
+            Behaviour.OnTick(0, 0.5f);
             IStatOwnerBehaviour stats = MockOwner.GetBehaviour<IStatOwnerBehaviour>();
             stats.ClearReceivedCalls();
 
-            Behaviour.OnTick(MockOwner, 17, 0.5f);
+            Behaviour.OnTick(17, 0.5f);
             stats.DidNotReceiveWithAnyArgs().AddStat(default, default, default, default);
-            Behaviour.OnTick(MockOwner, 18, 0.5f);
+            Behaviour.OnTick(18, 0.5f);
             stats.Received(1).AddStat(StatType.Damage, StatValueType.Percent, 50, 9);
         }
 
@@ -74,11 +73,11 @@ namespace Tanks.Server.Tests.Items.Behaviours
             IStatOwnerBehaviour stats = MockOwner.GetBehaviour<IStatOwnerBehaviour>();
             StatId id = StatIdGenerator.GenerateNext();
             stats.AddStat(Arg.Any<StatType>(), Arg.Any<StatValueType>(), Arg.Any<float>(), Arg.Any<float>()).Returns(id);
-            Behaviour.OnPickup(MockOwner);
-            Behaviour.OnTick(MockOwner, 0, 1);
+            Behaviour.OnPickup();
+            Behaviour.OnTick(0, 1);
             stats.ClearReceivedCalls();
 
-            Behaviour.OnTick(MockOwner, 9, 1);
+            Behaviour.OnTick(9, 1);
 
             Received.InOrder(() =>
             {
@@ -88,27 +87,35 @@ namespace Tanks.Server.Tests.Items.Behaviours
         }
 
         [Test]
-        public void Pickup_Twice_DoesNotLeaveAnExtraCycleAfterDestroy()
+        public void Destroy_RemovesOnlyItsOwnActiveBoost()
         {
-            Behaviour.OnPickup(MockOwner);
-            Behaviour.OnPickup(MockOwner);
-            Behaviour.OnDestroy(MockOwner);
-            Behaviour.OnTick(MockOwner, 0, 1);
+            IStatOwnerBehaviour stats = MockOwner.GetBehaviour<IStatOwnerBehaviour>();
+            StatId firstId = StatIdGenerator.GenerateNext();
+            StatId secondId = StatIdGenerator.GenerateNext();
+            stats.AddStat(Arg.Any<StatType>(), Arg.Any<StatValueType>(),
+                Arg.Any<float>(), Arg.Any<float>()).Returns(firstId, secondId);
 
-            MockOwner.GetBehaviour<IStatOwnerBehaviour>().DidNotReceiveWithAnyArgs()
-                .AddStat(default, default, default, default);
+            Behaviour.OnPickup();
+            StatsLightBehaviour second = PickUpCopy();
+
+            Behaviour.OnTick(0, 1);
+            second.OnTick(0, 1);
+            second.OnDestroy();
+
+            stats.Received(1).RemoveStat(secondId);
+            stats.DidNotReceive().RemoveStat(firstId);
         }
 
         [Test]
         public void Tick_OwnersHaveIndependentCycles()
         {
             IItemOwnerBehaviour other = Substitute.For<IItemOwnerBehaviour>();
-            other.Entity.Id.Returns(new EntityId(2));
-            Behaviour.OnPickup(MockOwner);
-            Behaviour.OnPickup(other);
-            Behaviour.OnTick(MockOwner, 0, 1);
-            Behaviour.OnTick(MockOwner, 9, 1);
-            Behaviour.OnTick(other, 9, 1);
+            Behaviour.OnPickup();
+            StatsLightBehaviour otherCopy = CreateInitializedBehaviour(other);
+            otherCopy.OnPickup();
+            Behaviour.OnTick(0, 1);
+            Behaviour.OnTick(9, 1);
+            otherCopy.OnTick(9, 1);
 
             other.GetBehaviour<IStatOwnerBehaviour>().Received(1)
                 .AddStat(StatType.Speed, StatValueType.Percent, 25, 9);

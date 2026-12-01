@@ -1,24 +1,14 @@
 ﻿using System.Collections.Generic;
-using Tanks.Shared.Entities;
-using Tanks.Shared.Items;
 using Tanks.Shared.Items.Behaviours;
 using Tanks.Shared.Items.Data;
 using Tanks.Shared.Stats;
 
 namespace Tanks.Server.Items.Behaviours.OnPickup
 {
-    public sealed class StatsLightPlayerEntry
-    {
-        public EntityId TargetId;
-        public int NextTypeIndex;
-        public int? LastTick;
-        public StatId? ActiveStatId;
-    }
-
     [ItemBehaviour("stats-light")]
     public sealed class StatsLightBehaviour : ItemBehaviourBase
     {
-        private readonly StatType[] _types =
+        private static readonly StatType[] _types =
         {
             StatType.Speed,
             StatType.Damage,
@@ -27,7 +17,10 @@ namespace Tanks.Server.Items.Behaviours.OnPickup
             StatType.Resistance
         };
 
-        private readonly List<StatsLightPlayerEntry> _entries = new();
+        private int _nextTypeIndex;
+        private int? _lastTick;
+        private StatId? _activeStatId;
+        private bool _pickedUp;
 
         private bool TryGetBoost(StatType type, out ItemStat boost)
         {
@@ -60,55 +53,44 @@ namespace Tanks.Server.Items.Behaviours.OnPickup
             }
         }
 
-        public override void OnPickup(IItemOwnerBehaviour owner)
+        public override void OnPickup() => _pickedUp = true;
+
+        public override void OnDestroy()
         {
-            if (_entries.Exists(x => x.TargetId == owner.Entity.Id)) return;
-
-            _entries.Add(new StatsLightPlayerEntry { TargetId = owner.Entity.Id });
-        }
-
-        public override void OnDestroy(IItemOwnerBehaviour owner)
-        {
-            int index = _entries.FindIndex(x => x.TargetId == owner.Entity.Id);
-            if (index == -1) return;
-
-            _entries.RemoveAt(index);
-        }
-
-        public override void OnTick(IItemOwnerBehaviour owner, int tick, float tickDelta)
-        {
-            for (int i = 0; i < _entries.Count; i++)
+            if (_activeStatId is StatId id)
             {
-                StatsLightPlayerEntry entry = _entries[i];
-                if (entry.TargetId != owner.Entity.Id) continue;
-
-                float elapsed = entry.LastTick.HasValue
-                    ? (tick - entry.LastTick.Value) * tickDelta
-                    : float.PositiveInfinity;
-                float intervalSeconds = Config.GetStat("interval").Value;
-
-                if (elapsed < intervalSeconds) return;
-
-                IStatOwnerBehaviour statOwner = owner.GetBehaviour<IStatOwnerBehaviour>();
-                if (statOwner is null) return;
-
-                StatType type = _types[entry.NextTypeIndex];
-
-                if (TryGetBoost(type, out ItemStat boost))
-                {
-                    if (entry.ActiveStatId is StatId id) statOwner.RemoveStat(id);
-
-                    entry.ActiveStatId = statOwner.AddStat(
-                        type, boost.ValueType, boost.Value, intervalSeconds);
-                    entry.LastTick = tick;
-                }
-
-                if (++entry.NextTypeIndex < _types.Length) return;
-
-                entry.NextTypeIndex = 0;
-
-                return;
+                Owner.GetBehaviour<IStatOwnerBehaviour>()?.RemoveStat(id);
             }
+
+            _pickedUp = false;
+        }
+
+        public override void OnTick(int tick, float tickDelta)
+        {
+            if (_pickedUp == false) return;
+
+            float elapsed = _lastTick.HasValue
+                ? (tick - _lastTick.Value) * tickDelta
+                : float.PositiveInfinity;
+            float intervalSeconds = Config.GetStat("interval").Value;
+
+            if (elapsed < intervalSeconds) return;
+
+            IStatOwnerBehaviour statOwner = Owner.GetBehaviour<IStatOwnerBehaviour>();
+            if (statOwner is null) return;
+
+            StatType type = _types[_nextTypeIndex];
+
+            if (TryGetBoost(type, out ItemStat boost))
+            {
+                if (_activeStatId is StatId id) statOwner.RemoveStat(id);
+
+                _activeStatId = statOwner.AddStat(
+                    type, boost.ValueType, boost.Value, intervalSeconds);
+                _lastTick = tick;
+            }
+
+            _nextTypeIndex = (_nextTypeIndex + 1) % _types.Length;
         }
     }
 }

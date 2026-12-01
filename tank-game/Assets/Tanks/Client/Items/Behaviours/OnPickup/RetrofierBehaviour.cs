@@ -1,8 +1,6 @@
-using System.Linq;
 using Tanks.Core.Settings;
 using Tanks.Shared.Entities;
 using Tanks.Shared.Entities.Health;
-using Tanks.Shared.Items;
 using Tanks.Shared.Items.Behaviours;
 
 namespace Tanks.Client.Items.Behaviours.OnPickup
@@ -12,23 +10,24 @@ namespace Tanks.Client.Items.Behaviours.OnPickup
     {
         public RetrofierBehaviour(IFrameRateLimitService frameRate) => _frameRate = frameRate;
         private readonly IFrameRateLimitService _frameRate;
-        public override bool OncePerOwner => true;
-
-        public override void OnPickup(IItemOwnerBehaviour owner)
+        public override void OnPickup()
         {
-            if (owner.IsLocalPlayer == false) return;
-            int copies = owner.Items.Count(x => x == Config.Identifier);
-            if (copies >= 3) _frameRate.RemoveLimit(owner);
-            else _frameRate.SetLimit(owner, copies == 1 ? 20 : 15);
+            if (Owner.IsLocalPlayer == false) return;
+            int copies = Owner.GetInstanceCountOf(Config.Identifier);
+
+            if (copies >= 3) _frameRate.RemoveLimit(Owner);
+            else _frameRate.SetLimit(Owner, copies == 1 ? 20 : 15);
         }
 
         public override void OnHealthChanged(
-            IItemOwnerBehaviour owner, IEntityBehaviour from, HealthState oldState, HealthState newState)
+            IEntityBehaviour from, HealthState oldState, HealthState newState)
         {
-            if (newState.Current <= 0) _frameRate.RemoveLimit(owner);
+            if (newState.Current <= 0) _frameRate.RemoveLimit(Owner);
         }
 
-        public override void OnDestroy(IItemOwnerBehaviour owner) => _frameRate.RemoveLimit(owner);
-        public override void OnDespawn(IItemOwnerBehaviour owner) => _frameRate.RemoveLimit(owner);
+        public override void OnDestroy()
+        {
+            _frameRate.RemoveLimit(Owner);
+        }
     }
 }

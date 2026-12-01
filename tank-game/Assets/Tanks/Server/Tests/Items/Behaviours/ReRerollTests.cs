@@ -55,8 +55,8 @@ namespace Tanks.Server.Tests.Items.Behaviours
         [TestCase(0.02f)]
         public void Tick_FirstTick_ShufflesValuesWithoutAddingBaseStats(float tickDelta)
         {
-            Behaviour.OnPickup(MockOwner);
-            Behaviour.OnTick(MockOwner, 0, tickDelta);
+            Behaviour.OnPickup();
+            Behaviour.OnTick(0, tickDelta);
 
             Assert.That(CurrentValues(), Is.EquivalentTo(new float[] { 0, 10, 0, 0, 2 }));
             Assert.That(_applied.Count, Is.EqualTo(2));
@@ -72,11 +72,11 @@ namespace Tanks.Server.Tests.Items.Behaviours
         {
             StatId bonusId = StatIdGenerator.GenerateNext();
             _stats.OverrideStat(bonusId, StatType.Defense, StatValueType.Flat, 7);
-            Behaviour.OnPickup(MockOwner);
+            Behaviour.OnPickup();
 
             for (int tick = 0; tick <= 100; tick += 10)
             {
-                Behaviour.OnTick(MockOwner, tick, 1);
+                Behaviour.OnTick(tick, 1);
                 Assert.That(CurrentValues(), Is.EquivalentTo(new float[] { 0, 10, 7, 0, 2 }));
                 Assert.That(_applied.Count, Is.EqualTo(4));
                 Assert.That(_applied.ContainsKey(bonusId), Is.True);
@@ -88,27 +88,31 @@ namespace Tanks.Server.Tests.Items.Behaviours
         [Test]
         public void Tick_BeforeInterval_DoesNotReroll()
         {
-            Behaviour.OnPickup(MockOwner);
-            Behaviour.OnTick(MockOwner, 0, 0.5f);
+            Behaviour.OnPickup();
+            Behaviour.OnTick(0, 0.5f);
             _stats.ClearReceivedCalls();
 
-            Behaviour.OnTick(MockOwner, 19, 0.5f);
+            Behaviour.OnTick(19, 0.5f);
             _stats.DidNotReceiveWithAnyArgs().OverrideStat(default, default, default, default, default);
-            Behaviour.OnTick(MockOwner, 20, 0.5f);
+            Behaviour.OnTick(20, 0.5f);
             Assert.That(_stats.ReceivedCalls().Count(x => x.GetMethodInfo().Name == "OverrideStat"), Is.EqualTo(2));
         }
 
         [Test]
-        public void Pickup_Twice_DoesNotRerollBeforeInterval()
+        public void Pickup_SecondCopyUsesItsOwnInterval()
         {
-            Behaviour.OnPickup(MockOwner);
-            Behaviour.OnTick(MockOwner, 0, 1);
-            Behaviour.OnPickup(MockOwner);
+            Behaviour.OnPickup();
+            Behaviour.OnTick(0, 1);
+            ReRerollBehaviour second = PickUpCopy();
             _stats.ClearReceivedCalls();
 
-            Behaviour.OnTick(MockOwner, 1, 1);
+            Behaviour.OnTick(1, 1);
+            _stats.DidNotReceiveWithAnyArgs()
+                .OverrideStat(default, default, default, default, default);
 
-            _stats.DidNotReceiveWithAnyArgs().OverrideStat(default, default, default, default, default);
+            second.OnTick(1, 1);
+            Assert.That(_stats.ReceivedCalls().Any(
+                call => call.GetMethodInfo().Name == "OverrideStat"), Is.True);
         }
 
         [Test]
@@ -116,11 +120,11 @@ namespace Tanks.Server.Tests.Items.Behaviours
         {
             StatId bonusId = StatIdGenerator.GenerateNext();
             _stats.OverrideStat(bonusId, StatType.Defense, StatValueType.Flat, 7);
-            Behaviour.OnPickup(MockOwner);
-            Behaviour.OnTick(MockOwner, 0, 1);
+            Behaviour.OnPickup();
+            Behaviour.OnTick(0, 1);
 
-            Behaviour.OnDestroy(MockOwner);
-            Assert.DoesNotThrow(() => Behaviour.OnTick(MockOwner, 10, 1));
+            Behaviour.OnDestroy();
+            Assert.DoesNotThrow(() => Behaviour.OnTick(10, 1));
 
             Assert.That(_applied.Keys, Is.EquivalentTo(new[] { bonusId }));
             Assert.That(CurrentValues(), Is.EqualTo(new float[] { 0, 10, 7, 0, 2 }));
@@ -130,10 +134,10 @@ namespace Tanks.Server.Tests.Items.Behaviours
         [TestCase(0.25f)]
         public void Tick_UsesCurrentWeaponCooldown(float cooldown)
         {
-            Behaviour.OnPickup(MockOwner);
+            Behaviour.OnPickup();
             _weapon.Cooldown.DurationSeconds.Returns(cooldown);
 
-            Behaviour.OnTick(MockOwner, 0, 1);
+            Behaviour.OnTick(0, 1);
 
             Assert.That(CurrentValues(), Is.EquivalentTo(new float[] { 0, 10, 0, 0, cooldown > 0 ? 1 / cooldown : 0 }));
         }
@@ -142,12 +146,12 @@ namespace Tanks.Server.Tests.Items.Behaviours
         public void Tick_NoWeapon_DoesNotThrowAndRetriesWhenEquipped()
         {
             MockOwner.GetBehaviour<IWeaponHolderBehaviour>().CurrentWeapon.Returns((IReadOnlyWeapon)null);
-            Behaviour.OnPickup(MockOwner);
-            Assert.DoesNotThrow(() => Behaviour.OnTick(MockOwner, 0, 1));
+            Behaviour.OnPickup();
+            Assert.DoesNotThrow(() => Behaviour.OnTick(0, 1));
             Assert.That(_applied, Is.Empty);
             MockOwner.GetBehaviour<IWeaponHolderBehaviour>().CurrentWeapon.Returns(_weapon);
 
-            Behaviour.OnTick(MockOwner, 1, 1);
+            Behaviour.OnTick(1, 1);
 
             Assert.That(_applied.Count, Is.EqualTo(2));
         }
@@ -157,9 +161,9 @@ namespace Tanks.Server.Tests.Items.Behaviours
         {
             MockOwner.GetBehaviour<ITankDriveBehaviour>().DefaultSpeed.Returns(0);
             _weapon.Cooldown.DurationSeconds.Returns(0);
-            Behaviour.OnPickup(MockOwner);
+            Behaviour.OnPickup();
 
-            Behaviour.OnTick(MockOwner, 0, 1);
+            Behaviour.OnTick(0, 1);
 
             Assert.That(_applied, Is.Empty);
             Assert.That(CurrentValues(), Is.All.Zero);
@@ -169,9 +173,9 @@ namespace Tanks.Server.Tests.Items.Behaviours
         public void Tick_OnlyOneNonzeroStat_KeepsItsValueAndType()
         {
             _weapon.Cooldown.DurationSeconds.Returns(0);
-            Behaviour.OnPickup(MockOwner);
+            Behaviour.OnPickup();
 
-            Behaviour.OnTick(MockOwner, 0, 1);
+            Behaviour.OnTick(0, 1);
 
             Assert.That(CurrentValues(), Is.EqualTo(new float[] { 0, 10, 0, 0, 0 }));
             Assert.That(_applied.Values.Select(stat => stat.Type), Is.EquivalentTo(new[] { StatType.Speed }));
@@ -182,12 +186,12 @@ namespace Tanks.Server.Tests.Items.Behaviours
         {
             StatId bonusId = StatIdGenerator.GenerateNext();
             _stats.OverrideStat(bonusId, StatType.Defense, StatValueType.Flat, -7);
-            Behaviour.OnPickup(MockOwner);
-            Behaviour.OnTick(MockOwner, 0, 1);
+            Behaviour.OnPickup();
+            Behaviour.OnTick(0, 1);
             Assert.That(CurrentValues(), Is.EquivalentTo(new float[] { 0, 10, -7, 0, 2 }));
 
             _stats.RemoveStat(bonusId);
-            Behaviour.OnTick(MockOwner, 10, 1);
+            Behaviour.OnTick(10, 1);
 
             Assert.That(CurrentValues(), Is.EquivalentTo(new float[] { 0, 10, 0, 0, 2 }));
             Assert.That(CurrentValues()[2], Is.Zero);
@@ -197,7 +201,7 @@ namespace Tanks.Server.Tests.Items.Behaviours
         [Test]
         public void Tick_BeforePickup_DoesNothing()
         {
-            Assert.DoesNotThrow(() => Behaviour.OnTick(MockOwner, 0, 1));
+            Assert.DoesNotThrow(() => Behaviour.OnTick(0, 1));
             Assert.That(_applied, Is.Empty);
         }
 

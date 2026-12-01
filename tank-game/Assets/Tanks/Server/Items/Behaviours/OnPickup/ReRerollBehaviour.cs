@@ -1,10 +1,7 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Linq;
 using Tanks.Server.Weapons.Projectiles;
 using Tanks.Shared.Driving;
-using Tanks.Shared.Entities;
-using Tanks.Shared.Items;
 using Tanks.Shared.Items.Behaviours;
 using Tanks.Shared.Stats;
 using Tanks.Shared.Weapons;
@@ -13,59 +10,51 @@ using Unity.Mathematics;
 
 namespace Tanks.Server.Items.Behaviours.OnPickup
 {
-    public sealed class PlayerReRerollEntry
-    {
-        public IWeaponHolderBehaviour WeaponOwner;
-        public ITankDriveBehaviour DriveBehaviour;
-        public StatId[] StatIds;
-        public int? LastTick;
-    }
-
     [ItemBehaviour("re-reroll")]
     public sealed class ReRerollBehaviour : ItemBehaviourBase
     {
-        private readonly StatType[] _types = (StatType[])Enum.GetValues(typeof(StatType));
-        private readonly Dictionary<EntityId, PlayerReRerollEntry> _playerEntries = new();
+        private static readonly StatType[] _types =
+            (StatType[])Enum.GetValues(typeof(StatType));
 
-        public override void OnPickup(IItemOwnerBehaviour owner)
+        private IWeaponHolderBehaviour _weaponOwner;
+        private ITankDriveBehaviour _driveBehaviour;
+        private StatId[] _statIds;
+        private int? _lastTick;
+
+        public override void OnPickup()
         {
-            if (_playerEntries.ContainsKey(owner.Entity.Id)) return;
-
-            _playerEntries.Add(owner.Entity.Id, new PlayerReRerollEntry
-            {
-                DriveBehaviour = owner.GetBehaviour<ITankDriveBehaviour>(),
-                WeaponOwner = owner.GetBehaviour<IWeaponHolderBehaviour>(),
-                StatIds = _types.Select(_ => StatIdGenerator.GenerateNext()).ToArray()
-            });
+            _driveBehaviour = Owner.GetBehaviour<ITankDriveBehaviour>();
+            _weaponOwner = Owner.GetBehaviour<IWeaponHolderBehaviour>();
+            _statIds = _types.Select(_ => StatIdGenerator.GenerateNext()).ToArray();
         }
 
-        public override void OnDestroy(IItemOwnerBehaviour owner)
+        public override void OnDestroy()
         {
-            if (_playerEntries.TryGetValue(owner.Entity.Id, out var entry))
-            {
-                IStatOwnerBehaviour statOwner = owner.GetBehaviour<IStatOwnerBehaviour>();
-                foreach (StatId id in entry.StatIds) statOwner?.RemoveStat(id);
-            }
+            if (_statIds is null) return;
 
-            _playerEntries.Remove(owner.Entity.Id);
+            IStatOwnerBehaviour statOwner = Owner.GetBehaviour<IStatOwnerBehaviour>();
+
+            foreach (StatId id in _statIds) statOwner?.RemoveStat(id);
+
+            _statIds = null;
         }
 
-        public override void OnTick(IItemOwnerBehaviour owner, int tick, float tickDelta)
+        public override void OnTick(int tick, float tickDelta)
         {
-            if (_playerEntries.TryGetValue(owner.Entity.Id, out var entry) == false) return;
+            if (_statIds is null) return;
 
-            float elapsed = entry.LastTick.HasValue
-                ? (tick - entry.LastTick.Value) * tickDelta
+            float elapsed = _lastTick.HasValue
+                ? (tick - _lastTick.Value) * tickDelta
                 : float.PositiveInfinity;
             float intervalSeconds = Config.GetStat("interval").Value;
 
             if (elapsed < intervalSeconds) return;
 
-            IStatOwnerBehaviour statOwner = owner.GetBehaviour<IStatOwnerBehaviour>();
+            IStatOwnerBehaviour statOwner = Owner.GetBehaviour<IStatOwnerBehaviour>();
             if (statOwner is null) return;
 
-            IReadOnlyWeapon weapon = entry.WeaponOwner?.CurrentWeapon;
-            if (weapon?.Cooldown is null || entry.DriveBehaviour is null) return;
+            IReadOnlyWeapon weapon = _weaponOwner?.CurrentWeapon;
+            if (weapon?.Cooldown is null || _driveBehaviour is null) return;
 
             float weaponCooldown = weapon.Cooldown.DurationSeconds;
 
@@ -73,17 +62,17 @@ namespace Tanks.Server.Items.Behaviours.OnPickup
             Span<float> currentStats = stackalloc float[_types.Length];
             Span<int> shuffledIndices = stackalloc int[_types.Length];
             int count = 0;
-            entry.LastTick = tick;
+            _lastTick = tick;
 
-            for (int i = 0; i < entry.StatIds.Length; i++)
+            for (int i = 0; i < _statIds.Length; i++)
             {
-                StatId id = entry.StatIds[i];
+                StatId id = _statIds[i];
                 statOwner.RemoveStat(id);
 
                 float baseValue = _types[i] switch
                 {
                     StatType.Damage => GetBaseDamage(weapon),
-                    StatType.Speed => entry.DriveBehaviour.DefaultSpeed,
+                    StatType.Speed => _driveBehaviour.DefaultSpeed,
                     StatType.RateOfFire =>
                         weaponCooldown <= math.EPSILON ? 0 : 1f / weaponCooldown,
                     _ => 0
@@ -101,7 +90,7 @@ namespace Tanks.Server.Items.Behaviours.OnPickup
             for (int i = 0; i < count; i++)
             {
                 int index = shuffledIndices[i];
-                StatId id = entry.StatIds[index];
+                StatId id = _statIds[index];
                 statOwner.OverrideStat(
                     id, _types[index], StatValueType.Flat, newStats[i] - currentStats[index]);
             }

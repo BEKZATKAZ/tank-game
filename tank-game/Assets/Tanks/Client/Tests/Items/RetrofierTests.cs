@@ -4,7 +4,6 @@ using Tanks.Client.Items.Behaviours.OnPickup;
 using Tanks.Core.Settings;
 using Tanks.Shared.Entities.Health;
 using Tanks.Shared.Items;
-using Tanks.Shared.Items.Data;
 using Tanks.Shared.Tests.Items;
 
 namespace Tanks.Client.Tests.Items
@@ -13,18 +12,21 @@ namespace Tanks.Client.Tests.Items
     {
         private IFrameRateLimitService _frameRate;
 
-        protected override RetrofierBehaviour CreateBehaviour()
+        protected override RetrofierBehaviour CreateBehaviour() =>
+            new RetrofierBehaviour(_frameRate);
+
+        public override void Setup()
         {
             _frameRate = Substitute.For<IFrameRateLimitService>();
-            return new RetrofierBehaviour(_frameRate);
+            base.Setup();
         }
 
         [Test]
         public void RemotePickup_DoesNotCapThisClient()
         {
             ItemIdentifier id = Config.Identifier;
-            MockOwner.Items.Returns(new[] { id });
-            Behaviour.OnPickup(MockOwner);
+            MockOwner.GetInstanceCountOf(id).Returns(1);
+            Behaviour.OnPickup();
 
             _frameRate.DidNotReceiveWithAnyArgs().SetLimit(default, default);
         }
@@ -34,17 +36,23 @@ namespace Tanks.Client.Tests.Items
         {
             MockOwner.IsLocalPlayer.Returns(true);
             ItemIdentifier id = Config.Identifier;
-            MockOwner.Items.Returns(new[] { id });
-            Behaviour.OnPickup(MockOwner);
+
+            MockOwner.GetInstanceCountOf(id).Returns(1);
+            Behaviour.OnPickup();
             _frameRate.Received(1).SetLimit(MockOwner, 20);
 
-            MockOwner.Items.Returns(new[] { id, id });
-            Behaviour.OnPickup(MockOwner);
+            MockOwner.GetInstanceCountOf(id).Returns(2);
+            PickUpCopy();
             _frameRate.Received(1).SetLimit(MockOwner, 15);
 
-            Behaviour.OnHealthChanged(MockOwner, null, new HealthState(10, 100), new HealthState(0, 100));
-            Behaviour.OnDespawn(MockOwner);
-            Behaviour.OnDestroy(MockOwner);
+            MockOwner.GetInstanceCountOf(id).Returns(3);
+            PickUpCopy();
+            _frameRate.Received(1).RemoveLimit(MockOwner);
+
+            Behaviour.OnHealthChanged(
+                null, new HealthState(10, 100), new HealthState(0, 100));
+
+            Behaviour.OnDestroy();
 
             _frameRate.Received(3).RemoveLimit(MockOwner);
         }

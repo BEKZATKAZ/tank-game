@@ -1,7 +1,5 @@
-using System.Collections.Generic;
 using Tanks.Shared.Entities;
 using Tanks.Shared.Entities.Health;
-using Tanks.Shared.Items;
 using Tanks.Shared.Items.Behaviours;
 using Tanks.Shared.Items.Data;
 using Tanks.Shared.Stats;
@@ -11,38 +9,32 @@ namespace Tanks.Server.Items.Behaviours.HealthBased
     [ItemBehaviour("burst-of-adrenaline")]
     public sealed class BurstOfAdrenalineBehaviour : ItemBehaviourBase
     {
-        private readonly HashSet<EntityId> _activated = new();
+        private bool _activated;
 
-        public override void OnPickup(IItemOwnerBehaviour owner)
+        public override void OnPickup()
         {
-            IHealthBehaviour health = owner.GetBehaviour<IHealthBehaviour>();
+            IHealthBehaviour health = Owner.GetBehaviour<IHealthBehaviour>();
             if (health is null) return;
 
-            TryActivate(owner, health.ServerState.Value);
+            TryActivate(health.ServerState.Value);
         }
 
         public override void OnHealthChanged(
-            IItemOwnerBehaviour owner, IEntityBehaviour from,
-            HealthState oldState, HealthState newState)
+            IEntityBehaviour from, HealthState oldState, HealthState newState)
         {
-            TryActivate(owner, newState);
+            TryActivate(newState);
         }
 
-        public override void OnDestroy(IItemOwnerBehaviour owner)
-        {
-            _activated.Remove(owner.Entity.Id);
-        }
-
-        private void TryActivate(IItemOwnerBehaviour owner, HealthState state)
+        private void TryActivate(HealthState state)
         {
             if (state.Current <= 0 || state.Current >= Config.GetStat("health-threshold").Value)
             {
                 return;
             }
 
-            if (_activated.Contains(owner.Entity.Id)) return;
+            if (_activated) return;
 
-            IStatOwnerBehaviour statOwner = owner.GetBehaviour<IStatOwnerBehaviour>();
+            IStatOwnerBehaviour statOwner = Owner.GetBehaviour<IStatOwnerBehaviour>();
             if (statOwner is null) return;
 
             float duration = Config.GetStat("duration").Value;
@@ -53,7 +45,7 @@ namespace Tanks.Server.Items.Behaviours.HealthBased
             statOwner.AddStat(
                 StatType.RateOfFire, rateOfFire.ValueType, rateOfFire.Value, duration);
 
-            _activated.Add(owner.Entity.Id);
+            _activated = true;
         }
     }
 }

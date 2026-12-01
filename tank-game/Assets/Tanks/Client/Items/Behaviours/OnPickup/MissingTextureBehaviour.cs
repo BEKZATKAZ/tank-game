@@ -37,11 +37,11 @@ namespace Tanks.Client.Items.Behaviours.OnPickup
             }
         }
 
-        public override void OnPickup(IItemOwnerBehaviour owner)
+        public override void OnPickup()
         {
-            if (owner.IsLocalPlayer == false)
+            if (Owner.IsLocalPlayer == false)
             {
-                SetSpriteVisibility(owner.Entity, isVisible: false);
+                SetSpriteVisibility(Owner.Entity, isVisible: false);
                 return;
             }
 
@@ -55,10 +55,9 @@ namespace Tanks.Client.Items.Behaviours.OnPickup
         }
 
         public override void OnHealthChanged(
-            IItemOwnerBehaviour owner, IEntityBehaviour from,
-            HealthState oldState, HealthState newState)
+            IEntityBehaviour from, HealthState oldState, HealthState newState)
         {
-            if (owner.IsLocalPlayer == false) return;
+            if (Owner.IsLocalPlayer == false) return;
             if (newState.Current > 0) return;
 
             foreach (IEntityBehaviour entity in _entityService.GetAllEntities())

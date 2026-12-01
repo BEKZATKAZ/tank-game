@@ -6,8 +6,7 @@ namespace Tanks.Shared.Items.Behaviours.DamageBased
     [ItemBehaviour("chicken-egg")]
     public sealed class ChickenEggBehaviour : ItemBehaviourBase
     {
-        public override void OnDealDamage(
-            IEntityBehaviour target, IItemOwnerBehaviour owner, ref float damage)
+        public override void OnDealDamage(IEntityBehaviour target, ref float damage)
         {
             HealthState state = target.GetBehaviour<IHealthBehaviour>().ServerState.Value;
 

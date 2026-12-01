@@ -2,6 +2,7 @@
 using NUnit.Framework;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Reflection;
 using Tanks.Shared.Items;
 using Tanks.Shared.Items.Behaviours;
@@ -38,8 +39,26 @@ namespace Tanks.Shared.Tests.Items
             
             InitializeConfig();
 
-            Behaviour = CreateBehaviour();
-            Behaviour.Initialize(Config);
+            Behaviour = CreateInitializedBehaviour(MockOwner);
+        }
+
+        protected T CreateInitializedBehaviour(IItemOwnerBehaviour owner)
+        {
+            T behaviour = CreateBehaviour();
+            behaviour.Initialize(owner, Config);
+
+            ItemBehaviourBase[] behaviours = owner.GetAllBehaviours()
+                .Append(behaviour).ToArray();
+
+            owner.GetAllBehaviours().Returns(behaviours);
+            return behaviour;
+        }
+
+        protected T PickUpCopy()
+        {
+            T copy = CreateInitializedBehaviour(MockOwner);
+            copy.OnPickup();
+            return copy;
         }
 
         protected virtual T CreateBehaviour() => Activator.CreateInstance<T>();

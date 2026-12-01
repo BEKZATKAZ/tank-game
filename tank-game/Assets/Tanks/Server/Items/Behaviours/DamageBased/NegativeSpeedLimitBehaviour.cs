@@ -1,17 +1,10 @@
-using System.Collections.Generic;
+using System.Linq;
 using Tanks.Shared.Entities.Health;
-using Tanks.Shared.Items;
 using Tanks.Shared.Items.Behaviours;
 using Unity.Mathematics;
 
 namespace Tanks.Server.Items.Behaviours.DamageBased
 {
-    public class PlayerNegativeSpeedEntry
-    {
-        public float2 LastPosition;
-        public bool ShouldDamage;
-    }
-
     [ItemBehaviour("negative-speed-limit")]
     public sealed class NegativeSpeedLimitBehaviour : ItemBehaviourBase
     {
@@ -21,64 +14,64 @@ namespace Tanks.Server.Items.Behaviours.DamageBased
         }
 
         private readonly IDamageService _damageService;
-        private readonly Dictionary<IItemOwnerBehaviour, PlayerNegativeSpeedEntry> _entries =
-            new();
+        private float2 _lastPosition;
+        private bool _shouldDamage;
+        private bool _pickedUp;
+        private int _copyIndex;
 
-        public override void OnPickup(IItemOwnerBehaviour owner)
+        public override void OnPickup()
         {
-            if (_entries.ContainsKey(owner)) return;
+            _lastPosition = Owner.Transform.WorldPosition;
 
-            _entries[owner] = new PlayerNegativeSpeedEntry
-            {
-                LastPosition = owner.Transform.WorldPosition
-            };
+            _copyIndex = Owner.GetAllBehaviours()
+                .OfType<NegativeSpeedLimitBehaviour>().TakeWhile(copy => copy != this)
+                .Count();
+
+            _pickedUp = true;
         }
 
-        public override void OnDestroy(IItemOwnerBehaviour owner)
-        {
-            _entries.Remove(owner);
-        }
+        public override void OnDestroy() => _pickedUp = false;
 
-        public override void OnTick(IItemOwnerBehaviour owner, int tick, float tickDelta)
+        public override void OnTick(int tick, float tickDelta)
         {
-            if (_entries.ContainsKey(owner) == false) return;
+            if (_pickedUp == false) return;
 
-            PlayerNegativeSpeedEntry entry = Calculate(owner);
+            TrackMovement();
 
             if (tick % 10 != 0) return;
 
-            if (entry.ShouldDamage)
+            if (_shouldDamage)
             {
                 uint damage = (uint)Config.GetStat("damage").Value;
-                HealthEventId eventId = HealthEventId.Create(GetType(), tick);
+
+                HealthEventId eventId = HealthEventId.Create(
+                    GetType(), (tick, _copyIndex));
 
                 _damageService.Damage(
-                    damage, owner.Entity, owner.Entity, eventId, includeStats: false);
+                    damage, Owner.Entity, Owner.Entity, eventId, includeStats: false);
             }
 
-            entry.ShouldDamage = false;
+            _shouldDamage = false;
         }
 
-        private PlayerNegativeSpeedEntry Calculate(IItemOwnerBehaviour owner)
+        private void TrackMovement()
         {
-            PlayerNegativeSpeedEntry entry = _entries[owner];
-            float2 currentPosition = owner.Transform.WorldPosition;
+            float2 currentPosition = Owner.Transform.WorldPosition;
 
-            float2 difference = currentPosition - entry.LastPosition;
-            entry.LastPosition = currentPosition;
+            float2 difference = currentPosition - _lastPosition;
+            _lastPosition = currentPosition;
             float length = math.length(difference);
 
-            // Prevent taking damage on telepors or little movement
-            if (length <= 0.2f || length > 10) return entry;
+            // Prevent taking damage on teleports or little movement
+            if (length <= 0.2f || length > 10) return;
 
             float2 direction = math.normalizesafe(difference);
-            float dot = math.dot(direction, owner.Transform.Right);
+            float dot = math.dot(direction, Owner.Transform.Right);
 
             // Only damage forward movement
-            if (dot <= 0.75f) return entry;
+            if (dot <= 0.75f) return;
 
-            entry.ShouldDamage = true;
-            return entry;
+            _shouldDamage = true;
         }
     }
 }

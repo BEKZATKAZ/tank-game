@@ -15,7 +15,6 @@ MonoBehaviour:
   _items:
   - _identifier: bloodlust
     _tier: 2
-    _onPickUpActions: []
     _playerStats: []
     _itemStats:
     - key: damage
@@ -26,9 +25,12 @@ MonoBehaviour:
       value:
         Value: 10
         Type: 2
+    _category: 0
+    _weaponConfig: {fileID: 0}
+    _activeConfig:
+      CooldownSeconds: 0
   - _identifier: jar-of-powder
     _tier: 2
-    _onPickUpActions: []
     _playerStats:
     - key: 0
       value:
@@ -36,27 +38,36 @@ MonoBehaviour:
         Value: 50
         ValueType: 1
     _itemStats: []
+    _category: 0
+    _weaponConfig: {fileID: 0}
+    _activeConfig:
+      CooldownSeconds: 0
   - _identifier: lucky-shot
     _tier: 2
-    _onPickUpActions: []
     _playerStats: []
     _itemStats:
     - key: damage
       value:
         Value: 30
         Type: 1
+    _category: 0
+    _weaponConfig: {fileID: 0}
+    _activeConfig:
+      CooldownSeconds: 0
   - _identifier: no-honor
     _tier: 2
-    _onPickUpActions: []
     _playerStats: []
     _itemStats:
     - key: increase
       value:
         Value: 35
         Type: 1
+    _category: 0
+    _weaponConfig: {fileID: 0}
+    _activeConfig:
+      CooldownSeconds: 0
   - _identifier: stats-light
     _tier: 2
-    _onPickUpActions: []
     _playerStats: []
     _itemStats:
     - key: damage-boost
@@ -83,9 +94,12 @@ MonoBehaviour:
       value:
         Value: 7.5
         Type: 2
+    _category: 0
+    _weaponConfig: {fileID: 0}
+    _activeConfig:
+      CooldownSeconds: 0
   - _identifier: thorns
     _tier: 2
-    _onPickUpActions: []
     _playerStats:
     - key: 2
       value:
@@ -97,39 +111,52 @@ MonoBehaviour:
       value:
         Value: 25
         Type: 0
+    _category: 0
+    _weaponConfig: {fileID: 0}
+    _activeConfig:
+      CooldownSeconds: 0
   - _identifier: weapon_bomb-launcher
     _tier: 2
-    _onPickUpActions:
-    - {fileID: 11400000, guid: 3858939155c585f49a14e3a4ef34f436, type: 2}
     _playerStats: []
     _itemStats: []
+    _category: 2
+    _weaponConfig: {fileID: 11400000, guid: 2c74d28dbefbe7945be2ad9e78ca8d3d, type: 2}
+    _activeConfig:
+      CooldownSeconds: 0
   - _identifier: weapon_flashbang
     _tier: 2
-    _onPickUpActions:
-    - {fileID: 11400000, guid: 3dfa791db1854eedb485bc8963db5bce, type: 2}
     _playerStats: []
     _itemStats: []
+    _category: 2
+    _weaponConfig: {fileID: 11400000, guid: ad52e62a57ee41cbb7538e9804df70b4, type: 2}
+    _activeConfig:
+      CooldownSeconds: 0
   - _identifier: weapon_freebie
     _tier: 2
-    _onPickUpActions:
-    - {fileID: 11400000, guid: 17178cb79194f335d98df86d8d37d44a, type: 2}
     _playerStats: []
     _itemStats: []
+    _category: 2
+    _weaponConfig: {fileID: 11400000, guid: 0f231b3ecb08739d059a02714933f20a, type: 2}
+    _activeConfig:
+      CooldownSeconds: 0
   - _identifier: weapon_ignited-balls
     _tier: 2
-    _onPickUpActions:
-    - {fileID: 11400000, guid: 937b242f7727d05b4c88dd701270ee71, type: 2}
     _playerStats: []
     _itemStats: []
+    _category: 2
+    _weaponConfig: {fileID: 11400000, guid: 5e6829c2348f0253539bd95928bdf3c5, type: 2}
+    _activeConfig:
+      CooldownSeconds: 0
   - _identifier: weapon_twin-barrel
     _tier: 2
-    _onPickUpActions:
-    - {fileID: 11400000, guid: fc8bfd5a8d77c8b4b9d62558a41ddea2, type: 2}
     _playerStats: []
     _itemStats: []
+    _category: 2
+    _weaponConfig: {fileID: 11400000, guid: 9cb5c126155e6834cb5599c128fa24a5, type: 2}
+    _activeConfig:
+      CooldownSeconds: 0
   - _identifier: beeswax-armor
     _tier: 4
-    _onPickUpActions: []
     _playerStats:
     - key: 2
       value:
@@ -142,9 +169,12 @@ MonoBehaviour:
         Value: 35
         ValueType: 1
     _itemStats: []
+    _category: 0
+    _weaponConfig: {fileID: 0}
+    _activeConfig:
+      CooldownSeconds: 0
   - _identifier: max-level
     _tier: 4
-    _onPickUpActions: []
     _playerStats:
     - key: 2
       value:
@@ -176,9 +206,12 @@ MonoBehaviour:
       value:
         Value: 5
         Type: 2
+    _category: 0
+    _weaponConfig: {fileID: 0}
+    _activeConfig:
+      CooldownSeconds: 0
   - _identifier: noclip
     _tier: 4
-    _onPickUpActions: []
     _playerStats:
     - key: 1
       value:
@@ -190,15 +223,20 @@ MonoBehaviour:
       value:
         Value: 8
         Type: 2
+    _category: 0
+    _weaponConfig: {fileID: 0}
+    _activeConfig:
+      CooldownSeconds: 0
   - _identifier: weapon_fireball
     _tier: 4
-    _onPickUpActions:
-    - {fileID: 11400000, guid: 57191586331b71bc92946c53926f8af1, type: 2}
     _playerStats: []
     _itemStats: []
+    _category: 2
+    _weaponConfig: {fileID: 11400000, guid: d7244bb2cc4f0cdcd520299b294d0681, type: 2}
+    _activeConfig:
+      CooldownSeconds: 0
   - _identifier: burst-of-adrenaline
     _tier: 1
-    _onPickUpActions: []
     _playerStats: []
     _itemStats:
     - key: duration
@@ -217,9 +255,12 @@ MonoBehaviour:
       value:
         Value: 50
         Type: 1
+    _category: 0
+    _weaponConfig: {fileID: 0}
+    _activeConfig:
+      CooldownSeconds: 0
   - _identifier: chilling-couch
     _tier: 1
-    _onPickUpActions: []
     _playerStats: []
     _itemStats:
     - key: interval
@@ -230,18 +271,24 @@ MonoBehaviour:
       value:
         Value: 4
         Type: 0
+    _category: 0
+    _weaponConfig: {fileID: 0}
+    _activeConfig:
+      CooldownSeconds: 0
   - _identifier: flattering-flower
     _tier: 1
-    _onPickUpActions: []
     _playerStats: []
     _itemStats:
     - key: duration
       value:
         Value: 5
         Type: 2
+    _category: 0
+    _weaponConfig: {fileID: 0}
+    _activeConfig:
+      CooldownSeconds: 0
   - _identifier: girls-bag
     _tier: 1
-    _onPickUpActions: []
     _playerStats:
     - key: 0
       value:
@@ -277,18 +324,24 @@ MonoBehaviour:
       value:
         Value: 2
         Type: 0
+    _category: 0
+    _weaponConfig: {fileID: 0}
+    _activeConfig:
+      CooldownSeconds: 0
   - _identifier: health-up
     _tier: 1
-    _onPickUpActions: []
     _playerStats: []
     _itemStats:
     - key: health
       value:
         Value: 60
         Type: 0
+    _category: 0
+    _weaponConfig: {fileID: 0}
+    _activeConfig:
+      CooldownSeconds: 0
   - _identifier: heavy-treads
     _tier: 1
-    _onPickUpActions: []
     _playerStats:
     - key: 2
       value:
@@ -306,9 +359,12 @@ MonoBehaviour:
         Value: -16
         ValueType: 1
     _itemStats: []
+    _category: 0
+    _weaponConfig: {fileID: 0}
+    _activeConfig:
+      CooldownSeconds: 0
   - _identifier: hibernation
     _tier: 1
-    _onPickUpActions: []
     _playerStats:
     - key: 2
       value:
@@ -320,14 +376,20 @@ MonoBehaviour:
       value:
         Value: 4
         Type: 2
+    _category: 0
+    _weaponConfig: {fileID: 0}
+    _activeConfig:
+      CooldownSeconds: 0
   - _identifier: random-teleport
     _tier: 1
-    _onPickUpActions: []
     _playerStats: []
     _itemStats: []
+    _category: 0
+    _weaponConfig: {fileID: 0}
+    _activeConfig:
+      CooldownSeconds: 0
   - _identifier: supplies-in-the-fridge
     _tier: 1
-    _onPickUpActions: []
     _playerStats: []
     _itemStats:
     - key: increase
@@ -338,21 +400,28 @@ MonoBehaviour:
       value:
         Value: -1.5
         Type: 0
+    _category: 0
+    _weaponConfig: {fileID: 0}
+    _activeConfig:
+      CooldownSeconds: 0
   - _identifier: weapon_freezing-gun
     _tier: 1
-    _onPickUpActions:
-    - {fileID: 11400000, guid: ee336958eeb3eb9438896c99ca8404bb, type: 2}
     _playerStats: []
     _itemStats: []
+    _category: 2
+    _weaponConfig: {fileID: 11400000, guid: 9ed8f2410fffeab42886e0ad29de917b, type: 2}
+    _activeConfig:
+      CooldownSeconds: 0
   - _identifier: weapon_machine-gun
     _tier: 1
-    _onPickUpActions:
-    - {fileID: 11400000, guid: 9c6d8bae6749bca42b5f9e18b842165f, type: 2}
     _playerStats: []
     _itemStats: []
+    _category: 2
+    _weaponConfig: {fileID: 11400000, guid: 17b5427cc6eedb94b9a5a6143f917927, type: 2}
+    _activeConfig:
+      CooldownSeconds: 0
   - _identifier: chicken-egg
     _tier: 0
-    _onPickUpActions: []
     _playerStats: []
     _itemStats:
     - key: damage
@@ -363,18 +432,24 @@ MonoBehaviour:
       value:
         Value: 90
         Type: 0
+    _category: 0
+    _weaponConfig: {fileID: 0}
+    _activeConfig:
+      CooldownSeconds: 0
   - _identifier: health-up-mini
     _tier: 0
-    _onPickUpActions: []
     _playerStats: []
     _itemStats:
     - key: health
       value:
         Value: 20
         Type: 0
+    _category: 0
+    _weaponConfig: {fileID: 0}
+    _activeConfig:
+      CooldownSeconds: 0
   - _identifier: pillow-protection
     _tier: 0
-    _onPickUpActions: []
     _playerStats:
     - key: 2
       value:
@@ -382,9 +457,12 @@ MonoBehaviour:
         Value: 3
         ValueType: 0
     _itemStats: []
+    _category: 0
+    _weaponConfig: {fileID: 0}
+    _activeConfig:
+      CooldownSeconds: 0
   - _identifier: rapid-loader
     _tier: 0
-    _onPickUpActions: []
     _playerStats:
     - key: 4
       value:
@@ -392,9 +470,12 @@ MonoBehaviour:
         Value: 0.4
         ValueType: 0
     _itemStats: []
+    _category: 0
+    _weaponConfig: {fileID: 0}
+    _activeConfig:
+      CooldownSeconds: 0
   - _identifier: rusty-part
     _tier: 0
-    _onPickUpActions: []
     _playerStats:
     - key: 0
       value:
@@ -402,9 +483,12 @@ MonoBehaviour:
         Value: 1.5
         ValueType: 0
     _itemStats: []
+    _category: 0
+    _weaponConfig: {fileID: 0}
+    _activeConfig:
+      CooldownSeconds: 0
   - _identifier: slippery-soap
     _tier: 0
-    _onPickUpActions: []
     _playerStats:
     - key: 1
       value:
@@ -417,9 +501,12 @@ MonoBehaviour:
         Value: -2
         ValueType: 0
     _itemStats: []
+    _category: 0
+    _weaponConfig: {fileID: 0}
+    _activeConfig:
+      CooldownSeconds: 0
   - _identifier: diminishing-returns
     _tier: 3
-    _onPickUpActions: []
     _playerStats: []
     _itemStats:
     - key: threshold
@@ -434,9 +521,12 @@ MonoBehaviour:
       value:
         Value: 150
         Type: 1
+    _category: 0
+    _weaponConfig: {fileID: 0}
+    _activeConfig:
+      CooldownSeconds: 0
   - _identifier: dna-reconstruction
     _tier: 3
-    _onPickUpActions: []
     _playerStats: []
     _itemStats:
     - key: damage-boost
@@ -479,9 +569,12 @@ MonoBehaviour:
       value:
         Value: -40
         Type: 1
+    _category: 0
+    _weaponConfig: {fileID: 0}
+    _activeConfig:
+      CooldownSeconds: 0
   - _identifier: like-a-diamond
     _tier: 3
-    _onPickUpActions: []
     _playerStats:
     - key: 0
       value:
@@ -509,9 +602,12 @@ MonoBehaviour:
         Value: 15
         ValueType: 1
     _itemStats: []
+    _category: 0
+    _weaponConfig: {fileID: 0}
+    _activeConfig:
+      CooldownSeconds: 0
   - _identifier: missing-texture
     _tier: 3
-    _onPickUpActions: []
     _playerStats:
     - key: 1
       value:
@@ -519,9 +615,12 @@ MonoBehaviour:
         Value: 0.5
         ValueType: 0
     _itemStats: []
+    _category: 0
+    _weaponConfig: {fileID: 0}
+    _activeConfig:
+      CooldownSeconds: 0
   - _identifier: negative-speed-limit
     _tier: 3
-    _onPickUpActions: []
     _playerStats:
     - key: 1
       value:
@@ -547,9 +646,12 @@ MonoBehaviour:
       value:
         Value: 90
         Type: 1
+    _category: 0
+    _weaponConfig: {fileID: 0}
+    _activeConfig:
+      CooldownSeconds: 0
   - _identifier: no-room-for-error
     _tier: 3
-    _onPickUpActions: []
     _playerStats:
     - key: 0
       value:
@@ -562,18 +664,24 @@ MonoBehaviour:
         Value: -99999
         ValueType: 0
     _itemStats: []
+    _category: 0
+    _weaponConfig: {fileID: 0}
+    _activeConfig:
+      CooldownSeconds: 0
   - _identifier: re-reroll
     _tier: 3
-    _onPickUpActions: []
     _playerStats: []
     _itemStats:
     - key: interval
       value:
         Value: 5
         Type: 2
+    _category: 0
+    _weaponConfig: {fileID: 0}
+    _activeConfig:
+      CooldownSeconds: 0
   - _identifier: retrofier
     _tier: 3
-    _onPickUpActions: []
     _playerStats: []
     _itemStats:
     - key: first
@@ -584,9 +692,12 @@ MonoBehaviour:
       value:
         Value: 35
         Type: 1
+    _category: 0
+    _weaponConfig: {fileID: 0}
+    _activeConfig:
+      CooldownSeconds: 0
   - _identifier: self-conscious
     _tier: 3
-    _onPickUpActions: []
     _playerStats:
     - key: 4
       value:
@@ -598,9 +709,12 @@ MonoBehaviour:
       value:
         Value: 100
         Type: 1
+    _category: 0
+    _weaponConfig: {fileID: 0}
+    _activeConfig:
+      CooldownSeconds: 0
   - _identifier: true-balance
     _tier: 3
-    _onPickUpActions: []
     _playerStats:
     - key: 0
       value:
@@ -617,12 +731,19 @@ MonoBehaviour:
       value:
         Value: 5
         Type: 0
+    _category: 0
+    _weaponConfig: {fileID: 0}
+    _activeConfig:
+      CooldownSeconds: 0
   - _identifier: unlucky-shot
     _tier: 3
-    _onPickUpActions: []
     _playerStats: []
     _itemStats:
     - key: damage
       value:
         Value: 60
         Type: 0
+    _category: 0
+    _weaponConfig: {fileID: 0}
+    _activeConfig:
+      CooldownSeconds: 0

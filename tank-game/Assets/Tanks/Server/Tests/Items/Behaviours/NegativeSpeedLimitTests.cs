@@ -23,14 +23,12 @@ namespace Tanks.Server.Tests.Items.Behaviours
             AddItemStat("decrease", new ItemStat { Value = 90 });
         }
 
-        protected override NegativeSpeedLimitBehaviour CreateBehaviour()
-        {
-            _damageService = Substitute.For<IDamageService>();
-            return new NegativeSpeedLimitBehaviour(_damageService);
-        }
+        protected override NegativeSpeedLimitBehaviour CreateBehaviour() =>
+            new NegativeSpeedLimitBehaviour(_damageService);
 
         public override void Setup()
         {
+            _damageService = Substitute.For<IDamageService>();
             base.Setup();
             MockOwner.Transform.Right.Returns(new float2(1, 0));
         }
@@ -45,10 +43,10 @@ namespace Tanks.Server.Tests.Items.Behaviours
         [TestCase(11, 0, false)]
         public void Tick_OnlyForwardMovementCausesDamage(float x, float y, bool shouldDamage)
         {
-            Behaviour.OnPickup(MockOwner);
+            Behaviour.OnPickup();
             MockOwner.Transform.WorldPosition.Returns(new float2(x, y));
 
-            Behaviour.OnTick(MockOwner, 10, 0.02f);
+            Behaviour.OnTick(10, 0.02f);
 
             if (shouldDamage) AssertDamage(MockOwner, 10);
             else _damageService.DidNotReceiveWithAnyArgs().Damage(default, default);
@@ -57,11 +55,11 @@ namespace Tanks.Server.Tests.Items.Behaviours
         [Test]
         public void Tick_UsesCurrentFacingDirection()
         {
-            Behaviour.OnPickup(MockOwner);
+            Behaviour.OnPickup();
             MockOwner.Transform.Right.Returns(new float2(0, -1));
             MockOwner.Transform.WorldPosition.Returns(new float2(0, -1));
 
-            Behaviour.OnTick(MockOwner, 10, 0.02f);
+            Behaviour.OnTick(10, 0.02f);
 
             AssertDamage(MockOwner, 10);
         }
@@ -69,17 +67,17 @@ namespace Tanks.Server.Tests.Items.Behaviours
         [Test]
         public void Tick_ForwardMovementBetweenIntervals_DamagesOnceThenResets()
         {
-            Behaviour.OnPickup(MockOwner);
+            Behaviour.OnPickup();
             MockOwner.Transform.WorldPosition.Returns(new float2(1, 0));
 
-            Behaviour.OnTick(MockOwner, 1, 0.02f);
+            Behaviour.OnTick(1, 0.02f);
             _damageService.DidNotReceiveWithAnyArgs().Damage(default, default);
 
-            Behaviour.OnTick(MockOwner, 10, 0.02f);
+            Behaviour.OnTick(10, 0.02f);
             AssertDamage(MockOwner, 10);
             _damageService.ClearReceivedCalls();
 
-            Behaviour.OnTick(MockOwner, 20, 0.02f);
+            Behaviour.OnTick(20, 0.02f);
 
             _damageService.DidNotReceiveWithAnyArgs().Damage(default, default);
         }
@@ -87,13 +85,13 @@ namespace Tanks.Server.Tests.Items.Behaviours
         [Test]
         public void Tick_ReversingAfterForwardMovement_DoesNotReusePickupPosition()
         {
-            Behaviour.OnPickup(MockOwner);
+            Behaviour.OnPickup();
             MockOwner.Transform.WorldPosition.Returns(new float2(2, 0));
-            Behaviour.OnTick(MockOwner, 10, 0.02f);
+            Behaviour.OnTick(10, 0.02f);
             _damageService.ClearReceivedCalls();
 
             MockOwner.Transform.WorldPosition.Returns(new float2(1, 0));
-            Behaviour.OnTick(MockOwner, 20, 0.02f);
+            Behaviour.OnTick(20, 0.02f);
 
             _damageService.DidNotReceiveWithAnyArgs().Damage(default, default);
         }
@@ -101,13 +99,13 @@ namespace Tanks.Server.Tests.Items.Behaviours
         [Test]
         public void Tick_AfterTeleport_TracksMovementFromNewPosition()
         {
-            Behaviour.OnPickup(MockOwner);
+            Behaviour.OnPickup();
             MockOwner.Transform.WorldPosition.Returns(new float2(100, 0));
-            Behaviour.OnTick(MockOwner, 10, 0.02f);
+            Behaviour.OnTick(10, 0.02f);
             _damageService.DidNotReceiveWithAnyArgs().Damage(default, default);
 
             MockOwner.Transform.WorldPosition.Returns(new float2(101, 0));
-            Behaviour.OnTick(MockOwner, 20, 0.02f);
+            Behaviour.OnTick(20, 0.02f);
 
             AssertDamage(MockOwner, 20);
         }
@@ -116,37 +114,59 @@ namespace Tanks.Server.Tests.Items.Behaviours
         public void Pickup_AtNonzeroPosition_DoesNotCountSpawnAsMovement()
         {
             MockOwner.Transform.WorldPosition.Returns(new float2(5, 0));
-            Behaviour.OnPickup(MockOwner);
+            Behaviour.OnPickup();
 
-            Behaviour.OnTick(MockOwner, 10, 0.02f);
+            Behaviour.OnTick(10, 0.02f);
 
             _damageService.DidNotReceiveWithAnyArgs().Damage(default, default);
         }
 
         [Test]
-        public void Pickup_Twice_PreservesPendingDamage()
+        public void Pickup_SecondCopyDoesNotInheritPendingDamage()
         {
-            Behaviour.OnPickup(MockOwner);
+            Behaviour.OnPickup();
             MockOwner.Transform.WorldPosition.Returns(new float2(1, 0));
-            Behaviour.OnTick(MockOwner, 1, 0.02f);
+            Behaviour.OnTick(1, 0.02f);
 
-            Behaviour.OnPickup(MockOwner);
-            Behaviour.OnTick(MockOwner, 10, 0.02f);
+            NegativeSpeedLimitBehaviour second = PickUpCopy();
+
+            Behaviour.OnTick(10, 0.02f);
+            second.OnTick(10, 0.02f);
 
             AssertDamage(MockOwner, 10);
         }
 
         [Test]
+        public void Tick_StackedDamageUsesDistinctHealthEventIds()
+        {
+            Behaviour.OnPickup();
+            NegativeSpeedLimitBehaviour second = PickUpCopy();
+            MockOwner.Transform.WorldPosition.Returns(new float2(1, 0));
+
+            Behaviour.OnTick(10, 0.02f);
+            second.OnTick(10, 0.02f);
+
+            AssertDamage(MockOwner, 10);
+
+            uint damage = (uint)Config.GetStat("damage").Value;
+            HealthEventId secondEvent =
+                HealthEventId.Create(typeof(NegativeSpeedLimitBehaviour), (10, 1));
+
+            _damageService.Received(1).Damage(
+                damage, MockOwner.Entity, MockOwner.Entity, secondEvent, false);
+        }
+
+        [Test]
         public void Destroy_ClearsPendingDamageAndPickupStartsAtCurrentPosition()
         {
-            Behaviour.OnPickup(MockOwner);
+            Behaviour.OnPickup();
             MockOwner.Transform.WorldPosition.Returns(new float2(1, 0));
-            Behaviour.OnTick(MockOwner, 1, 0.02f);
-            Behaviour.OnDestroy(MockOwner);
-            Behaviour.OnTick(MockOwner, 10, 0.02f);
+            Behaviour.OnTick(1, 0.02f);
+            Behaviour.OnDestroy();
+            Behaviour.OnTick(10, 0.02f);
 
-            Behaviour.OnPickup(MockOwner);
-            Behaviour.OnTick(MockOwner, 20, 0.02f);
+            NegativeSpeedLimitBehaviour copy = PickUpCopy();
+            copy.OnTick(20, 0.02f);
 
             _damageService.DidNotReceiveWithAnyArgs().Damage(default, default);
         }
@@ -156,24 +176,25 @@ namespace Tanks.Server.Tests.Items.Behaviours
         {
             IItemOwnerBehaviour other = Substitute.For<IItemOwnerBehaviour>();
             other.Transform.Right.Returns(new float2(1, 0));
-            Behaviour.OnPickup(MockOwner);
-            Behaviour.OnPickup(other);
+            Behaviour.OnPickup();
+            NegativeSpeedLimitBehaviour otherCopy = CreateInitializedBehaviour(other);
+            otherCopy.OnPickup();
             MockOwner.Transform.WorldPosition.Returns(new float2(1, 0));
 
-            Behaviour.OnTick(MockOwner, 1, 0.02f);
-            Behaviour.OnTick(other, 10, 0.02f);
+            Behaviour.OnTick(1, 0.02f);
+            otherCopy.OnTick(10, 0.02f);
             _damageService.DidNotReceiveWithAnyArgs().Damage(default, default);
 
-            Behaviour.OnTick(MockOwner, 10, 0.02f);
+            Behaviour.OnTick(10, 0.02f);
 
             AssertDamage(MockOwner, 10);
         }
 
         [Test]
-        public void Tick_AuthoritativeDamageService_AppliesSharedSelfDamageReduction()
+        public void Tick_AuthoritativeDamageService_BypassesSelfDamageModifiers()
         {
             SharedBehaviour reduction = new SharedBehaviour();
-            reduction.Initialize(Config);
+            reduction.Initialize(MockOwner, Config);
 
             MockOwner.Entity.IsValid.Returns(true);
             MockOwner.Entity.GetBehaviour<IStatOwnerBehaviour>().Returns((IStatOwnerBehaviour)null);
@@ -185,21 +206,21 @@ namespace Tanks.Server.Tests.Items.Behaviours
                 .Require<IAuthoritativeHealth>();
 
             NegativeSpeedLimitBehaviour behaviour = new NegativeSpeedLimitBehaviour(new AuthoritativeDamageService());
-            behaviour.Initialize(Config);
-            behaviour.OnPickup(MockOwner);
+            behaviour.Initialize(MockOwner, Config);
+            behaviour.OnPickup();
 
             MockOwner.Transform.WorldPosition.Returns(new float2(1, 0));
-            behaviour.OnTick(MockOwner, 10, 0.02f);
+            behaviour.OnTick(10, 0.02f);
 
-            HealthEventId eventId = HealthEventId.Create(typeof(NegativeSpeedLimitBehaviour), 10);
+            HealthEventId eventId = HealthEventId.Create(typeof(NegativeSpeedLimitBehaviour), (10, 0));
             health.Received(1).Damage(8, MockOwner.Entity, eventId);
         }
 
         private void AssertDamage(IItemOwnerBehaviour owner, int tick)
         {
             _damageService.Received(1).Damage(
-                8, owner.Entity, owner.Entity,
-                HealthEventId.Create(typeof(NegativeSpeedLimitBehaviour), tick), false);
+                (uint)Config.GetStat("damage").Value, owner.Entity, owner.Entity,
+                HealthEventId.Create(typeof(NegativeSpeedLimitBehaviour), (tick, 0)), false);
         }
     }
 }

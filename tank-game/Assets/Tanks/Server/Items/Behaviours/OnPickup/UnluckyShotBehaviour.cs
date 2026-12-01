@@ -1,7 +1,6 @@
 ﻿using System.Linq;
 using Tanks.Shared.Entities;
 using Tanks.Shared.Entities.Health;
-using Tanks.Shared.Items;
 using Tanks.Shared.Items.Behaviours;
 using Tanks.Shared.Teams;
 using Unity.Mathematics;
@@ -23,7 +22,7 @@ namespace Tanks.Server.Items.Behaviours.OnPickup
         private readonly IEntityService _entityService;
         private readonly IDamageService _damageService;
 
-        public override void OnPickup(IItemOwnerBehaviour owner)
+        public override void OnPickup()
         {
             var alivePlayers = _entityService
                 .GetAllEntities()
@@ -53,7 +52,7 @@ namespace Tanks.Server.Items.Behaviours.OnPickup
 
             // Don't count stats for pure damage
             _damageService.Damage(
-                damage, chosenPlayer, owner.Entity, eventId, includeStats: false);
+                damage, chosenPlayer, Owner.Entity, eventId, includeStats: false);
         }
     }
 }

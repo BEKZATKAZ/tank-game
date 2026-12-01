@@ -10,7 +10,7 @@ using UnityEngine;
 
 namespace Tanks.UI.Gameplay.ItemList
 {
-    public sealed class ItemListEntry
+    public readonly struct ItemListEntry
     {
         public ItemListEntry(ItemIdentifier id, Sprite icon, int count)
         {
@@ -19,9 +19,9 @@ namespace Tanks.UI.Gameplay.ItemList
             Count = count;
         }
 
-        public ItemIdentifier Id { get; }
-        public Sprite Icon { get; }
-        public int Count { get; }
+        public readonly ItemIdentifier Id;
+        public readonly Sprite Icon;
+        public readonly int Count;
     }
 
     public sealed class ItemListViewModel : IViewModel, IMessageHandler<ItemPickedUp>, IDisposable
@@ -34,8 +34,10 @@ namespace Tanks.UI.Gameplay.ItemList
             _bus = bus;
             _clientItemDatabase = clientItemDatabase;
             _clientEntityService = clientEntityService;
+
             _bus.RegisterHandler<ItemPickedUp>(this);
             _clientEntityService.Changed += OnPossessed;
+
             OnPossessed(null, _clientEntityService.GetPossessedEntity());
         }
 

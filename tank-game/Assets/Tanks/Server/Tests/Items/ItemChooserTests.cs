@@ -1,11 +1,11 @@
 ﻿using NUnit.Framework;
 using System.Collections.Generic;
 using System.Linq;
-using Tanks.Core.Helpers;
 using Tanks.Server.Items.Pickups;
 using Tanks.Shared.Items;
 using Tanks.Shared.Items.Data;
 using Tanks.Shared.Stats;
+using Tanks.Shared.Weapons.Data;
 
 namespace Tanks.Server.Tests.Items
 {
@@ -16,10 +16,13 @@ namespace Tanks.Server.Tests.Items
 
         public IReadOnlyDictionary<StatType, PlayerStat> PlayerStats => PlayerStatsDictionary;
         public IReadOnlyDictionary<string, ItemStat> ItemStats => ItemStatsDictionary;
-        public IEnumerable<ItemActionConfigBase> OnPickUpActions { get; set; }
 
         public Dictionary<StatType, PlayerStat> PlayerStatsDictionary { get; set; } = new();
         public Dictionary<string, ItemStat> ItemStatsDictionary { get; set; } = new();
+
+        public ItemCategory Category { get; set; }
+        public IWeaponConfig WeaponConfig { get; set; }
+        public ActiveItemConfig ActiveConfig { get; set; }
 
         public ItemStat GetStat(string name)
         {

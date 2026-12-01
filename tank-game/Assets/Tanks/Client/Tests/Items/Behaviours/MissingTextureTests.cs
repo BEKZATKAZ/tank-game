@@ -42,7 +42,7 @@ namespace Tanks.Client.Tests.Items.Behaviours
         public void OnPickup_LocalPlayer_EveryoneHides()
         {
             MockOwner.IsLocalPlayer.Returns(true);
-            Behaviour.OnPickup(MockOwner);
+            Behaviour.OnPickup();
 
             foreach (IEntityBehaviour entity in _entityService.GetAllEntities())
             {
@@ -56,7 +56,7 @@ namespace Tanks.Client.Tests.Items.Behaviours
         public void OnPickup_OtherPlayer_SelfHide()
         {
             MockOwner.IsLocalPlayer.Returns(false);
-            Behaviour.OnPickup(MockOwner);
+            Behaviour.OnPickup();
 
             MockOwner.Entity
                 .Require<IEntityRenderer>()
@@ -90,7 +90,7 @@ namespace Tanks.Client.Tests.Items.Behaviours
                 entity.GetBehaviour<IItemOwnerBehaviour>().Returns(null as IItemOwnerBehaviour);
             }
 
-            Behaviour.OnHealthChanged(MockOwner, null, default, new HealthState(0, 100));
+            Behaviour.OnHealthChanged(null, default, new HealthState(0, 100));
 
             foreach (IEntityBehaviour entity in _entityService.GetAllEntities())
             {
@@ -114,7 +114,7 @@ namespace Tanks.Client.Tests.Items.Behaviours
         public void OnHealthChanged_OtherPlayer_DoesNothing()
         {
             MockOwner.IsLocalPlayer.Returns(false);
-            Behaviour.OnHealthChanged(MockOwner, null, default, new HealthState(0, 100));
+            Behaviour.OnHealthChanged(null, default, new HealthState(0, 100));
 
             foreach (IEntityBehaviour entity in _entityService.GetAllEntities())
             {

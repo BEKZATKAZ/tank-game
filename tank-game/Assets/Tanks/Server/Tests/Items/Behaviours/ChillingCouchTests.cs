@@ -3,7 +3,6 @@ using NSubstitute;
 using NUnit.Framework;
 using Tanks.Server.Items.Behaviours.OnPickup;
 using Tanks.Shared.Adapters;
-using Tanks.Shared.Items;
 using Tanks.Shared.Items.Data;
 using Tanks.Shared.Stats;
 using Tanks.Shared.Tests.Items;
@@ -26,8 +25,6 @@ namespace Tanks.Server.Tests.Items.Behaviours
         {
             base.Setup();
             MockOwner.IsServer.Returns(true);
-            ItemIdentifier id = Config.Identifier;
-            MockOwner.Items.Returns(new[] { id, id });
             MockOwner.Transform.WorldPosition.Returns(float2.zero);
             MockOwner.Transform.WorldRotation.Returns(Angle.FromDegrees(0));
             _stats = MockOwner.Entity.GetBehaviour<IStatOwnerBehaviour>();
@@ -43,49 +40,54 @@ namespace Tanks.Server.Tests.Items.Behaviours
             _stats.GetStat(Arg.Any<StatType>(), Arg.Any<float>())
                 .Returns(args => _values[(StatType)args[0]]);
             _stats.GetMaximum(Arg.Any<StatType>()).Returns(100);
-            Behaviour.OnPickup(MockOwner);
+            Behaviour.OnPickup();
         }
 
         [Test]
-        public void Tick_WaitsFullIntervalAndStacksIncreaseOnce()
+        public void Tick_WaitsFullIntervalForEachCopy()
         {
-            Behaviour.OnTick(MockOwner, 9, 9);
+            ChillingCouchBehaviour second = PickUpCopy();
+
+            Behaviour.OnTick(9, 9);
+            second.OnTick(9, 9);
             _stats.DidNotReceiveWithAnyArgs().AddStat(default, default, default, default);
 
-            Behaviour.OnTick(MockOwner, 10, 1);
+            Behaviour.OnTick(10, 1);
+            second.OnTick(10, 1);
 
-            _stats.Received(1).AddStat(StatType.Damage, StatValueType.Flat, 2);
+            _stats.Received(2).AddStat(
+                StatType.Damage, StatValueType.Flat, Config.GetStat("increase").Value);
         }
 
         [Test]
         public void Tick_SkipsHighestWhenCapped()
         {
             _stats.GetMaximum(StatType.Damage).Returns(30);
-            Behaviour.OnTick(MockOwner, 10, 10);
+            Behaviour.OnTick(10, 10);
 
-            _stats.Received(1).AddStat(StatType.Defense, StatValueType.Flat, 2);
+            _stats.Received(1).AddStat(StatType.Defense, StatValueType.Flat, Config.GetStat("increase").Value);
         }
 
         [Test]
         public void Tick_BodyRotationResetsProgress()
         {
-            Behaviour.OnTick(MockOwner, 9, 9);
+            Behaviour.OnTick(9, 9);
             MockOwner.Transform.WorldRotation.Returns(Angle.FromDegrees(1));
-            Behaviour.OnTick(MockOwner, 10, 1);
-            Behaviour.OnTick(MockOwner, 19, 9);
+            Behaviour.OnTick(10, 1);
+            Behaviour.OnTick(19, 9);
 
             _stats.DidNotReceiveWithAnyArgs().AddStat(default, default, default, default);
 
-            Behaviour.OnTick(MockOwner, 20, 1);
+            Behaviour.OnTick(20, 1);
 
-            _stats.Received(1).AddStat(StatType.Damage, StatValueType.Flat, 2);
+            _stats.Received(1).AddStat(StatType.Damage, StatValueType.Flat, Config.GetStat("increase").Value);
         }
 
         [Test]
         public void Tick_AllStatsCapped_DoesNotAddAnything()
         {
             _stats.GetMaximum(Arg.Any<StatType>()).Returns(args => _values[(StatType)args[0]]);
-            Behaviour.OnTick(MockOwner, 10, 10);
+            Behaviour.OnTick(10, 10);
 
             _stats.DidNotReceiveWithAnyArgs().AddStat(default, default, default, default);
         }

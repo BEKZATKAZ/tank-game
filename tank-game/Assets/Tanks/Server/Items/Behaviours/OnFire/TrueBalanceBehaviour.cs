@@ -22,7 +22,7 @@ namespace Tanks.Server.Items.Behaviours.OnFire
         private readonly IEntityService _entityService;
         private readonly IDamageService _damageService;
 
-        public override void OnFire(IItemOwnerBehaviour owner, WeaponUsed message)
+        public override void OnFire(WeaponUsed message)
         {
             uint healStat = (uint)(Config.GetStat("heal").Value);
 
@@ -31,7 +31,8 @@ namespace Tanks.Server.Items.Behaviours.OnFire
                 IItemOwnerBehaviour statOwner = entity.GetBehaviour<IItemOwnerBehaviour>();
 
                 // Players with this item are not affected
-                if (statOwner is null || statOwner.Items.Contains(Config.Identifier)) continue;
+                if (statOwner is null ||
+                    statOwner.GetInstanceCountOf(Config.Identifier) > 0) continue;
 
                 _damageService.Heal(healStat, entity);
             }

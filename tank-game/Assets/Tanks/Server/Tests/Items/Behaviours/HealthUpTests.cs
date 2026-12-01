@@ -18,7 +18,7 @@ namespace Tanks.Server.Tests.Items.Behaviours
         [Test]
         public void PickUp_Heals()
         {
-            Behaviour.OnPickup(MockOwner);
+            Behaviour.OnPickup();
             var health = MockOwner.GetBehaviour<IHealthBehaviour>().Require<IAuthoritativeHealth>();
             health.Received(1).Heal((uint)Config.GetStat("health").Value);
         }

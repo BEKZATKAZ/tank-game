@@ -16,8 +16,8 @@ MonoBehaviour:
   _tier: 1
   _playerStats: []
   _itemStats: []
-  _onPickUpActions:
-  - {fileID: 11400000, guid: ee336958eeb3eb9438896c99ca8404bb, type: 2}
+  _category: 2
+  _weaponConfig: {fileID: 11400000, guid: 9ed8f2410fffeab42886e0ad29de917b, type: 2}
   _iconMaterial: {fileID: -876546973899608171, guid: 9680fbb573735774aaa7e0c722f9aad3, type: 3}
   _icon: {fileID: 21300000, guid: 2cac1f996770edf418aed95f604b8636, type: 3}
   _accentColor: {r: 0.25490198, g: 0.4392157, b: 1, a: 1}

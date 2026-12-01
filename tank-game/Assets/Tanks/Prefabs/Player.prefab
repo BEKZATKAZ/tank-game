@@ -1243,6 +1243,7 @@ GameObject:
   - component: {fileID: 9163817232548363890}
   - component: {fileID: 7538523708768715558}
   - component: {fileID: 1217353675794160710}
+  - component: {fileID: 4919327897303583987}
   - component: {fileID: 5075868166914636794}
   - component: {fileID: 2277372136857350510}
   - component: {fileID: 3623627063252432586}
@@ -1560,6 +1561,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Tanks.Shared::Tanks.Shared.Items.ItemOwnerBehaviour
   ShowTopMostFoldoutHeaderGroup: 1
   _accent: {fileID: 2143697946900647390}
+--- !u!114 &4919327897303583987
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7983979346145053049}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80801d92ba9304c4f873af7d5d0a4ac9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Tanks.Shared::Tanks.Shared.Items.WeaponItemBehaviour
+  ShowTopMostFoldoutHeaderGroup: 1
 --- !u!114 &5075868166914636794
 MonoBehaviour:
   m_ObjectHideFlags: 0

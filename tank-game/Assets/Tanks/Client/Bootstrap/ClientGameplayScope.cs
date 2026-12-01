@@ -15,6 +15,7 @@ using Tanks.Client.Weapons;
 using Tanks.Localization;
 using Tanks.Shared.Bootstrap;
 using Tanks.Shared.Entities.Health;
+using Tanks.Shared.Generation;
 using Unity.Multiplayer;
 using UnityEngine;
 using VContainer;
@@ -69,6 +70,9 @@ namespace Tanks.Client.Bootstrap
             builder.Register<ISpectatorTargetProvider, SpectatorTargetProvider>(Lifetime.Singleton);
 
             builder.Register<IClientItemDatabase, ClientItemDatabase>(Lifetime.Singleton);
+            builder.Register<CurrentTilemapService>(Lifetime.Singleton);
+            builder.RegisterBuildCallback(resolver =>
+                resolver.Resolve<CurrentTilemapService>().Subscribe());
             builder.Register<IHitstopService, HitstopService>(Lifetime.Singleton);
             builder.Register<IStressService, StressService>(Lifetime.Singleton);
             builder.Register<IShotIdGenerator, ShotIdGenerator>(Lifetime.Singleton);
