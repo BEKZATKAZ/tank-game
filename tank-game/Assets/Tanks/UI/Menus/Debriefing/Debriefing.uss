@@ -10,16 +10,16 @@
 }
 
 .debriefing-panel {
-    width: 90%;
-    max-width: 1400px;
-    height: 90%;
+    width: 60%;
+    height: 60%;
+    max-width: 1000px;
     max-height: 92%;
     min-height: 0;
     padding: 24px;
 }
 
 .debriefing-title {
-    font-size: 44px;
+    font-size: 38px;
     -unity-text-align: middle-left;
     margin-bottom: 24px;
     flex-shrink: 0;
@@ -38,7 +38,7 @@
 .debriefing-row {
     flex-direction: row;
     align-items: center;
-    min-height: 72px;
+    min-height: 50px;
     flex-shrink: 0;
 }
 
@@ -46,7 +46,7 @@
     flex-grow: 1;
     min-width: 220px;
     -unity-text-align: middle-left;
-    font-size: 32px;
+    font-size: 22px;
     white-space: normal;
 }
 
@@ -65,7 +65,6 @@
 }
 
 .debriefing-reward .unity-label, .debriefing-xp-reward {
-    font-size: 28px;
     -unity-text-align: middle-left;
 }
 
@@ -87,7 +86,6 @@
 }
 
 .debriefing-levels .unity-label, .debriefing-xp {
-    font-size: 28px;
     -unity-text-align: middle-left;
 }
 
@@ -123,5 +121,4 @@
     flex-grow: 1;
     white-space: normal;
     -unity-text-align: middle-left;
-    font-size: 28px;
 }

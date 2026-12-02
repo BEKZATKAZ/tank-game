@@ -6,7 +6,7 @@
 
 .screen {
 	width: 100%;
-	padding: 100px 420px;
+	padding: 40px 420px;
 	align-items: center;
 	justify-content: center;
 	flex-shrink: 0;
@@ -14,7 +14,7 @@
 
 .screen__title {
 	color: #ff0f0f;
-	font-size: 48px;
+	font-size: 32px;
 	width: 100%;
 	-unity-text-align: upper-left;
 }
@@ -22,7 +22,6 @@
 .screen__content {
 	width: 100%;
 	color: rgb(215, 215, 215);
-	font-size: 24px;
 	white-space: normal;
 	-unity-text-align: upper-left;
 }

@@ -1,5 +1,5 @@
 .unity-base-dropdown__label {
-    font-size: 22px;
+    font-size: 18px;
 }
 
 .reward-card #RewardTitle {
@@ -93,7 +93,7 @@
     flex-shrink: 1;
     min-width: 0;
     margin-left: 20px;
-    font-size: 34px;
+    font-size: 28px;
     letter-spacing: 2px;
     white-space: normal;
     -unity-text-align: middle-left;
@@ -101,7 +101,6 @@
 }
 
 .item-browser__description, .item-browser__tier {
-    font-size: 22px;
     white-space: normal;
     -unity-text-align: upper-left;
 }
@@ -151,7 +150,6 @@
 }
 
 .leaderboards .unity-popup-field {
-    font-size: 22px;
     min-height: 50px;
     flex-grow: 0;
     flex-shrink: 1;
@@ -216,7 +214,6 @@
 }
 
 .leaderboards__row Label {
-    font-size: 22px;
     letter-spacing: 1px;
     word-spacing: 2px;
     white-space: nowrap;
@@ -279,7 +276,6 @@
 .leaderboards__status,
 .leaderboards__own-label {
     flex-shrink: 0;
-    font-size: 20px;
     letter-spacing: 1px;
     margin: 5px 0;
 }
@@ -295,13 +291,12 @@
     flex-grow: 1;
     padding: 10px;
     margin: 0 4px;
-    font-size: 22px;
     letter-spacing: 1px;
 }
 
 .leaderboards__page {
     min-width: 90px;
-    font-size: 20px;
+    font-size: 18px;
     letter-spacing: 1px;
 }
 
@@ -309,7 +304,7 @@
     flex-grow: 1;
     justify-content: center;
     align-self: center;
-    min-width: 400px;
+    min-width: 350px;
     padding-bottom: 40px;
 }
 
@@ -319,12 +314,12 @@
 }
 
 .main-buttons *.menu-highlighted:enabled {
-    font-size: 40px;
+    font-size: 34px;
 }
 
 .game-title {
     -unity-font-style: bold;
-    font-size: 80px;
+    font-size: 70px;
 }
 
 .notice {
@@ -332,105 +327,8 @@
     opacity: 0.2;
     bottom: 0;
     left: 0;
-    margin: 15px 30px;
-    font-size: 20px;
-}
-
-.settings-section {
-    flex-grow: 1;
-    justify-content: center;
-    width: 100%;
-    background-color: rgba(0, 0, 0, 0.75);
-}
-
-.settings {
-    min-width: 800px;
-    align-self: center;
-}
-
-.settings-bottom {
-    flex-direction: row;
-    margin-top: 40px;
-}
-
-.settings-bottom * {
-    margin: 0 5px;
-    flex: 1 0 auto;
-}
-
-.setting {
-    flex-direction: row;
-    flex-grow: 1;
-    margin: 5px 0;
-    height: 70px;
-}
-
-.setting__label {
-    width: 400px;
-    -unity-text-align: middle-left;
-}
-
-.setting-dropdown__value {
-    flex: 1 0 auto;
-    width: 360px;
-    white-space: normal;
-    -unity-font-style: bold;
-    -unity-text-align: middle-center;
-}
-
-.setting .unity-base-slider {
-    flex-grow: 1;
-    background-image: none;
-    background-color: transparent;
-    filter: none;
-    margin: 0;
-    padding: 0;
-}
-
-.setting .unity-base-slider > .setting__label {
-    flex-shrink: 0;
-}
-
-.setting .unity-base-slider .unity-base-slider__input {
-    flex-grow: 1;
-    min-width: 320px;
-    margin: 0;
-    background-image: none;
-    background-color: transparent;
-    align-self: center;
-    height: 30px;
-}
-
-.setting .unity-base-slider__tracker {
-    background-color: var(--bg);
-    top: 50%;
-    height: 4px;
-    margin-top: -2px;
-}
-
-.setting .unity-base-slider__dragger {
-    top: 50%;
-    width: 20px;
-    height: 20px;
-    margin-top: -10px;
-}
-
-.setting .unity-base-slider.menu-highlighted:enabled .unity-base-slider__tracker,
-.setting .unity-base-slider:focus:enabled .unity-base-slider__tracker {
-    background-color: var(--text-color);
-}
-
-.setting .unity-base-slider.menu-highlighted:enabled .unity-base-slider__dragger,
-.setting .unity-base-slider:focus:enabled .unity-base-slider__dragger {
-    background-color: var(--text-color);
-    -unity-background-image-tint-color: var(--text-color);
-    scale: 1.2 1.2;
-}
-
-.setting.menu-highlighted:enabled > .setting__label,
-.setting .unity-base-slider.menu-highlighted:enabled .setting__label,
-.setting .unity-base-slider:focus:enabled .setting__label {
-    -unity-font-style: bold;
+    margin: 15px 25px;
+    font-size: 16px;
 }
 
 .lobby-browser-section {
@@ -482,13 +380,12 @@
 .lobby-name {
     flex-grow: 1;
     -unity-text-align: middle-left;
-    font-size: 28px;
+    font-size: 24px;
 }
 
 .lobby-member-count {
     -unity-text-align: middle-right;
     -unity-font-style: bold;
-    font-size: 26px;
 }
 
 .lobby-room-section {
@@ -530,7 +427,7 @@
 }
 
 .lobby-chat__title {
-    font-size: 28px;
+    font-size: 24px;
     -unity-font-style: bold;
     -unity-text-align: middle-left;
     margin: 6px 10px;
@@ -556,7 +453,6 @@
 
 .chat-server-message > .unity-label {
     color: var(--text-secondary-color);
-    font-size: 20px;
 }
 
 .lobby-chat__composer {
@@ -583,12 +479,12 @@
 
 .lobby-room__name {
     flex-grow: 1;
-    font-size: 32px;
+    font-size: 28px;
     -unity-text-align: middle-left;
 }
 
 .lobby-room__code {
-    font-size: 30px;
+    font-size: 26px;
     -unity-text-align: middle-right;
     -unity-font-style: bold;
 }
@@ -636,7 +532,7 @@
 
 .loading-label {
     color: rgba(255, 255, 255, 0.7);
-    font-size: 32px;
+    font-size: 28px;
     width: 100%;
     height: 100%;
     position: absolute;
@@ -662,13 +558,13 @@
 }
 
 .currency-box > .unity-label {
-    font-size: 38px;
+    font-size: 30px;
 }
 
 .currency-icon {
-    width: 48px;
-    height: 48px;
-    margin-right: 16px;
+    width: 42px;
+    height: 42px;
+    margin-right: 14px;
     flex-shrink: 0;
     -unity-background-scale-mode: scale-to-fit;
     -unity-background-image-tint-color: white;
@@ -695,7 +591,7 @@
 
 .currency-tooltip__title {
     -unity-text-align: upper-left;
-    font-size: 28px;
+    font-size: 24px;
     margin-bottom: 12px;
 }
 
@@ -726,7 +622,7 @@
     right: 0;
     top: 0;
     bottom: 0;
-    font-size: 40px;
+    font-size: 32px;
 }
 
 .rewards-row {
@@ -748,7 +644,7 @@
 .reward-timer {
     margin-top: 8px;
     margin-bottom: 12px;
-    font-size: 32px;
+    font-size: 28px;
 }
 
 .claim-button {
@@ -783,7 +679,7 @@
     padding: 8px 20px;
     margin-left: 8px;
     margin-right: 8px;
-    font-size: 30px;
+    font-size: 26px;
 }
 
 .cosmetic-tabs .selected-tab {
@@ -829,7 +725,7 @@
 .cosmetic-title {
     height: 34px;
     -unity-text-align: middle-center;
-    font-size: 30px;
+    font-size: 26px;
 }
 
 .cosmetic-preview {
@@ -852,7 +748,6 @@
     padding: 8px 10px;
     margin: 0;
     flex-shrink: 0;
-    font-size: 26px;
     letter-spacing: 0;
     word-spacing: 0;
     white-space: nowrap;
@@ -886,14 +781,13 @@
 
 .cosmetic-card .purchase-price {
     flex-shrink: 0;
-    font-size: 26px;
+    font-size: 22px;
     white-space: nowrap;
 }
 
 .cosmetic-card .purchase-original-price {
     flex-shrink: 0;
     margin-right: 6px;
-    font-size: 18px;
     color: var(--text-secondary-color);
     white-space: nowrap;
 }
@@ -906,7 +800,6 @@
     position: absolute;
     top: 12px;
     right: 12px;
-    font-size: 22px;
     color: yellow;
 }
 

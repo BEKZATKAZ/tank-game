@@ -1,7 +1,6 @@
 .spectator-controls__name {
     align-self: center;
     max-width: 320px;
-    font-size: 24px;
     white-space: nowrap;
     text-overflow: ellipsis;
     text-shadow: 1px 1px 1px rgb(0, 0, 0);
@@ -11,7 +10,7 @@
     position: absolute;
     width: 100%;
     height: 100%;
-    font-size: 160px;
+    font-size: 140px;
     text-shadow: 0 0 2px rgba(0, 0, 0, 0.95);
     -unity-text-align: middle-center;
 }
@@ -22,7 +21,7 @@
 }
 
 .eliminated-title {
-    font-size: 80px;
+    font-size: 60px;
     color: red;
     text-shadow: 4px 4px 0 rgba(0, 0, 0, 0.95);
     -unity-text-align: middle-center;
@@ -30,14 +29,14 @@
 
 .eliminated-subtitle {
     color: var(--text-secondary-color);
-    font-size: 40px;
+    font-size: 30px;
     text-shadow: 2px 2px 2px rgb(0, 0, 0);
     -unity-text-align: middle-center;
 }
 
 .spectator-controls {
     position: absolute;
-    bottom: 25px;
+    bottom: 20px;
     left: 0;
     right: 0;
     flex-direction: row;
@@ -47,7 +46,6 @@
 .spectator-controls__button {
     margin: 0 12px;
     padding: 12px 24px;
-    font-size: 24px;
 }
 
 .spectator-controls__button:disabled {
@@ -55,13 +53,13 @@
 }
 
 .item-description {
-    margin: 80px 80px 0 0;
+    margin: 60px 60px 0 0;
     padding: 32px;
     position: absolute;
     top: 0;
     right: 0;
-    min-width: 450px;
-    max-width: 600px;
+    min-width: 400px;
+    max-width: 550px;
     transition: opacity 0.1s Ease 0s;
     filter: drop-shadow(0 0 20 black);
 }
@@ -74,28 +72,26 @@
 .item-description__name {
     flex-shrink: 1;
     margin-left: 20px;
-    font-size: 34px;
+    font-size: 28px;
     letter-spacing: 2px;
     -unity-text-align: middle-left;
     -unity-font-style: bold;
 }
 
 .item-description__icon {
-    width: 48px;
-    height: 48px;
+    height: auto;
+    aspect-ratio: 1;
     -unity-background-scale-mode: scale-to-fit;
     -unity-background-image-tint-color: white;
 }
 
 .item-description__description {
-    font-size: 22px;
     white-space: normal;
     -unity-text-align: upper-left;
 }
 
 .item-description__tier {
     padding-top: 24px;
-    font-size: 22px;
     -unity-font-style: bold;
     -unity-text-align: upper-left;
 }
@@ -112,28 +108,26 @@
 .item-tagline__background {
     flex-grow: 0;
     flex-direction: row;
-    padding: 32px;
+    padding: 30px;
     min-width: 600px;
     max-width: 1000px;
     transition: opacity 0.1s Ease 0s;
 }
 
 .item-tagline__icon {
-    width: 68px;
-    height: 68px;
+    height: auto;
+    aspect-ratio: 1;
     -unity-background-scale-mode: scale-to-fit;
     -unity-background-image-tint-color: white;
 }
 
 .item-tagline__text-content {
     flex-direction: column;
-    font-size: 22px;
     margin: 0 60px 0 20px;
 }
 
 .item-tagline__name {
-    margin-bottom: 2px;
-    font-size: 24px;
+    margin-bottom: 4px;
     -unity-text-align: middle-left;
     -unity-font-style: bold;
 }
@@ -153,8 +147,8 @@
 
 .player-stats__tank {
     align-self: flex-start;
-    width: 300px;
-    height: 300px;
+    width: 260px;
+    height: 260px;
     background-color: white;
 }
 
@@ -211,13 +205,12 @@
     align-self: flex-end;
     flex-direction: column-reverse;
     flex-shrink: 0;
-    margin-left: 30px;
-    left: -50px;
+    left: -35px;
 }
 
 .player-effects__circle {
-    width: 40px;
-    height: 40px;
+    width: 36px;
+    height: 36px;
     flex-shrink: 0;
     border-radius: 20px;
     align-items: center;
@@ -225,8 +218,8 @@
 }
 
 .player-effects__icon {
-    width: 24px;
-    height: 24px;
+    width: 22px;
+    height: 22px;
     -unity-background-scale-mode: scale-to-fit;
     -unity-background-image-tint-color: white;
 }
@@ -238,13 +231,13 @@
 }
 
 .timer-counter {
-    font-size: 64px;
-    letter-spacing: 5px;
+    font-size: 60px;
     -unity-font-style: bold;
 }
 
 .timer-text {
-    font-size: 20px;
+    margin-top: -2px;
+    font-size: 18px;
     color: var(--text-secondary-color);
     -unity-font-style: bold;
 }
@@ -260,7 +253,7 @@
 }
 
 .game-stats__header {
-    font-size: 48px;
+    font-size: 36px;
     padding: 30px;
     -unity-text-align: middle-center;
     -unity-font-style: bold;
@@ -271,15 +264,14 @@
 }
 
 .game-stats__list-header * {
-    width: 120px;
-    height: 40px;
+    width: 100px;
     margin-bottom: 10px;
     -unity-background-image-tint-color: gray;
     -unity-background-scale-mode: scale-to-fit;
 }
 
 .game-stats__eliminations {
-    margin-left: 440px;
+    margin-left: 300px;
 }
 
 .game-stats .unity-scroll-view {
@@ -287,9 +279,8 @@
 }
 
 .game-stats__player {
-    font-size: 30px;
     flex-direction: row;
-    padding: 20px 40px;
+    padding: 12px 40px;
 }
 
 .game-stats__player-eliminations,
@@ -297,12 +288,12 @@
 .game-stats__player-deaths,
 .game-stats__player-victories,
 .game-stats__player-ping {
-    width: 120px;
+    width: 100px;
     -unity-text-align: middle-center;
 }
 
 .game-stats__player-name {
-    width: 400px;
+    width: 260px;
     -unity-text-align: middle-left;
 }
 
@@ -329,14 +320,14 @@
 
 .stat {
     flex-direction: row;
-    margin-bottom: 8px;
-    opacity: 0.5;
+    margin-bottom: 12px;
+    opacity: 0.4;
     -unity-text-align: middle-left;
 }
 
 .stat-icon {
-    width: 64px;
-    height: 52px;
+    width: 48px;
+    height: 40px;
     -unity-background-scale-mode: scale-to-fit;
     -unity-background-image-tint-color: white;
 }
@@ -359,18 +350,16 @@
     padding: 2px 8px;
     border-radius: 6px;
     background-color: rgba(0, 0, 0, 0.75);
-    font-size: 22px;
 }
 
 .stat-value {
-    margin-left: 15px;
-    font-size: 32px;
+    margin-left: 20px;
+    font-size: 24px;
     opacity: 0.75;
 }
 
 .stat-change {
     margin-left: 30px;
-    font-size: 26px;
     opacity: 0.5;
 }
 
@@ -387,7 +376,6 @@
     align-items: center;
     margin-bottom: 8px;
     padding: 16px 32px;
-    font-size: 24px;
 }
 
 .killfeed__name {
@@ -406,18 +394,18 @@
 .item-list {
     position: absolute;
     right: 80px;
-    width: 210px;
+    width: 248px;
     flex-direction: row;
     flex-wrap: wrap;
     justify-content: flex-start;
     overflow: visible;
-    opacity: 0.5;
+    opacity: 0.4;
 }
 
 .item-list__icon {
-    width: 50px;
-    height: 50px;
-    margin: 10px;
+    width: 46px;
+    height: 46px;
+    margin: 8px;
     flex-shrink: 0;
     overflow: visible;
     -unity-background-scale-mode: scale-to-fit;
@@ -428,7 +416,6 @@
     position: absolute;
     right: 0;
     bottom: 0;
-    font-size: 24px;
     text-shadow: 1px 1px 2px black;
     -unity-font-style: bold;
 }

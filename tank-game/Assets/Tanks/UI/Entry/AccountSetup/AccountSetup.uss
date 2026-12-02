@@ -11,13 +11,13 @@
 }
 
 #AccountSetupHeader {
-	font-size: 42px;
+	font-size: 38px;
 	margin-bottom: 15px;
 	-unity-text-align: middle-center;
 }
 
 .unity-text-field {
-	font-size: 28px;
+	font-size: 24px;
 	margin-bottom: 25px;
 	border-width: 2px;
 }
@@ -40,7 +40,7 @@
 }
 
 #PolicyHeader {
-    font-size: 36px;
+    font-size: 30px;
     margin-bottom: 12px;
     -unity-text-align: middle-center;
 }
@@ -55,7 +55,6 @@
 
 #PolicyText, #PolicyError, #PolicyLoading, #PolicyConsent {
     white-space: normal;
-    font-size: 20px;
     -unity-text-align: middle-left;
 }
 
@@ -82,5 +81,4 @@
     margin-left: 12px;
     padding: 12px 20px;
     -unity-text-align: middle-center;
-    font-size: 24px;
 }

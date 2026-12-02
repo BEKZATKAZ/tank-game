@@ -11,7 +11,7 @@
     padding: 0;
     color: var(--text-color);
     border-color: var(--border-color);
-    font-size: 24px;
+    font-size: 20px;
     letter-spacing: 5px;
     word-spacing: 10px;
     -unity-text-align: middle-center;
@@ -44,9 +44,9 @@
 .unity-button,
 .unity-base-field {
     color: rgba(243, 243, 243, 0.6);
-    font-size: 32px;
+    font-size: 28px;
     border-width: 0;
-    padding: 20px 40px;
+    padding: 16px 32px;
     background-image: var(--bg-image);
     background-color: rgba(0, 0, 0, 0);
     filter: drop-shadow(3 6 0 rgba(0, 0, 0, 0.5));
