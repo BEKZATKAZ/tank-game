@@ -29,6 +29,7 @@ namespace Tanks.UI.Gameplay.PlayerStats
 
         public BindableProperty<float> InstantHealthOverlay { get; } = new(1);
         public BindableProperty<float> RedHealthOverlay { get; } = new(1);
+        public BindableProperty<string> HealthText { get; } = new("100 HP");
         public BindableProperty<Color> TankColor { get; } = new(Color.white);
 
         private readonly IMessageBus _bus;
@@ -53,6 +54,8 @@ namespace Tanks.UI.Gameplay.PlayerStats
 
             // Authoritative health arrives, overlay unfreezes
             _lastFrozenTime = -1;
+
+            HealthText.Value = $"{message.AuthoritativeState.Current} HP";
         }
 
         public void Handle(HealthChangedFromPrediction message, IMessageSender sender)
@@ -92,6 +95,8 @@ namespace Tanks.UI.Gameplay.PlayerStats
 
             TankColor.Value = Color.white;
             _latestAuthoritativeOverlay = state.Current;
+
+            HealthText.Value = $"{state.Current} HP";
         }
 
         private void OnHealthChanged(in HealthState oldState, in HealthState newState)
