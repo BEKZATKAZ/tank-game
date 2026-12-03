@@ -33,12 +33,6 @@ namespace Tanks.Shared.Items.Data
             : StatValueType.Flat;
     }
 
-    [Serializable]
-    public struct ActiveItemConfig
-    {
-        public float CooldownSeconds;
-    }
-
     public interface IItemConfig
     {
         ItemIdentifier Identifier { get; }
@@ -49,7 +43,7 @@ namespace Tanks.Shared.Items.Data
 
         ItemCategory Category { get; }
         IWeaponConfig WeaponConfig { get; }
-        ActiveItemConfig ActiveConfig { get; }
+        IActiveItemConfig ActiveConfig { get; }
 
         ItemStat GetStat(string name);
     }
@@ -74,7 +68,7 @@ namespace Tanks.Shared.Items.Data
 
         public ItemCategory Category => _category;
         public IWeaponConfig WeaponConfig => _weaponConfig;
-        public ActiveItemConfig ActiveConfig => _activeConfig;
+        public IActiveItemConfig ActiveConfig => _activeConfig;
 
         public ItemStat GetStat(string name)
         {

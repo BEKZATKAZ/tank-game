@@ -22,7 +22,7 @@ namespace Tanks.Server.Tests.Items
 
         public ItemCategory Category { get; set; }
         public IWeaponConfig WeaponConfig { get; set; }
-        public ActiveItemConfig ActiveConfig { get; set; }
+        public IActiveItemConfig ActiveConfig { get; set; }
 
         public ItemStat GetStat(string name)
         {

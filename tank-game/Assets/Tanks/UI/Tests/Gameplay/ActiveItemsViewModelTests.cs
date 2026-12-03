@@ -40,7 +40,7 @@ namespace Tanks.UI.Tests.Gameplay
                 ItemIdentifier id = new ItemIdentifier("active");
 
                 config.Identifier.Returns(id);
-                config.ActiveConfig.Returns(new ActiveItemConfig { CooldownSeconds = 2.5f });
+                config.ActiveConfig.Returns(new ActiveItemConfig(cooldown: 2.5f));
                 clientConfig.Icon.Returns(icon);
                 _items.Get(id).Returns(clientConfig);
 

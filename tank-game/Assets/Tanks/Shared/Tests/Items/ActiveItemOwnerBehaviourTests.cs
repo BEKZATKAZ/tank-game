@@ -128,7 +128,7 @@ namespace Tanks.Shared.Tests.Items
 
             item.Identifier.Returns(new ItemIdentifier(id));
             item.Category.Returns(ItemCategory.Active);
-            item.ActiveConfig.Returns(new ActiveItemConfig { CooldownSeconds = 4 });
+            item.ActiveConfig.Returns(new ActiveItemConfig(cooldown: 4));
 
             return item;
         }
