@@ -1,6 +1,7 @@
 using Tanks.Client.Bootstrap;
 using Tanks.Client.Input;
 using Tanks.Core.Common.Scenes;
+using Tanks.UI.Gameplay.ActiveItems;
 using Tanks.UI.Gameplay.Effects;
 using Tanks.UI.Gameplay.Eliminated;
 using Tanks.UI.Gameplay.GameStats;
@@ -44,6 +45,7 @@ namespace Tanks.UI.Gameplay
             builder.Register<ItemDescriptionViewModel>(Lifetime.Transient);
             builder.Register<ItemTaglineViewModel>(Lifetime.Transient);
             builder.Register<ItemListViewModel>(Lifetime.Transient);
+            builder.Register<ActiveItemsViewModel>(Lifetime.Transient);
 
             builder.Register<PlayerHealthViewModel>(Lifetime.Transient);
             builder.Register<PlayerNamesViewModel>(Lifetime.Transient);

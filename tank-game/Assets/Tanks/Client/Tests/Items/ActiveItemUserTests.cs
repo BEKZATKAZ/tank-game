@@ -1,0 +1,74 @@
+using NSubstitute;
+using NUnit.Framework;
+using Tanks.Client.Input;
+using Tanks.Client.Items;
+using Tanks.Shared.Items.Active;
+
+namespace Tanks.Client.Tests.Items
+{
+    public sealed class ActiveItemUserTests
+    {
+        private IInputService<ItemInput> _input;
+        private IActiveItemOwnerBehaviour _owner;
+        private ActiveItemUser _user;
+
+        [SetUp]
+        public void SetUp()
+        {
+            _input = Substitute.For<IInputService<ItemInput>>();
+            _owner = Substitute.For<IActiveItemOwnerBehaviour>();
+            _user = new ActiveItemUser(_input);
+
+            _owner.IsOwner.Returns(true);
+            _owner.SlotCount.Returns(4);
+            _user.Initialize(_owner);
+        }
+
+        [Test]
+        public void Update_SelectsBeforeRequestingUse()
+        {
+            int index = _owner.SlotCount - 1;
+
+            _input.Read().Returns(new ItemInput
+            {
+                SelectionIndex = index,
+                IsUsePressed = true
+            });
+
+            _user.Update(0);
+
+            Received.InOrder(() =>
+            {
+                _owner.SelectItem(index);
+                _owner.RequestUsingSelectedAsClient();
+            });
+        }
+
+        [TestCase(-1)]
+        [TestCase(1)]
+        public void Update_RelativeSelectionWrapsAtBothEnds(int offset)
+        {
+            int last = _owner.SlotCount - 1;
+            int initial = offset < 0 ? 0 : last;
+            int expected = offset < 0 ? last : 0;
+
+            _owner.SelectedItemIndex.Returns(initial);
+            _input.Read().Returns(new ItemInput { SelectionIndexOffset = offset });
+
+            _user.Update(0);
+
+            _owner.Received(1).SelectItem(expected);
+            _owner.DidNotReceive().RequestUsingSelectedAsClient();
+        }
+
+        [Test]
+        public void Update_RemoteOwnerDoesNotConsumeLocalInput()
+        {
+            _owner.IsOwner.Returns(false);
+
+            _user.Update(0);
+
+            _input.DidNotReceive().Read();
+        }
+    }
+}

@@ -46,8 +46,7 @@ namespace Tanks.Client.Bootstrap
 
             base.Configure(builder);
 
-            builder.Register<IControlBindingService,
-                ControlBindingService>(Lifetime.Singleton);
+            builder.Register<IControlBindingService, ControlBindingService>(Lifetime.Singleton);
             builder.Register<DirectionalDriveResolverService>(Lifetime.Singleton);
             builder.Register<DriveCommandService>(Lifetime.Singleton);
 
@@ -63,6 +62,10 @@ namespace Tanks.Client.Bootstrap
             builder.Register<
                 IInputService<TurretInput>, 
                 TurretInputService>(Lifetime.Singleton);
+
+            builder.Register<
+                IInputService<ItemInput>,
+                ItemInputService>(Lifetime.Singleton);
 
             builder.Register<IClientEntityService, ClientEntityService>(Lifetime.Singleton);
             builder.Register<ICameraMainService, CameraMainService>(Lifetime.Singleton);

@@ -593,6 +593,10 @@ MonoBehaviour:
     m_Localized: Just don't blind yourself.
     m_Metadata:
       m_Items: []
+  - m_Id: 48334207218130944
+    m_Localized: Active Items
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

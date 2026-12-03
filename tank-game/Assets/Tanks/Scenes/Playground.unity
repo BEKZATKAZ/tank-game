@@ -6487,6 +6487,7 @@ GameObject:
   - component: {fileID: 1530439012}
   - component: {fileID: 1530439014}
   - component: {fileID: 1530439013}
+  - component: {fileID: 1530439099}
   - component: {fileID: 1530439015}
   - component: {fileID: 1530439017}
   - component: {fileID: 1530439016}
@@ -6627,6 +6628,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: de8349d95eb4481280ea619ea6d00e3d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Tanks.UI::Tanks.UI.Gameplay.Killfeed.KillfeedView
+  _showOnPlay: 1
+--- !u!114 &1530439099
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1530439003}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be63cbe0af3e4b8e9af33816022d51b4, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Tanks.UI::Tanks.UI.Gameplay.ActiveItems.ActiveItemsView
   _showOnPlay: 1
 --- !u!114 &1530439013
 MonoBehaviour:

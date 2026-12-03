@@ -31,7 +31,19 @@
             <ui:Label name="HealthShadow" text="75 HP" picking-mode="Ignore" class="player-stats__health-shadow" style="-unity-material: url(&quot;&quot;);"/>
             <ui:Label name="HealthCounter" text="75 HP" style="-unity-material: url(&quot;&quot;);"/>
         </ui:VisualElement>
-        <ui:VisualElement name="PlayerEffects" picking-mode="Ignore" class="player-effects"/>
+        <ui:VisualElement name="ActiveItems" class="active-items">
+            <ui:Label name="ActiveItemsHeader" class="active-items__header">
+                <Bindings>
+                    <UnityEngine.Localization.LocalizedString property="text" table="GUID:72df8041cb1f65b40958c98981ef1561" entry="Id(48334207218130944)"/>
+                </Bindings>
+            </ui:Label>
+            <ui:VisualElement name="Slots" class="active-items__content">
+                <Tanks.UI.Gameplay.ActiveItems.ActiveItemSlot/>
+                <Tanks.UI.Gameplay.ActiveItems.ActiveItemSlot slot-number="2"/>
+                <Tanks.UI.Gameplay.ActiveItems.ActiveItemSlot slot-number="3"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="PlayerEffects" picking-mode="Ignore" class="player-effects"/>
+        </ui:VisualElement>
     </ui:VisualElement>
     <ui:VisualElement name="PlayerStats" class="stats">
         <Tanks.UI.Gameplay.PlayerStats.PlayerStatElement icon="project://database/Assets/Tanks/Art/Stats/Stat_Speed.png?fileID=21300000&amp;guid=fde38c6e8dcbbde4e816c132830850fb&amp;type=3#Stat_Speed" name="Speed" type="Speed"/>
