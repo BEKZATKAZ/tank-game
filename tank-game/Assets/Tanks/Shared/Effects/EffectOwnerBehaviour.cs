@@ -14,30 +14,6 @@ namespace Tanks.Shared.Effects
         Removed
     }
 
-    public readonly struct EffectEntry
-    {
-        public EffectEntry(int startTick, float duration, IEntityBehaviour from)
-            : this(default, startTick, duration, from, 0)
-        {
-        }
-
-        public EffectEntry(
-            EffectType type, int startTick, float duration, IEntityBehaviour from, ulong order = 0)
-        {
-            Type = type;
-            StartTick = startTick;
-            Duration = duration;
-            From = from;
-            Order = order;
-        }
-
-        public readonly EffectType Type;
-        public readonly int StartTick;
-        public readonly float Duration;
-        public readonly IEntityBehaviour From;
-        public readonly ulong Order;
-    }
-
     [RequireComponent(typeof(EntityBehaviour))]
     public sealed class EffectOwnerBehaviour : NetworkBehaviourExtended, IEffectOwnerBehaviour
     {
@@ -49,23 +25,26 @@ namespace Tanks.Shared.Effects
         public IEntityBehaviour Entity { get; private set; }
 
         private readonly Dictionary<EffectType, EffectEntry> _effects = new();
+        private readonly Dictionary<EffectType, bool> _immuneToEffects = new();
         private readonly Dictionary<EffectId, EffectEntry> _entries = new();
+
         private readonly Dictionary<(Entities.EntityId From, string Producer, EffectType Type), EffectId> _sources = new();
         private readonly Dictionary<EffectId, (Entities.EntityId From, string Producer, EffectType Type)> _sourcesById = new();
-        
+
         private int _lastTick;
         private float _tickDelta;
         private ulong _nextOrder;
         private bool _clearing;
+        private bool _ignoringWalls;
         private Rigidbody2D _body;
         private LayerMask _originalExcludedLayers;
-        private bool _ignoringWalls;
 
         [Inject] private readonly IEntityService _entityService;
 
         [Rpc(SendTo.NotServer, InvokePermission = RpcInvokePermission.Server)]
         private void OverrideEffectClientRpc(
-            EffectId id, EffectType type, int startTick, float duration, Entities.EntityId from, ulong order)
+            EffectId id, EffectType type, int startTick, float duration,
+            Entities.EntityId from, ulong order)
         {
             IEntityBehaviour fromEntity = from == default ? null : _entityService.GetById(from);
             SetEffect(id, new EffectEntry(type, startTick, duration, fromEntity, order));
@@ -75,6 +54,15 @@ namespace Tanks.Shared.Effects
         private void RemoveEffectClientRpc(EffectId id, EffectEndReason reason)
         {
             RemoveEffect(id, reason);
+        }
+
+        public void SetImmune(EffectType type, bool immune)
+        {
+            _immuneToEffects[type] = immune;
+
+            if (immune == false) return;
+
+            RemoveEffects(type, EffectEndReason.Removed);
         }
 
         public bool HasEffect(EffectId id)
@@ -132,6 +120,7 @@ namespace Tanks.Shared.Effects
         private void ApplyEffect(EffectId id, EffectEntry entry)
         {
             if (_clearing) return;
+            if (_immuneToEffects.TryGetValue(entry.Type, out bool immune) && immune) return;
 
             SetEffect(id, entry);
             if (IsServer == false) return;
@@ -235,8 +224,13 @@ namespace Tanks.Shared.Effects
                 found = true;
             }
 
-            if (found == false) _effects.Remove(type);
-            else _effects[type] = new EffectEntry(
+            if (found == false)
+            {
+                _effects.Remove(type);
+                return;
+            }
+
+            _effects[type] = new EffectEntry(
                 type, longest.StartTick, longest.Duration, latest.From, latest.Order);
         }
 

@@ -15,6 +15,7 @@ namespace Tanks.Shared.Effects
 
         bool HasEffect(EffectId id);
         bool TryGetEffect(EffectId id, out EffectEntry entry);
+        void SetImmune(EffectType type, bool immune);
 
         // Always creates an independent entry.
         EffectId AddEffect(EffectType type, float duration, IEntityBehaviour from = null);
