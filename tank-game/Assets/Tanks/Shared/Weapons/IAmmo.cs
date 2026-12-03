@@ -15,6 +15,7 @@ namespace Tanks.Shared.Weapons
 
     public interface IAmmo : IReadOnlyAmmo
     {
+        void Add(ushort amount = 1);
         void Consume(ushort amount = 1);
         void Tick(float deltaTime);
     }
@@ -30,7 +31,15 @@ namespace Tanks.Shared.Weapons
         public ushort Current { get; protected set; }
         public ushort Max { get; }
 
-        public bool CanConsume(ushort amount = 1) => Current - amount >= 0;
+        public void Add(ushort amount = 1)
+        {
+            Current = (ushort)math.min(Max, Current + amount);
+        }
+
+        public bool CanConsume(ushort amount = 1)
+        {
+            return Current - amount >= 0;
+        }
 
         public virtual void Consume(ushort amount = 1)
         {
@@ -81,6 +90,7 @@ namespace Tanks.Shared.Weapons
         public ushort Current => 1;
         public ushort Max => 1;
 
+        public void Add(ushort amount = 1) { }
         public bool CanConsume(ushort amount = 1) => true;
         public void Consume(ushort amount = 1) { }
         public void Tick(float deltaTime) { }

@@ -21,6 +21,57 @@ namespace Tanks.Shared.Tests.Weapons
     public class AmmoTests
     {
         [Test]
+        public void FixedAmmo_AddWithoutAmount_RestoresOneRound()
+        {
+            IAmmo ammo = new FixedAmmo(10);
+
+            ammo.Consume(ammo.Max);
+            ammo.Add();
+
+            Assert.That(ammo.Current, Is.EqualTo(1));
+        }
+
+        [TestCase((ushort)0)]
+        [TestCase((ushort)3)]
+        [TestCase(ushort.MaxValue)]
+        public void FixedAmmo_Add_ClampsAtCapacity(ushort amount)
+        {
+            IAmmo ammo = new FixedAmmo(10);
+
+            ammo.Consume(5);
+            int expected = Math.Min(ammo.Max, ammo.Current + amount);
+
+            ammo.Add(amount);
+
+            Assert.That(ammo.Current, Is.EqualTo(expected));
+        }
+
+        [Test]
+        public void RegeneratingAmmo_Add_ReplenishesConsumedRoundsImmediately()
+        {
+            IAmmo ammo = CreateRegeneratingAmmo(initial: 5);
+            const ushort AMOUNT = 2;
+
+            ammo.Consume(3);
+            int expected = ammo.Current + AMOUNT;
+
+            ammo.Add(AMOUNT);
+
+            Assert.That(ammo.Current, Is.EqualTo(expected));
+        }
+
+        [Test]
+        public void InfiniteAmmo_Add_PreservesCurrentAmmo()
+        {
+            IAmmo ammo = new InfiniteAmmo();
+            ushort current = ammo.Current;
+
+            ammo.Add(ushort.MaxValue);
+
+            Assert.That(ammo.Current, Is.EqualTo(current));
+        }
+
+        [Test]
         public void RegeneratingAmmo_RegeneratesAtConstantRate()
         {
             IAmmo ammo = CreateRegeneratingAmmo();
