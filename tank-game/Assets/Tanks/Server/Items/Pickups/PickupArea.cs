@@ -1,5 +1,6 @@
 using Tanks.Shared;
 using Tanks.Shared.Items;
+using Tanks.Shared.Items.Active;
 using Tanks.Shared.Items.Data;
 using Tanks.Shared.Items.Pickups;
 using Tanks.Shared.Stats;
@@ -18,7 +19,7 @@ namespace Tanks.Server.Items.Pickups
 
         private readonly IItemDatabase _database;
 
-        public bool CheckArea(out IItemOwnerBehaviour detected)
+        private bool TryPickUpInArea()
         {
             float2 origin = Transform.WorldPosition;
 
@@ -30,36 +31,59 @@ namespace Tanks.Server.Items.Pickups
                 layerMask = 1 << 3
             }, buffer.Value.Array);
 
-            detected = null;
-
-            if (count <= 0) return false;
-
             for (int i = 0; i < count; i++)
             {
-                if (buffer[i].TryGetComponent(out detected)) return true;
+                if (buffer[i].TryGetComponent(out IItemOwnerBehaviour owner) == false)
+                {
+                    continue;
+                }
+
+                if (PickUp(owner, Behaviour.ItemId, Behaviour.PickupId)) return true;
             }
 
             return false;
         }
 
-        public void PickUp(
+        public bool PickUp(
             IItemOwnerBehaviour owner, in ItemIdentifier itemId, in PickupId pickupId)
         {
-            IStatOwnerBehaviour statOwner = owner.GetBehaviour<IStatOwnerBehaviour>();
             IItemConfig config = _database.Get(itemId);
+
+            if (config.Category is ItemCategory.Active &&
+                CanPickUpActive(owner, itemId) == false) return false;
+
+            IStatOwnerBehaviour statOwner = owner.GetBehaviour<IStatOwnerBehaviour>();
             owner.PickupItem(config, pickupId);
 
             foreach ((StatType type, PlayerStat stat) in config.PlayerStats)
             {
                 statOwner.AddStat(type, stat.ValueType, stat.Value, stat.Duration);
             }
+
+            return true;
+        }
+
+        private static bool CanPickUpActive(
+            IItemOwnerBehaviour owner, in ItemIdentifier itemId)
+        {
+            ActiveItemEntry[] slots = owner.GetBehaviour<IActiveItemOwnerBehaviour>()
+                ?.ActiveItems?.Value;
+
+            if (slots is null) return false;
+            bool hasEmptySlot = false;
+
+            foreach (ActiveItemEntry slot in slots)
+            {
+                if (slot.Config?.Identifier == itemId) return false;
+                hasEmptySlot |= slot.Config is null;
+            }
+
+            return hasEmptySlot;
         }
 
         protected override void OnTick(int tick, float tickDelta)
         {
-            if (CheckArea(out IItemOwnerBehaviour owner) == false) return;
-            PickUp(owner, Behaviour.ItemId, Behaviour.PickupId);
-            Behaviour.DespawnEveryoneRpc();
+            if (TryPickUpInArea()) Behaviour.DespawnEveryoneRpc();
         }
     }
 }
