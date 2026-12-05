@@ -47,6 +47,22 @@ namespace Tanks.Shared.Tests.Weapons
         }
 
         [Test]
+        public void RegeneratingAmmo_Add_FillsMagazineToConfiguredCapacity()
+        {
+            MockAmmoConfig config = new MockAmmoConfig
+            {
+                DefaultAmount = 3,
+                MaxAmount = 10
+            };
+
+            IAmmo ammo = new RegeneratingAmmo(config);
+
+            ammo.Add(ammo.Max);
+
+            Assert.That(ammo.Current, Is.EqualTo(config.MaxAmount));
+        }
+
+        [Test]
         public void RegeneratingAmmo_Add_ReplenishesConsumedRoundsImmediately()
         {
             IAmmo ammo = CreateRegeneratingAmmo(initial: 5);

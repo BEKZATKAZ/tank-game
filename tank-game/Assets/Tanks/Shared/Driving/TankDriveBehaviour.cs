@@ -22,12 +22,13 @@ namespace Tanks.Shared.Driving
     [RequireComponent(typeof(Rigidbody2D), typeof(StatOwnerBehaviour), typeof(EffectOwnerBehaviour))]
     public sealed class TankDriveBehaviour : NetworkBehaviourExtended, ITankDriveBehaviour
     {
-        [Required]
         [SerializeField]
+        private LayerMask _blockingLayerMask = -1;
+
+        [SerializeField, Required]
         private TrailRenderer _leftTire;
 
-        [Required]
-        [SerializeField]
+        [SerializeField, Required]
         private TrailRenderer _rightTire;
 
         [Inject]
@@ -70,8 +71,20 @@ namespace Tanks.Shared.Driving
 
         public void EmitTireTracks(bool left, bool right)
         {
-            _leftTire.emitting = left;
-            _rightTire.emitting = right;
+            _leftTire.emitting = left && SuppressTireTracks == false;
+            _rightTire.emitting = right && SuppressTireTracks == false;
+        }
+
+        public bool SuppressTireTracks { get; set; }
+
+        public void StyleTireTracks(Color color, float lifetime)
+        {
+            _leftTire.startColor = color;
+            _leftTire.endColor = new Color(color.r, color.g, color.b, 0);
+            _leftTire.time = lifetime;
+            _rightTire.startColor = _leftTire.startColor;
+            _rightTire.endColor = _leftTire.endColor;
+            _rightTire.time = lifetime;
         }
 
         public void Tick(float throttle, float steering, float deltaTime)
@@ -101,10 +114,10 @@ namespace Tanks.Shared.Driving
 
             ContactFilter2D filter = new ContactFilter2D
             {
+                useTriggers = false,
                 useLayerMask = true,
                 layerMask = _effectOwner.Effects.ContainsKey(EffectType.Noclip)
-                    ? ~1 : -1,
-                useTriggers = false
+                    ? ~1 : _blockingLayerMask
             };
 
             float2 direction = math.normalizesafe(linear);

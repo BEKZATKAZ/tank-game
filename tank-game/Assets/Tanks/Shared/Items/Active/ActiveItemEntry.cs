@@ -6,11 +6,13 @@ namespace Tanks.Shared.Items.Active
     public sealed class ActiveItemEntry
     {
         public IItemConfig Config { get; private set; }
+        internal uint Version { get; private set; }
         public float LastUsedTime { get; private set; }
 
         public void Initialize(IItemConfig config)
         {
             Config = config;
+            Version++;
             LastUsedTime = float.NegativeInfinity;
         }
 

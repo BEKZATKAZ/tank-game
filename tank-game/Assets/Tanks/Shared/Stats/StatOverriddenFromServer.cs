@@ -1,4 +1,4 @@
-﻿using Unity.Netcode;
+using Unity.Netcode;
 
 namespace Tanks.Shared.Stats
 {
@@ -9,5 +9,6 @@ namespace Tanks.Shared.Stats
         public StatValueType ValueType;
         public float Value;
         public float Duration;
+        public bool Removed;
     }
 }

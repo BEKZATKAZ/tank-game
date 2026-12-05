@@ -1,4 +1,4 @@
-﻿using Tanks.Shared.Bootstrap;
+using Tanks.Shared.Bootstrap;
 using Unity.Netcode;
 using UnityEngine;
 using VContainer;
@@ -9,21 +9,31 @@ namespace Tanks.Shared.Entities
     [RequireComponent(typeof(EntityBehaviour))]
     public sealed class SpawnableEntity : NetworkBehaviourExtended
     {
-        [Inject] private readonly IEntityService _entityService;
+        public IEntityBehaviour SpawnedBy => _entityService?.GetById(_spawnedById.Value);
 
-        public IEntityBehaviour SpawnedBy { get; private set; }
+        private readonly NetworkVariable<EntityId> _spawnedById = new();
+        private IEntityService _entityService;
 
-        [Rpc(SendTo.Everyone, InvokePermission = RpcInvokePermission.Server)]
-        public void InitializeEveryoneRpc(EntityId spawnedBy)
+        [Inject]
+        public void Construct(IEntityService entityService)
         {
-            if (IsServer == false)
+            _entityService = entityService;
+        }
+
+        public void SetSpawner(EntityId spawnedBy)
+        {
+            _spawnedById.Value = spawnedBy;
+        }
+
+        public override void OnNetworkSpawn()
+        {
+            if (_entityService is null)
             {
-                // ? I really don't like this solution though
                 LifetimeScope scope = LifetimeScope.Find<GameplayScope>();
                 scope.Container.InjectGameObject(gameObject);
             }
 
-            SpawnedBy = _entityService.GetById(spawnedBy);
+            base.OnNetworkSpawn();
         }
     }
 }

@@ -583,6 +583,257 @@ MonoBehaviour:
     m_Localized: Objets actifs
     m_Metadata:
       m_Items: []
+  - m_Id: 37000000000000000
+    m_Localized: Ballon de sport
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37000000000000001
+    m_Localized: "Augmente une stat al\xE9atoire de {increase}."
+    m_Metadata:
+      m_Items:
+      - rid: 5824281740147687477
+  - m_Id: 37000000000000040
+    m_Localized: "C\u2019est parti, une stat al\u00e9atoire a augment\u00e9 !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37000000000000002
+    m_Localized: Papier tranchant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37000000000000003
+    m_Localized: "Infligez {increase} de d\u00e9g\u00e2ts suppl\u00e9mentaires si vous vous trouvez \u00e0 moins de {radius} de votre cible."
+    m_Metadata:
+      m_Items:
+      - rid: 5824281740147687477
+  - m_Id: 37000000000000041
+    m_Localized: "Infligez plus de d\u00e9g\u00e2ts \u00e0 bout portant."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37000000000000004
+    m_Localized: "\u00c9ponge brute"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37000000000000005
+    m_Localized: "Dissipe instantan\u00e9ment tous les effets de statut qui vous affectent."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37000000000000042
+    m_Localized: "Vous voil\u00e0 b\u00e9ni : tous vos effets de statut ont disparu."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37000000000000006
+    m_Localized: "Brique cass\xE9e"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37000000000000007
+    m_Localized: "Chaque fois que vous subissez des d\xE9g\xE2ts, votre vitesse augmente de {increase} pendant {duration}."
+    m_Metadata:
+      m_Items:
+      - rid: 5824281740147687477
+  - m_Id: 37000000000000043
+    m_Localized: "Gagnez en vitesse quand \u00e7a fait mal."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37000000000000008
+    m_Localized: Sablier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37000000000000009
+    m_Localized: "Pour chaque minute de survie, 2 de vos stats choisies au hasard augmentent de {increase}."
+    m_Metadata:
+      m_Items:
+      - rid: 5824281740147687477
+  - m_Id: 37000000000000044
+    m_Localized: "Vos stats montent au fil du temps. Il joue pour vous."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37000000000000010
+    m_Localized: Poids plume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37000000000000011
+    m_Localized: "Tant que vous avez cet objet, vous ne laissez aucune trace de pneus."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37000000000000045
+    m_Localized: "Disparu sans laisser de trace."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37000000000000012
+    m_Localized: "Acc\xE9l\xE9rateur"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37000000000000013
+    m_Localized: "Tant que vous avez cet objet, vous gagnez {amount} en vitesse."
+    m_Metadata:
+      m_Items:
+      - rid: 5824281740147687477
+  - m_Id: 37000000000000046
+    m_Localized: "Ne l\u00e2chez pas cet objet, il vous fait gagner en vitesse."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37000000000000014
+    m_Localized: Recharge express
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37000000000000015
+    m_Localized: "Utiliser cet objet recharge enti\xE8rement votre arme."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37000000000000047
+    m_Localized: "Vos munitions sont au max."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37000000000000016
+    m_Localized: "Touche de l\u2019herbe"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37000000000000017
+    m_Localized: Vos traces de pneus deviennent vertes et durent beaucoup plus longtemps.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37000000000000048
+    m_Localized: "Techniquement, vous semez de l\u2019herbe maintenant."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37000000000000018
+    m_Localized: "Cordon d\u2019alimentation"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37000000000000019
+    m_Localized: "Tant que vous avez le cordon, chaque nouvel objet ramass\u00e9 augmente une stat al\u00e9atoire de {increase}. Si vous n\u2019avez plus le cordon, vous perdez la moiti\u00e9 des bonus de stats ainsi obtenus."
+    m_Metadata:
+      m_Items:
+      - rid: 5824281740147687477
+  - m_Id: 37000000000000049
+    m_Localized: "Nouvel objet, une stat au hasard qui monte."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37000000000000020
+    m_Localized: "Champ de r\xE9g\xE9n\xE9ration"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37000000000000021
+    m_Localized: "\u00c0 l\u2019utilisation, cr\u00e9e une zone de soin \u00e0 l\u2019emplacement de votre char. Cette zone restaure progressivement les PV."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37000000000000050
+    m_Localized: "Ce truc vous soigne super vite, la description ment !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37000000000000022
+    m_Localized: Bonne pioche
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37000000000000023
+    m_Localized: "\u00c0 l\u2019utilisation, fait appara\u00eetre un objet al\u00e9atoire \u00e0 c\u00f4t\u00e9 de vous."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37000000000000051
+    m_Localized: "Utilisez-le de temps en temps et vous serez content."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37000000000000024
+    m_Localized: Enceinte leurre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37000000000000025
+    m_Localized: "\u00c0 l\u2019utilisation, fait appara\u00eetre une enceinte \u00e0 c\u00f4t\u00e9 de vous. Chaque fois que vous utilisez votre arme, l\u2019enceinte en reproduit les sons avec un l\u00e9ger retard, o\u00f9 que vous soyez. Elle peut \u00eatre d\u00e9truite comme une caisse."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37000000000000052
+    m_Localized: "Une copie du bruit de vos tirs."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37000000000000026
+    m_Localized: Jolie photo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37000000000000027
+    m_Localized: "Quand vous ramassez cet objet, il enregistre vos stats, vos PV et vos effets de statut. Utilisez-le pour les r\u00e9tablir tels qu\u2019ils \u00e9taient au moment du ramassage."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37000000000000053
+    m_Localized: "On sourit !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37000000000000028
+    m_Localized: Extincteur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37000000000000029
+    m_Localized: "Tant que vous avez cet objet, vous \u00eates totalement immunis\u00e9 contre l\u2019effet {effect-burning}."
+    m_Metadata:
+      m_Items:
+      - rid: 5824281740147687477
+  - m_Id: 37000000000000054
+    m_Localized: "Vous \u00eates d\u00e9sormais immunis\u00e9 contre le feu."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37000000000000030
+    m_Localized: Ouchanka
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37000000000000031
+    m_Localized: "Tant que vous avez cet objet, vous \u00eates totalement immunis\u00e9 contre l\u2019effet {effect-frozen}."
+    m_Metadata:
+      m_Items:
+      - rid: 5824281740147687477
+  - m_Id: 37000000000000055
+    m_Localized: "Gardez les oreilles au chaud, vous \u00eates d\u00e9sormais immunis\u00e9 contre le gel."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37000000000000032
+    m_Localized: Bouclier de force
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37000000000000033
+    m_Localized: "Utiliser cet objet cr\xE9e autour de votre char un d\xF4me d\u2019\xE9nergie dot\xE9 de {health} PV. Il bloque les projectiles."
+    m_Metadata:
+      m_Items:
+      - rid: 5824281740147687477
+  - m_Id: 37000000000000056
+    m_Localized: "Foncez quand vous le sentez."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37000000000000034
+    m_Localized: Force majeure
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37000000000000035
+    m_Localized: "Utiliser cet objet augmente votre d\xE9fense de {defense} et vos d\xE9g\xE2ts de {damage} pendant {duration}."
+    m_Metadata:
+      m_Items:
+      - rid: 5824281740147687477
+  - m_Id: 37000000000000057
+    m_Localized: "Gardez cet objet pour les jours difficiles."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37000000000000036
+    m_Localized: Lunettes optiques
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37000000000000037
+    m_Localized: "Double le champ de vision de votre cam\xE9ra."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37000000000000058
+    m_Localized: "Ah, maintenant j\u2019y vois clair."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37000000000000038
+    m_Localized: "C\u0153ur bris\xE9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37000000000000039
+    m_Localized: "Vous r\u00e9cup\u00e9rez des PV \u00e0 hauteur de {amount} des d\u00e9g\u00e2ts inflig\u00e9s aux joueurs ennemis. Tant que vous avez cet objet, il bloque les autres soins et vous immunise contre l\u2019effet {effect-healing}. Si vous le l\u00e2chez, vos PV actuels sont divis\u00e9s par deux."
+    m_Metadata:
+      m_Items:
+      - rid: 5824281740147687477
+  - m_Id: 37000000000000059
+    m_Localized: "Vous ne pouvez pas vous soigner. Il faut d\u2019abord faire mal, puis vous soigner."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
@@ -620,3 +871,14 @@ MonoBehaviour:
         - id: 36000000000000025
         - id: 36000000000000031
         - id: 36000000000000034
+        - id: 37000000000000001
+        - id: 37000000000000003
+        - id: 37000000000000007
+        - id: 37000000000000009
+        - id: 37000000000000013
+        - id: 37000000000000019
+        - id: 37000000000000029
+        - id: 37000000000000031
+        - id: 37000000000000033
+        - id: 37000000000000035
+        - id: 37000000000000039

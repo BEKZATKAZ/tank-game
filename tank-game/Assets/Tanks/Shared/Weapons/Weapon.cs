@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using Tanks.Core.Helpers;
 using Tanks.Shared.Weapons.Data;
 
@@ -45,6 +45,12 @@ namespace Tanks.Shared.Weapons
             UseAction = useAction.Value;
             Recoil = recoil.Value;
             Name = name;
+        }
+
+        public void Recharge()
+        {
+            _ammo.Add(_ammo.Max);
+            _cooldown.Tick(_cooldown.DurationSeconds);
         }
 
         public bool Tick(IWeaponHolderBehaviour owner, bool isHoldingDown, float deltaTime, ShotId id)

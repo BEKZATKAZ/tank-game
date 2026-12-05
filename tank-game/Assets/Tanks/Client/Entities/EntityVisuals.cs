@@ -34,7 +34,7 @@ namespace Tanks.Client.Entities.Runtime
         private ParticleSystem _customDestroyParticle;
 
         [SerializeField]
-        private SpriteRenderer[] _bodySprites;
+        private Renderer[] _bodySprites;
 
         private IHealthBehaviour _health;
         private IEffectOwnerBehaviour _effectOwner;
@@ -137,7 +137,7 @@ namespace Tanks.Client.Entities.Runtime
             float currentTime = Time.time;
             _lastHitTime = currentTime;
 
-            foreach (SpriteRenderer renderer in _bodySprites)
+            foreach (Renderer renderer in _bodySprites)
             {
                 renderer.material.SetFloat("_HitAlpha", 1);
             }
@@ -163,7 +163,7 @@ namespace Tanks.Client.Entities.Runtime
             // Prevent effect from applying when the entity is destroyed
             if (this == false) return;
 
-            foreach (SpriteRenderer renderer in _bodySprites)
+            foreach (Renderer renderer in _bodySprites)
             {
                 renderer.material.SetFloat("_HitAlpha", 0);
             }
@@ -278,7 +278,7 @@ namespace Tanks.Client.Entities.Runtime
         {
             if (_bodySprites is null) return;
 
-            foreach (SpriteRenderer renderer in _bodySprites)
+            foreach (Renderer renderer in _bodySprites)
             {
                 if (renderer == false) continue;
 

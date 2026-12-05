@@ -1,4 +1,4 @@
-﻿using Tanks.Shared.Entities;
+using Tanks.Shared.Entities;
 using Tanks.Shared.Entities.Health;
 
 namespace Tanks.Server.Entities
@@ -13,9 +13,9 @@ namespace Tanks.Server.Entities
         {
             IAuthoritativeHealth targetHealth = target
                 .GetBehaviour<IHealthBehaviour>()
-                .Require<IAuthoritativeHealth>();
+                ?.Require<IAuthoritativeHealth>();
 
-            targetHealth.Damage(fullAmount, from, eventId);
+            targetHealth?.Damage(fullAmount, from, eventId);
         }
 
         protected override void OnHeal(uint amount, IEntityBehaviour target)

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using Tanks.Shared.Entities;
 using Tanks.Shared.Items.Behaviours;
@@ -9,6 +9,8 @@ namespace Tanks.Shared.Items
 {
     public struct ItemPickedUp
     {
+        public IReadOnlyList<ItemBehaviourBase> NewBehaviours;
+        public int? ActiveSlot;
         public IItemOwnerBehaviour Owner;
         public IItemConfig ItemConfig;
         public ItemIdentifier ItemId;
@@ -26,5 +28,7 @@ namespace Tanks.Shared.Items
         IEnumerable<ItemBehaviourBase> GetBehavioursOf(ItemIdentifier id);
         int GetInstanceCountOf(in ItemIdentifier id);
         void PickupItem(IItemConfig item, in PickupId pickupId);
+        void RemoveActiveItem(
+            IItemConfig item, IReadOnlyList<ItemBehaviourBase> behaviours);
     }
 }

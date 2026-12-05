@@ -1,0 +1,11 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 16a926a456604523a77d1af84cfca307, type: 3}
+  m_Name: ForceShieldDeployable
+  m_EditorClassIdentifier: Tanks.Shared::Tanks.Shared.Items.Data.ActiveDetails.DeployableItemDetails
+  _prefab: {fileID: 10001, guid: 33ffdfd60e57413ebdfee97c19a0175e, type: 3}

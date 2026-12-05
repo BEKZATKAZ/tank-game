@@ -52,7 +52,8 @@ namespace Tanks.Shared.Weapons.Projectiles
         public void Simulate(
             LaunchCallbacks callbacks, ITransform transform, float distance)
         {
-            int mask = (1 << 0) | (1 << 3); // Only walls & entities
+            // Default + Entity + Deployed Entity
+            int mask = (1 << 0) | (1 << 3) | (1 << 6);
 
             float2 position = transform.WorldPosition;
             float radius = math.cmax(math.abs(transform.WorldScale)) * _radius;

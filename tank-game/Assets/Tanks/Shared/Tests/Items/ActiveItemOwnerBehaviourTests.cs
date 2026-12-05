@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Reflection;
 using NSubstitute;
 using NUnit.Framework;
@@ -83,6 +84,59 @@ namespace Tanks.Shared.Tests.Items
             Assert.That(_owner.SelectedItemIndex, Is.EqualTo(last));
             Assert.That(selected.Config, Is.SameAs(replacement));
             Assert.That(selected.GetRemainingTimeSeconds(10), Is.Zero);
+        }
+
+        [Test]
+        public void Pickup_UsesAuthoritativeSlotAndStopsOnlyReplacedCopy()
+        {
+            IItemConfig item = MakeActiveItem("duplicate");
+            IItemConfig replacement = MakeActiveItem("replacement");
+            ActiveItemBehaviourBase first = Substitute.For<ActiveItemBehaviourBase>();
+            ActiveItemBehaviourBase second = Substitute.For<ActiveItemBehaviourBase>();
+
+            Dictionary<ItemIdentifier, PickedUpItemEntry> entries =
+                (Dictionary<ItemIdentifier, PickedUpItemEntry>)typeof(ItemOwnerBehaviour)
+                    .GetField("_items", PRIVATE_INSTANCE).GetValue(_items);
+
+            entries.Add(item.Identifier, new PickedUpItemEntry
+            {
+                InstanceCount = 2,
+                Behaviours = new List<ItemBehaviourBase> { first, second }
+            });
+
+            InvokeOwner("OnItemPickedUp", new ItemPickedUp
+            {
+                ActiveSlot = 0,
+                ItemConfig = item,
+                NewBehaviours = new[] { first }
+            });
+
+            InvokeOwner("OnItemPickedUp", new ItemPickedUp
+            {
+                ActiveSlot = 1,
+                ItemConfig = item,
+                NewBehaviours = new[] { second }
+            });
+
+            _owner.SelectItem(0);
+
+            InvokeOwner("OnItemPickedUp", new ItemPickedUp
+            {
+                ActiveSlot = 1,
+                ItemConfig = replacement
+            });
+
+            InvokeOwner("ApplyConfirmedUse", 0, false, 0f);
+
+            Assert.That(_owner.ActiveItems.Value[1].Config, Is.SameAs(replacement));
+            Assert.That(_items.GetInstanceCountOf(item.Identifier), Is.EqualTo(1));
+            Assert.That(_items.GetAllBehaviours(), Is.EqualTo(new[] { first }));
+            first.DidNotReceive().OnRemoved();
+            first.DidNotReceive().OnDestroy();
+            first.Received(1).OnActiveUse();
+            second.Received(1).OnRemoved();
+            second.Received(1).OnDestroy();
+            second.DidNotReceive().OnActiveUse();
         }
 
         [TestCase(true)]

@@ -84,6 +84,7 @@ namespace Tanks.Server.Entities
 
         public void Heal(uint amount, IEntityBehaviour from = null)
         {
+            if (Behaviour.CanHeal == false) return;
             _state = new HealthState((int)(_state.Current + amount), _state.Max);
             Behaviour.UpdateStateEveryoneRpc(_state, from?.Id ?? default);
         }

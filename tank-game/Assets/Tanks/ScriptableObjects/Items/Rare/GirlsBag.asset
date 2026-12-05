@@ -44,12 +44,16 @@ MonoBehaviour:
   - key: increase
     value:
       Value: 2
-      ValueType: 0
+      Type: 0
   - key: decrease
     value:
       Value: 2
-      ValueType: 0
-  _onPickUpActions: []
+      Type: 0
+  _category: 0
+  _weaponConfig: {fileID: 0}
+  _activeConfig:
+    _cooldownSeconds: 0
+    _details: {fileID: 0}
   _iconMaterial: {fileID: -876546973899608171, guid: 9680fbb573735774aaa7e0c722f9aad3, type: 3}
   _icon: {fileID: 21300000, guid: 666776444ec44ed45a22bc425f57a53e, type: 3}
   _accentColor: {r: 0.25490198, g: 0.4392157, b: 1, a: 1}

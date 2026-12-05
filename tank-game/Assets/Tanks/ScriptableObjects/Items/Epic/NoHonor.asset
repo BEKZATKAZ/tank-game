@@ -20,7 +20,11 @@ MonoBehaviour:
     value:
       Value: 35
       Type: 1
-  _onPickUpActions: []
+  _category: 0
+  _weaponConfig: {fileID: 0}
+  _activeConfig:
+    _cooldownSeconds: 0
+    _details: {fileID: 0}
   _iconMaterial: {fileID: -876546973899608171, guid: 9680fbb573735774aaa7e0c722f9aad3, type: 3}
   _icon: {fileID: 21300000, guid: 6ecfbaf758c27944390365ed7bc6fa41, type: 3}
   _accentColor: {r: 1, g: 0.2, b: 0.3019608, a: 1}

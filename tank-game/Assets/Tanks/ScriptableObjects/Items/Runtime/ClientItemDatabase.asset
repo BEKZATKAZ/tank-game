@@ -19,6 +19,18 @@ MonoBehaviour:
     _onPickUpSound: event:/SFX/Items/PickUp/Uncommon
     _onSpawnSound: event:/SFX/Items/Spawn/Epic
     _accentColor: {r: 1, g: 0.2, b: 0.3019608, a: 1}
+  - _identifier: fire-extinguisher
+    _iconMaterial: {fileID: -876546973899608171, guid: 9680fbb573735774aaa7e0c722f9aad3, type: 3}
+    _icon: {fileID: 21300000, guid: 462156de6e9ff554882ae284c0103785, type: 3}
+    _onPickUpSound: event:/SFX/Items/PickUp/Uncommon
+    _onSpawnSound: event:/SFX/Items/Spawn/Epic
+    _accentColor: {r: 1, g: 0.2, b: 0.3019608, a: 1}
+  - _identifier: force-shield
+    _iconMaterial: {fileID: -876546973899608171, guid: 9680fbb573735774aaa7e0c722f9aad3, type: 3}
+    _icon: {fileID: 21300000, guid: 97a48d0babd927d40b34664530438ed6, type: 3}
+    _onPickUpSound: event:/SFX/Items/PickUp/Uncommon
+    _onSpawnSound: event:/SFX/Items/Spawn/Epic
+    _accentColor: {r: 1, g: 0.2, b: 0.3019608, a: 1}
   - _identifier: jar-of-powder
     _iconMaterial: {fileID: -876546973899608171, guid: 9680fbb573735774aaa7e0c722f9aad3, type: 3}
     _icon: {fileID: 21300000, guid: 15013b1c9c1fa1b4aace7fe70fb5929e, type: 3}
@@ -46,6 +58,12 @@ MonoBehaviour:
   - _identifier: thorns
     _iconMaterial: {fileID: -876546973899608171, guid: 9680fbb573735774aaa7e0c722f9aad3, type: 3}
     _icon: {fileID: 21300000, guid: fead835ed98015b4a9d1074adeda64f2, type: 3}
+    _onPickUpSound: event:/SFX/Items/PickUp/Uncommon
+    _onSpawnSound: event:/SFX/Items/Spawn/Epic
+    _accentColor: {r: 1, g: 0.2, b: 0.3019608, a: 1}
+  - _identifier: ushanka
+    _iconMaterial: {fileID: -876546973899608171, guid: 9680fbb573735774aaa7e0c722f9aad3, type: 3}
+    _icon: {fileID: 21300000, guid: 314b348960402444b83e345909da42b4, type: 3}
     _onPickUpSound: event:/SFX/Items/PickUp/Uncommon
     _onSpawnSound: event:/SFX/Items/Spawn/Epic
     _accentColor: {r: 1, g: 0.2, b: 0.3019608, a: 1}
@@ -82,19 +100,25 @@ MonoBehaviour:
   - _identifier: beeswax-armor
     _iconMaterial: {fileID: -876546973899608171, guid: 9680fbb573735774aaa7e0c722f9aad3, type: 3}
     _icon: {fileID: 21300000, guid: 7866ad8cace0e2745b151011c2089f08, type: 3}
-    _onPickUpSound: 
+    _onPickUpSound: event:/SFX/Items/PickUp/Uncommon
     _onSpawnSound: event:/SFX/Items/Spawn/Legendary
     _accentColor: {r: 1, g: 0.6572338, b: 0, a: 1}
+  - _identifier: force-majeure
+    _iconMaterial: {fileID: -876546973899608171, guid: 9680fbb573735774aaa7e0c722f9aad3, type: 3}
+    _icon: {fileID: 21300000, guid: 1d0ce75ffd5747a4c8c8b20be6160fdd, type: 3}
+    _onPickUpSound: event:/SFX/Items/PickUp/Uncommon
+    _onSpawnSound: event:/SFX/Items/Spawn/Legendary
+    _accentColor: {r: 1, g: 0.78, b: 0.2, a: 1}
   - _identifier: max-level
     _iconMaterial: {fileID: -876546973899608171, guid: 9680fbb573735774aaa7e0c722f9aad3, type: 3}
     _icon: {fileID: 21300000, guid: 7e6441e57eca1af42b4051e06e73007b, type: 3}
-    _onPickUpSound: 
+    _onPickUpSound: event:/SFX/Items/PickUp/Uncommon
     _onSpawnSound: event:/SFX/Items/Spawn/Legendary
     _accentColor: {r: 1, g: 0.6572338, b: 0, a: 1}
   - _identifier: noclip
     _iconMaterial: {fileID: -876546973899608171, guid: 9680fbb573735774aaa7e0c722f9aad3, type: 3}
     _icon: {fileID: 21300000, guid: 0da42c16e8486ba458df02902fd89ad5, type: 3}
-    _onPickUpSound: 
+    _onPickUpSound: event:/SFX/Items/PickUp/Uncommon
     _onSpawnSound: event:/SFX/Items/Spawn/Legendary
     _accentColor: {r: 1, g: 0.65882355, b: 0, a: 1}
   - _identifier: weapon_fireball
@@ -112,6 +136,12 @@ MonoBehaviour:
   - _identifier: chilling-couch
     _iconMaterial: {fileID: -876546973899608171, guid: 9680fbb573735774aaa7e0c722f9aad3, type: 3}
     _icon: {fileID: 21300000, guid: 5c258a7d52793fe4ab354a9d13e2c34c, type: 3}
+    _onPickUpSound: event:/SFX/Items/PickUp/Uncommon
+    _onSpawnSound: event:/SFX/Items/Spawn/Rare
+    _accentColor: {r: 0.25490198, g: 0.4392157, b: 1, a: 1}
+  - _identifier: dummy-speaker
+    _iconMaterial: {fileID: -876546973899608171, guid: 9680fbb573735774aaa7e0c722f9aad3, type: 3}
+    _icon: {fileID: 21300000, guid: 4ee5d7014e0a529448af36a2194ac311, type: 3}
     _onPickUpSound: event:/SFX/Items/PickUp/Uncommon
     _onSpawnSound: event:/SFX/Items/Spawn/Rare
     _accentColor: {r: 0.25490198, g: 0.4392157, b: 1, a: 1}
@@ -145,15 +175,45 @@ MonoBehaviour:
     _onPickUpSound: event:/SFX/Items/PickUp/Uncommon
     _onSpawnSound: event:/SFX/Items/Spawn/Rare
     _accentColor: {r: 0.25490198, g: 0.4392157, b: 1, a: 1}
+  - _identifier: lovely-picture
+    _iconMaterial: {fileID: -876546973899608171, guid: 9680fbb573735774aaa7e0c722f9aad3, type: 3}
+    _icon: {fileID: 21300000, guid: 2a32308c0e864d947ac21f242607b372, type: 3}
+    _onPickUpSound: event:/SFX/Items/PickUp/Uncommon
+    _onSpawnSound: event:/SFX/Items/Spawn/Rare
+    _accentColor: {r: 0.25490198, g: 0.4392157, b: 1, a: 1}
+  - _identifier: lucky-find
+    _iconMaterial: {fileID: -876546973899608171, guid: 9680fbb573735774aaa7e0c722f9aad3, type: 3}
+    _icon: {fileID: 21300000, guid: bb2934dd898a0f6438ae4bde188f1630, type: 3}
+    _onPickUpSound: event:/SFX/Items/PickUp/Uncommon
+    _onSpawnSound: event:/SFX/Items/Spawn/Rare
+    _accentColor: {r: 0.25490198, g: 0.4392157, b: 1, a: 1}
+  - _identifier: power-cord
+    _iconMaterial: {fileID: -876546973899608171, guid: 9680fbb573735774aaa7e0c722f9aad3, type: 3}
+    _icon: {fileID: 21300000, guid: 23d99700ac7a23c4fb520ad5af0119b3, type: 3}
+    _onPickUpSound: event:/SFX/Items/PickUp/Uncommon
+    _onSpawnSound: event:/SFX/Items/Spawn/Rare
+    _accentColor: {r: 0.25490198, g: 0.4392157, b: 1, a: 1}
   - _identifier: random-teleport
     _iconMaterial: {fileID: -876546973899608171, guid: 9680fbb573735774aaa7e0c722f9aad3, type: 3}
     _icon: {fileID: 21300000, guid: 49ec673f03073f646b1e7b6bb887f057, type: 3}
     _onPickUpSound: event:/SFX/Items/PickUp/Teleport
     _onSpawnSound: event:/SFX/Items/Spawn/Rare
     _accentColor: {r: 0.25490198, g: 0.4392157, b: 1, a: 1}
+  - _identifier: regeneration-field
+    _iconMaterial: {fileID: -876546973899608171, guid: 9680fbb573735774aaa7e0c722f9aad3, type: 3}
+    _icon: {fileID: 21300000, guid: 29dee919830ded940bbdb4eafef3df2d, type: 3}
+    _onPickUpSound: event:/SFX/Items/PickUp/Uncommon
+    _onSpawnSound: event:/SFX/Items/Spawn/Rare
+    _accentColor: {r: 0.25490198, g: 0.4392157, b: 1, a: 1}
   - _identifier: supplies-in-the-fridge
     _iconMaterial: {fileID: -876546973899608171, guid: 9680fbb573735774aaa7e0c722f9aad3, type: 3}
     _icon: {fileID: 21300000, guid: a3d8cc86cbe665f42b99bfb6f4c59297, type: 3}
+    _onPickUpSound: event:/SFX/Items/PickUp/Uncommon
+    _onSpawnSound: event:/SFX/Items/Spawn/Rare
+    _accentColor: {r: 0.25490198, g: 0.4392157, b: 1, a: 1}
+  - _identifier: touch-grass
+    _iconMaterial: {fileID: -876546973899608171, guid: 9680fbb573735774aaa7e0c722f9aad3, type: 3}
+    _icon: {fileID: 21300000, guid: 079c75613fe92c840819db0a1075fd89, type: 3}
     _onPickUpSound: event:/SFX/Items/PickUp/Uncommon
     _onSpawnSound: event:/SFX/Items/Spawn/Rare
     _accentColor: {r: 0.25490198, g: 0.4392157, b: 1, a: 1}
@@ -169,9 +229,21 @@ MonoBehaviour:
     _onPickUpSound: event:/SFX/Items/PickUp/Weapon_Equip
     _onSpawnSound: event:/SFX/Items/Spawn/Rare
     _accentColor: {r: 0.25490198, g: 0.4392157, b: 1, a: 1}
+  - _identifier: broken-brick
+    _iconMaterial: {fileID: -876546973899608171, guid: 9680fbb573735774aaa7e0c722f9aad3, type: 3}
+    _icon: {fileID: 21300000, guid: d68cefbce65824248b988b38df493f5f, type: 3}
+    _onPickUpSound: event:/SFX/Items/PickUp/Uncommon
+    _onSpawnSound: 
+    _accentColor: {r: 0.25490198, g: 1, b: 0.34901962, a: 1}
   - _identifier: chicken-egg
     _iconMaterial: {fileID: -876546973899608171, guid: 9680fbb573735774aaa7e0c722f9aad3, type: 3}
     _icon: {fileID: 21300000, guid: bcb648925bd0b0c48b3bc2626615129d, type: 3}
+    _onPickUpSound: event:/SFX/Items/PickUp/Uncommon
+    _onSpawnSound: 
+    _accentColor: {r: 0.25490198, g: 1, b: 0.34901962, a: 1}
+  - _identifier: cutting-paper
+    _iconMaterial: {fileID: -876546973899608171, guid: 9680fbb573735774aaa7e0c722f9aad3, type: 3}
+    _icon: {fileID: 21300000, guid: de12d7358a5675c409ebfc78100f7529, type: 3}
     _onPickUpSound: event:/SFX/Items/PickUp/Uncommon
     _onSpawnSound: 
     _accentColor: {r: 0.25490198, g: 1, b: 0.34901962, a: 1}
@@ -181,15 +253,39 @@ MonoBehaviour:
     _onPickUpSound: event:/SFX/Items/PickUp/Uncommon
     _onSpawnSound: 
     _accentColor: {r: 0.25490198, g: 1, b: 0.34901962, a: 1}
+  - _identifier: hourglass
+    _iconMaterial: {fileID: -876546973899608171, guid: 9680fbb573735774aaa7e0c722f9aad3, type: 3}
+    _icon: {fileID: 21300000, guid: 1a387370fc79d2e47b7bb4407ec9fb2d, type: 3}
+    _onPickUpSound: event:/SFX/Items/PickUp/Uncommon
+    _onSpawnSound: 
+    _accentColor: {r: 0.25490198, g: 1, b: 0.34901962, a: 1}
+  - _identifier: lightweight
+    _iconMaterial: {fileID: -876546973899608171, guid: 9680fbb573735774aaa7e0c722f9aad3, type: 3}
+    _icon: {fileID: 21300000, guid: 3e2e11f798d35a646b14db075f6cebc2, type: 3}
+    _onPickUpSound: event:/SFX/Items/PickUp/Uncommon
+    _onSpawnSound: 
+    _accentColor: {r: 0.25490198, g: 1, b: 0.34901962, a: 1}
   - _identifier: pillow-protection
     _iconMaterial: {fileID: -876546973899608171, guid: 9680fbb573735774aaa7e0c722f9aad3, type: 3}
     _icon: {fileID: 21300000, guid: f331d669941317745bdcb20af4b7e8c0, type: 3}
     _onPickUpSound: event:/SFX/Items/PickUp/Uncommon
     _onSpawnSound: 
     _accentColor: {r: 0.25490198, g: 1, b: 0.34901962, a: 1}
+  - _identifier: quick-recharger
+    _iconMaterial: {fileID: -876546973899608171, guid: 9680fbb573735774aaa7e0c722f9aad3, type: 3}
+    _icon: {fileID: 21300000, guid: 28dd262ace8d1874e95a7e7045dc5264, type: 3}
+    _onPickUpSound: event:/SFX/Items/PickUp/Uncommon
+    _onSpawnSound: 
+    _accentColor: {r: 0.25490198, g: 1, b: 0.34901962, a: 1}
   - _identifier: rapid-loader
     _iconMaterial: {fileID: -876546973899608171, guid: 9680fbb573735774aaa7e0c722f9aad3, type: 3}
     _icon: {fileID: 21300000, guid: fe53cf3ce3eea0e4b894c66a01e3cb10, type: 3}
+    _onPickUpSound: event:/SFX/Items/PickUp/Uncommon
+    _onSpawnSound: 
+    _accentColor: {r: 0.25490198, g: 1, b: 0.34901962, a: 1}
+  - _identifier: raw-sponge
+    _iconMaterial: {fileID: -876546973899608171, guid: 9680fbb573735774aaa7e0c722f9aad3, type: 3}
+    _icon: {fileID: 21300000, guid: 2f6a2ecaf24b42c4caa857784b89331e, type: 3}
     _onPickUpSound: event:/SFX/Items/PickUp/Uncommon
     _onSpawnSound: 
     _accentColor: {r: 0.25490198, g: 1, b: 0.34901962, a: 1}
@@ -205,6 +301,24 @@ MonoBehaviour:
     _onPickUpSound: event:/SFX/Items/PickUp/Uncommon
     _onSpawnSound: 
     _accentColor: {r: 0.25490198, g: 1, b: 0.34901962, a: 1}
+  - _identifier: speed-boost
+    _iconMaterial: {fileID: -876546973899608171, guid: 9680fbb573735774aaa7e0c722f9aad3, type: 3}
+    _icon: {fileID: 21300000, guid: 7bac4a013a2f55546a362c1c130dec17, type: 3}
+    _onPickUpSound: event:/SFX/Items/PickUp/Uncommon
+    _onSpawnSound: 
+    _accentColor: {r: 0.25490198, g: 1, b: 0.34901962, a: 1}
+  - _identifier: sports-ball
+    _iconMaterial: {fileID: -876546973899608171, guid: 9680fbb573735774aaa7e0c722f9aad3, type: 3}
+    _icon: {fileID: 21300000, guid: 6a0a33506c334080a782fbd40edd790f, type: 3}
+    _onPickUpSound: event:/SFX/Items/PickUp/Uncommon
+    _onSpawnSound: 
+    _accentColor: {r: 0.25490198, g: 1, b: 0.34901962, a: 1}
+  - _identifier: broken-heart
+    _iconMaterial: {fileID: -876546973899608171, guid: 9680fbb573735774aaa7e0c722f9aad3, type: 3}
+    _icon: {fileID: 21300000, guid: 1beefa1e9e4c4a843a6cc138d2988348, type: 3}
+    _onPickUpSound: event:/SFX/Items/PickUp/Unstable
+    _onSpawnSound: event:/SFX/Items/Spawn/Unstable
+    _accentColor: {r: 1, g: 0.25471687, b: 0.9955319, a: 1}
   - _identifier: diminishing-returns
     _iconMaterial: {fileID: -876546973899608171, guid: 9680fbb573735774aaa7e0c722f9aad3, type: 3}
     _icon: {fileID: 21300000, guid: 0e3e360cd72a11f45b2cdac0c67fc5dd, type: 3}
@@ -238,6 +352,12 @@ MonoBehaviour:
   - _identifier: no-room-for-error
     _iconMaterial: {fileID: -876546973899608171, guid: 9680fbb573735774aaa7e0c722f9aad3, type: 3}
     _icon: {fileID: 21300000, guid: d926a89ff34bc9848a56b4227763298e, type: 3}
+    _onPickUpSound: event:/SFX/Items/PickUp/Unstable
+    _onSpawnSound: event:/SFX/Items/Spawn/Unstable
+    _accentColor: {r: 1, g: 0.25471687, b: 0.9955319, a: 1}
+  - _identifier: optic-glasses
+    _iconMaterial: {fileID: -876546973899608171, guid: 9680fbb573735774aaa7e0c722f9aad3, type: 3}
+    _icon: {fileID: 21300000, guid: 28fa6e7fe516014468f379a2c13279f0, type: 3}
     _onPickUpSound: event:/SFX/Items/PickUp/Unstable
     _onSpawnSound: event:/SFX/Items/Spawn/Unstable
     _accentColor: {r: 1, g: 0.25471687, b: 0.9955319, a: 1}

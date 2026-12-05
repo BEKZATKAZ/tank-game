@@ -1,4 +1,4 @@
-﻿using Tanks.Shared.Entities;
+using Tanks.Shared.Entities;
 using Tanks.Shared.Entities.Health;
 using Tanks.Shared.Items.Data;
 using Tanks.Shared.Weapons;
@@ -18,6 +18,7 @@ namespace Tanks.Shared.Items.Behaviours
 
         public virtual void OnTick(int tick, float tickDelta) { }
         public virtual void OnDestroy() { }
+        public virtual void OnRemoved() { }
         public virtual void OnPickup() { }
         public virtual void OnFire(WeaponUsed message) { }
 

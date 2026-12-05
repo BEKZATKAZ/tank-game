@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using Tanks.Core.Helpers;
 using Tanks.Shared.Weapons.Data;
 using Unity.Mathematics;
@@ -22,10 +22,12 @@ namespace Tanks.Shared.Weapons
 
     public class FixedAmmo : IAmmo
     {
-        public FixedAmmo(ushort current)
+        public FixedAmmo(ushort current) : this(current, current) { }
+
+        protected FixedAmmo(ushort current, ushort max)
         {
             Current = current;
-            Max = current;
+            Max = max;
         }
 
         public ushort Current { get; protected set; }
@@ -52,7 +54,8 @@ namespace Tanks.Shared.Weapons
 
     public sealed class RegeneratingAmmo : FixedAmmo
     {
-        public RegeneratingAmmo(IAmmoConfig config) : base(config.DefaultAmount)
+        public RegeneratingAmmo(IAmmoConfig config)
+            : base(config.DefaultAmount, config.MaxAmount)
         {
             _config = config;
             _regenerationStartAmount = Current;

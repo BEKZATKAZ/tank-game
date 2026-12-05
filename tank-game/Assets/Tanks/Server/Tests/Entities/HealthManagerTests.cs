@@ -17,6 +17,7 @@ namespace Tanks.Server.Tests.Entities
         {
             IHealthBehaviour behaviour = Substitute.For<IHealthBehaviour>();
             behaviour.InitialHealth.Returns(100u);
+            behaviour.CanHeal.Returns(true);
 
             _victim = CreatePlayer(1);
             behaviour.Entity.Returns(_victim);
@@ -260,6 +261,20 @@ namespace Tanks.Server.Tests.Entities
             Assert.AreEqual(expected, actual, "Wrong state");
             _component.Tick(5, 0.1f);
             _component.Behaviour.Received(1).UpdateStateEveryoneRpc(actual);
+        }
+
+        [Test]
+        public void Heal_WhenDisabled_LeavesHealthAndReplicationUnchanged()
+        {
+            _component.Damage(1);
+            HealthState before = _component.GetState();
+            _component.Behaviour.CanHeal.Returns(false);
+            _component.Behaviour.ClearReceivedCalls();
+
+            _component.Heal(1);
+
+            Assert.That(_component.GetState(), Is.EqualTo(before));
+            _component.Behaviour.DidNotReceiveWithAnyArgs().UpdateStateEveryoneRpc(default);
         }
 
         private void AssertAssistant(IEntityBehaviour killer, IEntityBehaviour helper)

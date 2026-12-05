@@ -69,7 +69,9 @@ namespace Tanks.Client.Entities.Health
 
         public void Heal(uint amount, IEntityBehaviour from = null)
         {
+            if (Behaviour.CanHeal == false) return;
             HealthState oldState = _state;
+
             _state = new HealthState((int)(_state.Current + amount), _state.Max);
             EmitChangedMessages(oldState, from, default);
         }

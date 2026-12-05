@@ -17,6 +17,7 @@ namespace Tanks.Shared.Items.Active
 
         private BindableProperty<ActiveItemEntry[]> _activeItems;
         private IItemOwnerBehaviour _owner;
+        private IReadOnlyList<ItemBehaviourBase>[] _slotBehaviours;
 
         public IReadOnlyBindableProperty<ActiveItemEntry[]> ActiveItems => _activeItems;
         public int SlotCount => _slotCount;
@@ -26,20 +27,26 @@ namespace Tanks.Shared.Items.Active
         {
             if (message.ItemConfig.Category is not ItemCategory.Active) return;
 
+            OverrideItem(
+                message.ActiveSlot ?? GetPickupSlot(), message.ItemConfig,
+                message.NewBehaviours);
+        }
+
+        public int GetPickupSlot()
+        {
             for (int i = 0; i < _slotCount; i++)
             {
-                if (_activeItems.Value[i].Config != null) continue;
-                OverrideItem(i, message.ItemConfig);
-                return;
+                if (_activeItems.Value[i].Config is null) return i;
             }
 
-            OverrideItem(SelectedItemIndex, message.ItemConfig);
+            return SelectedItemIndex;
         }
 
         private void UseItem(ActiveItemEntry item)
         {
-            IEnumerable<ItemBehaviourBase> behaviours = _owner
-                .GetBehavioursOf(item.Config.Identifier);
+            IEnumerable<ItemBehaviourBase> behaviours =
+                _slotBehaviours[Array.IndexOf(_activeItems.Value, item)] ??
+                _owner.GetBehavioursOf(item.Config.Identifier);
 
             foreach (ItemBehaviourBase behaviour in behaviours)
             {
@@ -52,12 +59,13 @@ namespace Tanks.Shared.Items.Active
         }
 
         [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]
-        private void UseSelectedServerRpc(int itemIndex, RpcParams rpcParams = default)
+        private void UseSelectedServerRpc(
+            int itemIndex, uint version, RpcParams rpcParams = default)
         {
             if (itemIndex < 0 || itemIndex >= _slotCount) return;
 
             ActiveItemEntry item = _activeItems.Value[itemIndex];
-            if (item.TryUse(Time.time) == false) return;
+            if (item.Version != version || item.TryUse(Time.time) == false) return;
 
             SelectedItemIndex = itemIndex;
             UseItem(item);
@@ -91,20 +99,47 @@ namespace Tanks.Shared.Items.Active
             if (_activeItems.Value[index].TryUse(Time.time) == false) return false;
 
             _activeItems.ForceRefresh();
-            UseSelectedServerRpc(index);
+            UseSelectedServerRpc(index, _activeItems.Value[index].Version);
             return true;
         }
 
         public void SelectItem(int index)
         {
-            if (index < 0 || index >= _slotCount) return;
+            if (index < 0 || index >= _slotCount || index == SelectedItemIndex) return;
+
             SelectedItemIndex = index;
+
+            if (IsSpawned && IsOwner && IsServer == false) SelectItemServerRpc(index);
+        }
+
+        [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]
+        private void SelectItemServerRpc(int index)
+        {
+            if (index >= 0 && index < _slotCount) SelectedItemIndex = index;
         }
 
         public void OverrideItem(int index, IItemConfig item)
         {
+            OverrideItem(index, item, null);
+        }
+
+        private void OverrideItem(
+            int index, IItemConfig item, IReadOnlyList<ItemBehaviourBase> newBehaviours)
+        {
             if (index < 0 || index >= _slotCount) return;
-            _activeItems.Value[index].Initialize(item);
+
+            ActiveItemEntry slot = _activeItems.Value[index];
+            IItemConfig previousItem = slot.Config;
+            IReadOnlyList<ItemBehaviourBase> previousBehaviours = _slotBehaviours[index];
+
+            slot.Initialize(item);
+            _slotBehaviours[index] = newBehaviours;
+
+            if (previousBehaviours is not null)
+            {
+                _owner.RemoveActiveItem(previousItem, previousBehaviours);
+            }
+
             _activeItems.ForceRefresh();
         }
 
@@ -126,6 +161,7 @@ namespace Tanks.Shared.Items.Active
                 array[i] = new ActiveItemEntry();
             }
 
+            _slotBehaviours = new IReadOnlyList<ItemBehaviourBase>[_slotCount];
             _activeItems = new BindableProperty<ActiveItemEntry[]>(array);
         }
     }

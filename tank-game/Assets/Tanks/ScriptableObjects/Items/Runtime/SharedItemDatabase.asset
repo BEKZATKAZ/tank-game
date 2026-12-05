@@ -28,7 +28,26 @@ MonoBehaviour:
     _category: 0
     _weaponConfig: {fileID: 0}
     _activeConfig:
-      CooldownSeconds: 0
+      _cooldownSeconds: 0
+      _details: {fileID: 0}
+  - _identifier: fire-extinguisher
+    _tier: 2
+    _playerStats: []
+    _itemStats: []
+    _category: 1
+    _weaponConfig: {fileID: 0}
+    _activeConfig:
+      _cooldownSeconds: 0
+      _details: {fileID: 0}
+  - _identifier: force-shield
+    _tier: 2
+    _playerStats: []
+    _itemStats: []
+    _category: 1
+    _weaponConfig: {fileID: 0}
+    _activeConfig:
+      _cooldownSeconds: 35
+      _details: {fileID: 11400000, guid: 09919651939014d948a117fea4b6f2ff, type: 2}
   - _identifier: jar-of-powder
     _tier: 2
     _playerStats:
@@ -41,7 +60,8 @@ MonoBehaviour:
     _category: 0
     _weaponConfig: {fileID: 0}
     _activeConfig:
-      CooldownSeconds: 0
+      _cooldownSeconds: 0
+      _details: {fileID: 0}
   - _identifier: lucky-shot
     _tier: 2
     _playerStats: []
@@ -53,7 +73,8 @@ MonoBehaviour:
     _category: 0
     _weaponConfig: {fileID: 0}
     _activeConfig:
-      CooldownSeconds: 0
+      _cooldownSeconds: 0
+      _details: {fileID: 0}
   - _identifier: no-honor
     _tier: 2
     _playerStats: []
@@ -65,7 +86,8 @@ MonoBehaviour:
     _category: 0
     _weaponConfig: {fileID: 0}
     _activeConfig:
-      CooldownSeconds: 0
+      _cooldownSeconds: 0
+      _details: {fileID: 0}
   - _identifier: stats-light
     _tier: 2
     _playerStats: []
@@ -97,7 +119,8 @@ MonoBehaviour:
     _category: 0
     _weaponConfig: {fileID: 0}
     _activeConfig:
-      CooldownSeconds: 0
+      _cooldownSeconds: 0
+      _details: {fileID: 0}
   - _identifier: thorns
     _tier: 2
     _playerStats:
@@ -114,7 +137,17 @@ MonoBehaviour:
     _category: 0
     _weaponConfig: {fileID: 0}
     _activeConfig:
-      CooldownSeconds: 0
+      _cooldownSeconds: 0
+      _details: {fileID: 0}
+  - _identifier: ushanka
+    _tier: 2
+    _playerStats: []
+    _itemStats: []
+    _category: 1
+    _weaponConfig: {fileID: 0}
+    _activeConfig:
+      _cooldownSeconds: 0
+      _details: {fileID: 0}
   - _identifier: weapon_bomb-launcher
     _tier: 2
     _playerStats: []
@@ -122,7 +155,8 @@ MonoBehaviour:
     _category: 2
     _weaponConfig: {fileID: 11400000, guid: 2c74d28dbefbe7945be2ad9e78ca8d3d, type: 2}
     _activeConfig:
-      CooldownSeconds: 0
+      _cooldownSeconds: 0
+      _details: {fileID: 0}
   - _identifier: weapon_flashbang
     _tier: 2
     _playerStats: []
@@ -130,7 +164,8 @@ MonoBehaviour:
     _category: 2
     _weaponConfig: {fileID: 11400000, guid: ad52e62a57ee41cbb7538e9804df70b4, type: 2}
     _activeConfig:
-      CooldownSeconds: 0
+      _cooldownSeconds: 0
+      _details: {fileID: 0}
   - _identifier: weapon_freebie
     _tier: 2
     _playerStats: []
@@ -138,7 +173,8 @@ MonoBehaviour:
     _category: 2
     _weaponConfig: {fileID: 11400000, guid: 0f231b3ecb08739d059a02714933f20a, type: 2}
     _activeConfig:
-      CooldownSeconds: 0
+      _cooldownSeconds: 0
+      _details: {fileID: 0}
   - _identifier: weapon_ignited-balls
     _tier: 2
     _playerStats: []
@@ -146,7 +182,8 @@ MonoBehaviour:
     _category: 2
     _weaponConfig: {fileID: 11400000, guid: 5e6829c2348f0253539bd95928bdf3c5, type: 2}
     _activeConfig:
-      CooldownSeconds: 0
+      _cooldownSeconds: 0
+      _details: {fileID: 0}
   - _identifier: weapon_twin-barrel
     _tier: 2
     _playerStats: []
@@ -154,7 +191,8 @@ MonoBehaviour:
     _category: 2
     _weaponConfig: {fileID: 11400000, guid: 9cb5c126155e6834cb5599c128fa24a5, type: 2}
     _activeConfig:
-      CooldownSeconds: 0
+      _cooldownSeconds: 0
+      _details: {fileID: 0}
   - _identifier: beeswax-armor
     _tier: 4
     _playerStats:
@@ -172,7 +210,29 @@ MonoBehaviour:
     _category: 0
     _weaponConfig: {fileID: 0}
     _activeConfig:
-      CooldownSeconds: 0
+      _cooldownSeconds: 0
+      _details: {fileID: 0}
+  - _identifier: force-majeure
+    _tier: 4
+    _playerStats: []
+    _itemStats:
+    - key: defense
+      value:
+        Value: 25
+        Type: 0
+    - key: damage
+      value:
+        Value: 50
+        Type: 1
+    - key: duration
+      value:
+        Value: 4
+        Type: 2
+    _category: 1
+    _weaponConfig: {fileID: 0}
+    _activeConfig:
+      _cooldownSeconds: 45
+      _details: {fileID: 0}
   - _identifier: max-level
     _tier: 4
     _playerStats:
@@ -209,7 +269,8 @@ MonoBehaviour:
     _category: 0
     _weaponConfig: {fileID: 0}
     _activeConfig:
-      CooldownSeconds: 0
+      _cooldownSeconds: 0
+      _details: {fileID: 0}
   - _identifier: noclip
     _tier: 4
     _playerStats:
@@ -226,7 +287,8 @@ MonoBehaviour:
     _category: 0
     _weaponConfig: {fileID: 0}
     _activeConfig:
-      CooldownSeconds: 0
+      _cooldownSeconds: 0
+      _details: {fileID: 0}
   - _identifier: weapon_fireball
     _tier: 4
     _playerStats: []
@@ -234,7 +296,8 @@ MonoBehaviour:
     _category: 2
     _weaponConfig: {fileID: 11400000, guid: d7244bb2cc4f0cdcd520299b294d0681, type: 2}
     _activeConfig:
-      CooldownSeconds: 0
+      _cooldownSeconds: 0
+      _details: {fileID: 0}
   - _identifier: burst-of-adrenaline
     _tier: 1
     _playerStats: []
@@ -258,7 +321,8 @@ MonoBehaviour:
     _category: 0
     _weaponConfig: {fileID: 0}
     _activeConfig:
-      CooldownSeconds: 0
+      _cooldownSeconds: 0
+      _details: {fileID: 0}
   - _identifier: chilling-couch
     _tier: 1
     _playerStats: []
@@ -274,7 +338,17 @@ MonoBehaviour:
     _category: 0
     _weaponConfig: {fileID: 0}
     _activeConfig:
-      CooldownSeconds: 0
+      _cooldownSeconds: 0
+      _details: {fileID: 0}
+  - _identifier: dummy-speaker
+    _tier: 1
+    _playerStats: []
+    _itemStats: []
+    _category: 1
+    _weaponConfig: {fileID: 0}
+    _activeConfig:
+      _cooldownSeconds: 25
+      _details: {fileID: 11400000, guid: 4e942328c4fa42c48ebf87bf4306a1d0, type: 2}
   - _identifier: flattering-flower
     _tier: 1
     _playerStats: []
@@ -286,7 +360,8 @@ MonoBehaviour:
     _category: 0
     _weaponConfig: {fileID: 0}
     _activeConfig:
-      CooldownSeconds: 0
+      _cooldownSeconds: 0
+      _details: {fileID: 0}
   - _identifier: girls-bag
     _tier: 1
     _playerStats:
@@ -327,7 +402,8 @@ MonoBehaviour:
     _category: 0
     _weaponConfig: {fileID: 0}
     _activeConfig:
-      CooldownSeconds: 0
+      _cooldownSeconds: 0
+      _details: {fileID: 0}
   - _identifier: health-up
     _tier: 1
     _playerStats: []
@@ -339,7 +415,8 @@ MonoBehaviour:
     _category: 0
     _weaponConfig: {fileID: 0}
     _activeConfig:
-      CooldownSeconds: 0
+      _cooldownSeconds: 0
+      _details: {fileID: 0}
   - _identifier: heavy-treads
     _tier: 1
     _playerStats:
@@ -362,7 +439,8 @@ MonoBehaviour:
     _category: 0
     _weaponConfig: {fileID: 0}
     _activeConfig:
-      CooldownSeconds: 0
+      _cooldownSeconds: 0
+      _details: {fileID: 0}
   - _identifier: hibernation
     _tier: 1
     _playerStats:
@@ -379,7 +457,43 @@ MonoBehaviour:
     _category: 0
     _weaponConfig: {fileID: 0}
     _activeConfig:
-      CooldownSeconds: 0
+      _cooldownSeconds: 0
+      _details: {fileID: 0}
+  - _identifier: lovely-picture
+    _tier: 1
+    _playerStats: []
+    _itemStats: []
+    _category: 1
+    _weaponConfig: {fileID: 0}
+    _activeConfig:
+      _cooldownSeconds: 50
+      _details: {fileID: 0}
+  - _identifier: lucky-find
+    _tier: 1
+    _playerStats: []
+    _itemStats:
+    - key: radius
+      value:
+        Value: 2.5
+        Type: 0
+    _category: 1
+    _weaponConfig: {fileID: 0}
+    _activeConfig:
+      _cooldownSeconds: 45
+      _details: {fileID: 0}
+  - _identifier: power-cord
+    _tier: 1
+    _playerStats: []
+    _itemStats:
+    - key: increase
+      value:
+        Value: 1
+        Type: 0
+    _category: 1
+    _weaponConfig: {fileID: 0}
+    _activeConfig:
+      _cooldownSeconds: 0
+      _details: {fileID: 0}
   - _identifier: random-teleport
     _tier: 1
     _playerStats: []
@@ -387,7 +501,17 @@ MonoBehaviour:
     _category: 0
     _weaponConfig: {fileID: 0}
     _activeConfig:
-      CooldownSeconds: 0
+      _cooldownSeconds: 0
+      _details: {fileID: 0}
+  - _identifier: regeneration-field
+    _tier: 1
+    _playerStats: []
+    _itemStats: []
+    _category: 1
+    _weaponConfig: {fileID: 0}
+    _activeConfig:
+      _cooldownSeconds: 45
+      _details: {fileID: 11400000, guid: 0946ec30a3d24c08ad806a88b50334d0, type: 2}
   - _identifier: supplies-in-the-fridge
     _tier: 1
     _playerStats: []
@@ -403,7 +527,21 @@ MonoBehaviour:
     _category: 0
     _weaponConfig: {fileID: 0}
     _activeConfig:
-      CooldownSeconds: 0
+      _cooldownSeconds: 0
+      _details: {fileID: 0}
+  - _identifier: touch-grass
+    _tier: 1
+    _playerStats: []
+    _itemStats:
+    - key: lifetime
+      value:
+        Value: 12
+        Type: 2
+    _category: 0
+    _weaponConfig: {fileID: 0}
+    _activeConfig:
+      _cooldownSeconds: 0
+      _details: {fileID: 0}
   - _identifier: weapon_freezing-gun
     _tier: 1
     _playerStats: []
@@ -411,7 +549,8 @@ MonoBehaviour:
     _category: 2
     _weaponConfig: {fileID: 11400000, guid: 9ed8f2410fffeab42886e0ad29de917b, type: 2}
     _activeConfig:
-      CooldownSeconds: 0
+      _cooldownSeconds: 0
+      _details: {fileID: 0}
   - _identifier: weapon_machine-gun
     _tier: 1
     _playerStats: []
@@ -419,7 +558,25 @@ MonoBehaviour:
     _category: 2
     _weaponConfig: {fileID: 11400000, guid: 17b5427cc6eedb94b9a5a6143f917927, type: 2}
     _activeConfig:
-      CooldownSeconds: 0
+      _cooldownSeconds: 0
+      _details: {fileID: 0}
+  - _identifier: broken-brick
+    _tier: 0
+    _playerStats: []
+    _itemStats:
+    - key: increase
+      value:
+        Value: 10
+        Type: 1
+    - key: duration
+      value:
+        Value: 1.5
+        Type: 2
+    _category: 0
+    _weaponConfig: {fileID: 0}
+    _activeConfig:
+      _cooldownSeconds: 0
+      _details: {fileID: 0}
   - _identifier: chicken-egg
     _tier: 0
     _playerStats: []
@@ -435,7 +592,25 @@ MonoBehaviour:
     _category: 0
     _weaponConfig: {fileID: 0}
     _activeConfig:
-      CooldownSeconds: 0
+      _cooldownSeconds: 0
+      _details: {fileID: 0}
+  - _identifier: cutting-paper
+    _tier: 0
+    _playerStats: []
+    _itemStats:
+    - key: increase
+      value:
+        Value: 10
+        Type: 1
+    - key: radius
+      value:
+        Value: 6
+        Type: 0
+    _category: 0
+    _weaponConfig: {fileID: 0}
+    _activeConfig:
+      _cooldownSeconds: 0
+      _details: {fileID: 0}
   - _identifier: health-up-mini
     _tier: 0
     _playerStats: []
@@ -447,7 +622,34 @@ MonoBehaviour:
     _category: 0
     _weaponConfig: {fileID: 0}
     _activeConfig:
-      CooldownSeconds: 0
+      _cooldownSeconds: 0
+      _details: {fileID: 0}
+  - _identifier: hourglass
+    _tier: 0
+    _playerStats: []
+    _itemStats:
+    - key: increase
+      value:
+        Value: 0.75
+        Type: 0
+    - key: interval
+      value:
+        Value: 60
+        Type: 2
+    _category: 0
+    _weaponConfig: {fileID: 0}
+    _activeConfig:
+      _cooldownSeconds: 0
+      _details: {fileID: 0}
+  - _identifier: lightweight
+    _tier: 0
+    _playerStats: []
+    _itemStats: []
+    _category: 1
+    _weaponConfig: {fileID: 0}
+    _activeConfig:
+      _cooldownSeconds: 0
+      _details: {fileID: 0}
   - _identifier: pillow-protection
     _tier: 0
     _playerStats:
@@ -460,7 +662,17 @@ MonoBehaviour:
     _category: 0
     _weaponConfig: {fileID: 0}
     _activeConfig:
-      CooldownSeconds: 0
+      _cooldownSeconds: 0
+      _details: {fileID: 0}
+  - _identifier: quick-recharger
+    _tier: 0
+    _playerStats: []
+    _itemStats: []
+    _category: 1
+    _weaponConfig: {fileID: 0}
+    _activeConfig:
+      _cooldownSeconds: 25
+      _details: {fileID: 0}
   - _identifier: rapid-loader
     _tier: 0
     _playerStats:
@@ -473,7 +685,17 @@ MonoBehaviour:
     _category: 0
     _weaponConfig: {fileID: 0}
     _activeConfig:
-      CooldownSeconds: 0
+      _cooldownSeconds: 0
+      _details: {fileID: 0}
+  - _identifier: raw-sponge
+    _tier: 0
+    _playerStats: []
+    _itemStats: []
+    _category: 0
+    _weaponConfig: {fileID: 0}
+    _activeConfig:
+      _cooldownSeconds: 0
+      _details: {fileID: 0}
   - _identifier: rusty-part
     _tier: 0
     _playerStats:
@@ -486,7 +708,8 @@ MonoBehaviour:
     _category: 0
     _weaponConfig: {fileID: 0}
     _activeConfig:
-      CooldownSeconds: 0
+      _cooldownSeconds: 0
+      _details: {fileID: 0}
   - _identifier: slippery-soap
     _tier: 0
     _playerStats:
@@ -504,7 +727,47 @@ MonoBehaviour:
     _category: 0
     _weaponConfig: {fileID: 0}
     _activeConfig:
-      CooldownSeconds: 0
+      _cooldownSeconds: 0
+      _details: {fileID: 0}
+  - _identifier: speed-boost
+    _tier: 0
+    _playerStats: []
+    _itemStats:
+    - key: amount
+      value:
+        Value: 15
+        Type: 1
+    _category: 1
+    _weaponConfig: {fileID: 0}
+    _activeConfig:
+      _cooldownSeconds: 0
+      _details: {fileID: 0}
+  - _identifier: sports-ball
+    _tier: 0
+    _playerStats: []
+    _itemStats:
+    - key: increase
+      value:
+        Value: 0.5
+        Type: 0
+    _category: 0
+    _weaponConfig: {fileID: 0}
+    _activeConfig:
+      _cooldownSeconds: 0
+      _details: {fileID: 0}
+  - _identifier: broken-heart
+    _tier: 3
+    _playerStats: []
+    _itemStats:
+    - key: amount
+      value:
+        Value: 33
+        Type: 1
+    _category: 1
+    _weaponConfig: {fileID: 0}
+    _activeConfig:
+      _cooldownSeconds: 0
+      _details: {fileID: 0}
   - _identifier: diminishing-returns
     _tier: 3
     _playerStats: []
@@ -524,7 +787,8 @@ MonoBehaviour:
     _category: 0
     _weaponConfig: {fileID: 0}
     _activeConfig:
-      CooldownSeconds: 0
+      _cooldownSeconds: 0
+      _details: {fileID: 0}
   - _identifier: dna-reconstruction
     _tier: 3
     _playerStats: []
@@ -572,7 +836,8 @@ MonoBehaviour:
     _category: 0
     _weaponConfig: {fileID: 0}
     _activeConfig:
-      CooldownSeconds: 0
+      _cooldownSeconds: 0
+      _details: {fileID: 0}
   - _identifier: like-a-diamond
     _tier: 3
     _playerStats:
@@ -605,7 +870,8 @@ MonoBehaviour:
     _category: 0
     _weaponConfig: {fileID: 0}
     _activeConfig:
-      CooldownSeconds: 0
+      _cooldownSeconds: 0
+      _details: {fileID: 0}
   - _identifier: missing-texture
     _tier: 3
     _playerStats:
@@ -618,7 +884,8 @@ MonoBehaviour:
     _category: 0
     _weaponConfig: {fileID: 0}
     _activeConfig:
-      CooldownSeconds: 0
+      _cooldownSeconds: 0
+      _details: {fileID: 0}
   - _identifier: negative-speed-limit
     _tier: 3
     _playerStats:
@@ -649,7 +916,8 @@ MonoBehaviour:
     _category: 0
     _weaponConfig: {fileID: 0}
     _activeConfig:
-      CooldownSeconds: 0
+      _cooldownSeconds: 0
+      _details: {fileID: 0}
   - _identifier: no-room-for-error
     _tier: 3
     _playerStats:
@@ -667,7 +935,17 @@ MonoBehaviour:
     _category: 0
     _weaponConfig: {fileID: 0}
     _activeConfig:
-      CooldownSeconds: 0
+      _cooldownSeconds: 0
+      _details: {fileID: 0}
+  - _identifier: optic-glasses
+    _tier: 3
+    _playerStats: []
+    _itemStats: []
+    _category: 0
+    _weaponConfig: {fileID: 0}
+    _activeConfig:
+      _cooldownSeconds: 0
+      _details: {fileID: 0}
   - _identifier: re-reroll
     _tier: 3
     _playerStats: []
@@ -679,7 +957,8 @@ MonoBehaviour:
     _category: 0
     _weaponConfig: {fileID: 0}
     _activeConfig:
-      CooldownSeconds: 0
+      _cooldownSeconds: 0
+      _details: {fileID: 0}
   - _identifier: retrofier
     _tier: 3
     _playerStats: []
@@ -695,7 +974,8 @@ MonoBehaviour:
     _category: 0
     _weaponConfig: {fileID: 0}
     _activeConfig:
-      CooldownSeconds: 0
+      _cooldownSeconds: 0
+      _details: {fileID: 0}
   - _identifier: self-conscious
     _tier: 3
     _playerStats:
@@ -712,7 +992,8 @@ MonoBehaviour:
     _category: 0
     _weaponConfig: {fileID: 0}
     _activeConfig:
-      CooldownSeconds: 0
+      _cooldownSeconds: 0
+      _details: {fileID: 0}
   - _identifier: true-balance
     _tier: 3
     _playerStats:
@@ -734,7 +1015,8 @@ MonoBehaviour:
     _category: 0
     _weaponConfig: {fileID: 0}
     _activeConfig:
-      CooldownSeconds: 0
+      _cooldownSeconds: 0
+      _details: {fileID: 0}
   - _identifier: unlucky-shot
     _tier: 3
     _playerStats: []
@@ -746,4 +1028,5 @@ MonoBehaviour:
     _category: 0
     _weaponConfig: {fileID: 0}
     _activeConfig:
-      CooldownSeconds: 0
+      _cooldownSeconds: 0
+      _details: {fileID: 0}

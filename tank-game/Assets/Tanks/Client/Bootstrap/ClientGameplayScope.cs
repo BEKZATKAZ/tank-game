@@ -25,17 +25,10 @@ namespace Tanks.Client.Bootstrap
 {
     public sealed class ClientGameplayScope : GameplayScope
     {
-        [Required]
-        [SerializeField]
-        private CameraFollowService _cameraFollowService;
-
-        [Required]
-        [SerializeField]
-        private UnityCameraShakeService _shakeService;
-
-        [Required]
-        [SerializeField]
-        private UnityVisualService _visualService;
+        [SerializeField, Required] private CameraFollowService _cameraFollowService;
+        [SerializeField, Required] private UnityCameraShakeService _shakeService;
+        [SerializeField, Required] private UnityCameraZoomService _zoomService;
+        [SerializeField, Required] private UnityVisualService _visualService;
 
         protected override void Configure(IContainerBuilder builder)
         {
@@ -76,11 +69,13 @@ namespace Tanks.Client.Bootstrap
             builder.Register<CurrentTilemapService>(Lifetime.Singleton);
             builder.RegisterBuildCallback(resolver =>
                 resolver.Resolve<CurrentTilemapService>().Subscribe());
+
             builder.Register<IHitstopService, HitstopService>(Lifetime.Singleton);
             builder.Register<IStressService, StressService>(Lifetime.Singleton);
             builder.Register<IShotIdGenerator, ShotIdGenerator>(Lifetime.Singleton);
             builder.Register<IDamageService, DamagePredictionService>(Lifetime.Singleton);
 
+            builder.RegisterComponent(_zoomService).As<ICameraZoomService>();
             builder.RegisterComponent(_shakeService).As<ICameraShakeService>();
             builder.RegisterComponent(_cameraFollowService).As<ICameraFollowService>();
             builder.RegisterComponent(_visualService).As<IVisualService>();

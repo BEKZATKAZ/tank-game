@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using Unity.Mathematics;
 using Unity.Netcode;
@@ -9,13 +9,40 @@ namespace Tanks.Shared.Stats
     {
         public StatTypeParametersConfig Config;
 
+        public int CurrentTick => _lastTick;
+        public float TickDelta => _tickDelta;
+
+        public bool IsHeldStat(StatId id) => _heldStats.Contains(id);
+
+        public IEnumerable<(StatType Type, StatId Id, AppliedStat Entry)> GetAppliedStats()
+        {
+            foreach ((StatType type, Dictionary<StatId, AppliedStat> stats) in _applied)
+            {
+                foreach ((StatId id, AppliedStat stat) in stats)
+                {
+                    yield return (type, id, stat);
+                }
+            }
+        }
+
         private readonly Dictionary<StatType, Dictionary<StatId, AppliedStat>> _applied = new();
+        private readonly HashSet<StatId> _heldStats = new HashSet<StatId>();
         private int _lastTick;
         private float _tickDelta;
 
-        [Rpc(SendTo.Everyone, InvokePermission = RpcInvokePermission.Server)]
+        [Rpc(SendTo.NotServer, InvokePermission = RpcInvokePermission.Server)]
         private void OverrideStatEveryoneRpc(StatOverriddenFromServer message)
         {
+            if (message.Removed)
+            {
+                if (_applied.TryGetValue(message.Type, out var existing))
+                {
+                    existing.Remove(message.Id);
+                }
+
+                return;
+            }
+
             if (_applied.TryGetValue(message.Type, out var stats) == false ||
                 stats.ContainsKey(message.Id) == false)
             {
@@ -72,19 +99,28 @@ namespace Tanks.Shared.Stats
             return id;
         }
 
+        public StatId AddHeldStat(StatType type, StatValueType valueType, float value)
+        {
+            StatId id = AddStat(type, valueType, value);
+            _heldStats.Add(id);
+            return id;
+        }
+
         public void RemoveStat(StatId id)
         {
+            _heldStats.Remove(id);
+
             foreach (var stats in _applied)
             {
                 if (stats.Value.Remove(id) == false) continue;
 
+                if (IsServer == false) return;
+
                 OverrideStatEveryoneRpc(new StatOverriddenFromServer
                 {
-                    Duration = 0,
                     Id = id,
                     Type = stats.Key,
-                    Value = 0,
-                    ValueType = StatValueType.Flat
+                    Removed = true
                 });
             }
         }
@@ -110,6 +146,8 @@ namespace Tanks.Shared.Stats
 
             return math.clamp(sum, parameters.MinValue, parameters.MaxValue);
         }
+
+
 
         public float GetMaximum(StatType type) => Config.GetParameters(type).MaxValue;
 

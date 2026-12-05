@@ -1,5 +1,4 @@
-﻿using System.Collections.Generic;
-using Tanks.Shared.Messaging;
+﻿using Tanks.Shared.Messaging;
 using Tanks.Utils;
 using Unity.Mathematics;
 using Unity.Netcode;
@@ -33,7 +32,9 @@ namespace Tanks.Shared.Entities.Health
     {
         IEntityBehaviour Entity { get; }
         IReadOnlyBindableProperty<HealthState> ServerState { get; }
+
         uint InitialHealth { get; }
+        bool CanHeal { get; set; }
 
         void UpdateStateEveryoneRpc(
             HealthState state,
@@ -52,6 +53,8 @@ namespace Tanks.Shared.Entities.Health
         [Inject] private readonly IEntityService _entityService;
 
         public IEntityBehaviour Entity { get; private set; }
+        public bool CanHeal { get; set; } = true;
+
         public IReadOnlyBindableProperty<HealthState> ServerState => _serverState;
         public uint InitialHealth => _initialHealth;
 

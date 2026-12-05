@@ -54,6 +54,7 @@ namespace Tanks.Server.Bootstrap
             builder.Register<ILagCompensationService, LagCompensationService>(Lifetime.Singleton);
             builder.Register<IDamageService, AuthoritativeDamageService>(Lifetime.Singleton);
             builder.Register<ICrateGenerator, CrateGenerator>(Lifetime.Singleton);
+            builder.Register<IEntitySpawner, EntitySpawner>(Lifetime.Singleton);
         }
     }
 }

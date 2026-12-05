@@ -1,4 +1,4 @@
-﻿namespace Tanks.Shared.Items.Behaviours
+namespace Tanks.Shared.Items.Behaviours
 {
     public abstract class ActiveItemBehaviourBase : ItemBehaviourBase
     {

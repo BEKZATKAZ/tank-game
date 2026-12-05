@@ -45,7 +45,11 @@ MonoBehaviour:
     value:
       Value: 5
       Type: 2
-  _onPickUpActions: []
+  _category: 0
+  _weaponConfig: {fileID: 0}
+  _activeConfig:
+    _cooldownSeconds: 0
+    _details: {fileID: 0}
   _iconMaterial: {fileID: -876546973899608171, guid: 9680fbb573735774aaa7e0c722f9aad3, type: 3}
   _icon: {fileID: 21300000, guid: 7e6441e57eca1af42b4051e06e73007b, type: 3}
   _accentColor: {r: 1, g: 0.6572338, b: 0, a: 1}
@@ -58,8 +62,8 @@ MonoBehaviour:
     Path: event:/SFX/Items/Spawn/Legendary
   _onPickUpSound:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: -1315899026
+      Data2: 1327456050
+      Data3: -508354939
+      Data4: -2110062427
+    Path: event:/SFX/Items/PickUp/Uncommon

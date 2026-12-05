@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using Tanks.Shared.Entities;
 using Unity.Netcode;
@@ -23,6 +23,8 @@ namespace Tanks.Shared.Effects
         public IReadOnlyDictionary<EffectType, EffectEntry> Effects => _effects;
         public IReadOnlyDictionary<EffectId, EffectEntry> Entries => _entries;
         public IEntityBehaviour Entity { get; private set; }
+        public int CurrentTick => _lastTick;
+        public float TickDelta => _tickDelta;
 
         private readonly Dictionary<EffectType, EffectEntry> _effects = new();
         private readonly Dictionary<EffectType, bool> _immuneToEffects = new();
@@ -64,6 +66,8 @@ namespace Tanks.Shared.Effects
 
             RemoveEffects(type, EffectEndReason.Removed);
         }
+
+
 
         public bool HasEffect(EffectId id)
         {

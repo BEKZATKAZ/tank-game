@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Tanks.Shared.Entities;
@@ -94,11 +94,20 @@ namespace Tanks.Shared.Items
 
         public void PickupItem(IItemConfig item, in PickupId pickupId)
         {
+            int? slot = item.Category == ItemCategory.Active
+                ? GetComponent<Active.ActiveItemOwnerBehaviour>()?.GetPickupSlot()
+                : null;
+
+            PickupItem(item, pickupId, slot);
+        }
+
+        private void PickupItem(IItemConfig item, in PickupId pickupId, int? slot)
+        {
             IReadOnlyList<Type> types = _database.GetBehaviourTypes(item.Identifier);
             _items.TryGetValue(item.Identifier, out PickedUpItemEntry entry);
 
-            List<ItemBehaviourBase> behaviours = entry.Behaviours ?? new List<ItemBehaviourBase>();
-            int indexOffset = behaviours.Count;
+            List<ItemBehaviourBase> newBehaviours =
+                new List<ItemBehaviourBase>(types.Count);
 
             for (int i = 0; i < types.Count; i++)
             {
@@ -106,8 +115,13 @@ namespace Tanks.Shared.Items
                     .CreateInjected(types[i]);
 
                 behaviour.Initialize(this, item);
-                behaviours.Add(behaviour);
+                newBehaviours.Add(behaviour);
             }
+
+            List<ItemBehaviourBase> behaviours =
+                entry.Behaviours ?? new List<ItemBehaviourBase>();
+
+            behaviours.AddRange(newBehaviours);
 
             _items[item.Identifier] = new PickedUpItemEntry
             {
@@ -117,6 +131,10 @@ namespace Tanks.Shared.Items
 
             ItemPickedUp message = new ItemPickedUp
             {
+                ActiveSlot = slot,
+                NewBehaviours = item.Category == ItemCategory.Active
+                    ? newBehaviours
+                    : null,
                 Owner = this,
                 ItemConfig = item,
                 ItemId = item.Identifier,
@@ -129,19 +147,46 @@ namespace Tanks.Shared.Items
 
             _bus.Publish(message, this);
 
-            if (IsServer) PickupItemClientRpc(item.Identifier, pickupId);
+            if (IsServer) PickupItemClientRpc(item.Identifier, pickupId, slot ?? -1);
 
-            for (int i = indexOffset; i < behaviours.Count; i++)
+            foreach (ItemBehaviourBase behaviour in newBehaviours)
             {
-                try { behaviours[i].OnPickup(); }
+                try { behaviour.OnPickup(); }
                 catch (Exception ex) { Debug.LogException(ex); }
             }
         }
 
         [Rpc(SendTo.NotServer, InvokePermission = RpcInvokePermission.Server)]
-        private void PickupItemClientRpc(ItemIdentifier id, PickupId pickupId)
+        private void PickupItemClientRpc(ItemIdentifier id, PickupId pickupId, int slot)
         {
-            PickupItem(_database.Get(id), pickupId);
+            PickupItem(_database.Get(id), pickupId, slot < 0 ? null : slot);
+        }
+
+        public void RemoveActiveItem(
+            IItemConfig item, IReadOnlyList<ItemBehaviourBase> behaviours)
+        {
+            if (_items.TryGetValue(item.Identifier, out PickedUpItemEntry entry) == false)
+            {
+                return;
+            }
+
+            foreach (ItemBehaviourBase behaviour in behaviours)
+            {
+                entry.Behaviours.Remove(behaviour);
+            }
+
+            entry.InstanceCount--;
+
+            if (entry.InstanceCount == 0) _items.Remove(item.Identifier);
+            else _items[item.Identifier] = entry;
+
+            foreach (ItemBehaviourBase behaviour in behaviours)
+            {
+                try { behaviour.OnRemoved(); }
+                catch (Exception ex) { Debug.LogException(ex); }
+            }
+
+            DestroyBehaviours(behaviours);
         }
 
         protected override void OnInitialize()
@@ -156,14 +201,20 @@ namespace Tanks.Shared.Items
             _bus.UnregisterHandler<HealthChangedFromServer>(this);
             _bus.UnregisterHandler<WeaponUsed>(this);
 
-            foreach (ItemBehaviourBase behaviour in GetAllBehaviours())
+            ItemBehaviourBase[] remaining = GetAllBehaviours().ToArray();
+
+            _items.Clear();
+            DestroyBehaviours(remaining);
+            base.OnDestroy();
+        }
+
+        private static void DestroyBehaviours(IEnumerable<ItemBehaviourBase> behaviours)
+        {
+            foreach (ItemBehaviourBase behaviour in behaviours)
             {
                 try { behaviour.OnDestroy(); }
                 catch (Exception ex) { Debug.LogException(ex); }
             }
-
-            _items.Clear();
-            base.OnDestroy();
         }
 
         public override void OnTick(int tick, float tickDelta)
