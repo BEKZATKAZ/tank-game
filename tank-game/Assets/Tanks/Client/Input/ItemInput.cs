@@ -4,6 +4,8 @@
     {
         public int? SelectionIndex;
         public int SelectionIndexOffset;
-        public bool IsUsePressed;
+
+        public bool WasUsePressed;
+        public bool WasDropPressed;
     }
 }

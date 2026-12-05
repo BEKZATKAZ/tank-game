@@ -20,7 +20,9 @@
             {
                 SelectionIndex = index,
                 SelectionIndexOffset = indexOffset,
-                IsUsePressed = actions.Use.WasPressedThisFrame()
+
+                WasUsePressed = actions.Use.WasPressedThisFrame(),
+                WasDropPressed = actions.Drop.WasPressedThisFrame()
             };
         }
     }

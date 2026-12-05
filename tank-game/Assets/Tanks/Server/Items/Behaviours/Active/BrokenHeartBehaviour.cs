@@ -43,7 +43,7 @@ namespace Tanks.Server.Items.Behaviours.Active
             }
         }
 
-        public override void OnRemoved()
+        public override void OnDestroy()
         {
             IAuthoritativeHealth health = GetHealth();
             HealthState state = health.GetState();

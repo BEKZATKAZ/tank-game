@@ -81,7 +81,7 @@ namespace Tanks.Server.Tests.Items.Behaviours
 
             _health.GetState().Returns(state);
 
-            Behaviour.OnRemoved();
+            Behaviour.OnDestroy();
 
             _health.Received(1).SetState(new HealthState(remaining, state.Max));
         }
@@ -92,7 +92,7 @@ namespace Tanks.Server.Tests.Items.Behaviours
         {
             _health.GetState().Returns(new HealthState(current, 100));
 
-            Behaviour.OnRemoved();
+            Behaviour.OnDestroy();
 
             _health.DidNotReceiveWithAnyArgs().SetState(default);
         }
@@ -111,13 +111,13 @@ namespace Tanks.Server.Tests.Items.Behaviours
             effects.Received(1).SetImmune(EffectType.Healing, true);
 
             MockOwner.GetInstanceCountOf(Config.Identifier).Returns(1);
-            healing.OnRemoved();
+            healing.OnDestroy();
 
             Assert.That(_healthBehaviour.CanHeal, Is.False);
             effects.DidNotReceive().SetImmune(EffectType.Healing, false);
 
             MockOwner.GetInstanceCountOf(Config.Identifier).Returns(0);
-            healing.OnRemoved();
+            healing.OnDestroy();
 
             Assert.That(_healthBehaviour.CanHeal, Is.True);
             effects.Received(1).SetImmune(EffectType.Healing, false);

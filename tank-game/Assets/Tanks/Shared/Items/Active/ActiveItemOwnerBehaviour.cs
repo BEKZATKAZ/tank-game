@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using Tanks.Shared.Items.Behaviours;
 using Tanks.Shared.Items.Data;
 using Tanks.Utils;
@@ -17,7 +16,6 @@ namespace Tanks.Shared.Items.Active
 
         private BindableProperty<ActiveItemEntry[]> _activeItems;
         private IItemOwnerBehaviour _owner;
-        private IReadOnlyList<ItemBehaviourBase>[] _slotBehaviours;
 
         public IReadOnlyBindableProperty<ActiveItemEntry[]> ActiveItems => _activeItems;
         public int SlotCount => _slotCount;
@@ -26,10 +24,14 @@ namespace Tanks.Shared.Items.Active
         private void OnItemPickedUp(ItemPickedUp message)
         {
             if (message.ItemConfig.Category is not ItemCategory.Active) return;
+            int index = message.ActiveSlot ?? GetPickupSlot();
 
-            OverrideItem(
-                message.ActiveSlot ?? GetPickupSlot(), message.ItemConfig,
-                message.NewBehaviours);
+            if (index < 0 || index >= _slotCount) return;
+            SelectedItemIndex = index;
+
+            ActiveItemEntry slot = _activeItems.Value[index];
+            slot.Initialize(message.ItemConfig);
+            _activeItems.ForceRefresh();
         }
 
         public int GetPickupSlot()
@@ -44,13 +46,10 @@ namespace Tanks.Shared.Items.Active
 
         private void UseItem(ActiveItemEntry item)
         {
-            IEnumerable<ItemBehaviourBase> behaviours =
-                _slotBehaviours[Array.IndexOf(_activeItems.Value, item)] ??
-                _owner.GetBehavioursOf(item.Config.Identifier);
-
-            foreach (ItemBehaviourBase behaviour in behaviours)
+            foreach (ItemBehaviourBase behaviour in _owner.GetBehavioursOf(item.Config.Identifier))
             {
                 if (behaviour is not ActiveItemBehaviourBase activeItemBehaviour) continue;
+
                 try { activeItemBehaviour.OnActiveUse(); }
                 catch (Exception ex) { Debug.LogError($"Using an active item failed: {ex}"); }
             }
@@ -75,8 +74,21 @@ namespace Tanks.Shared.Items.Active
         [Rpc(SendTo.NotServer, InvokePermission = RpcInvokePermission.Server)]
         private void UseSelectedClientRpc(int itemIndex, ulong requester)
         {
-            ApplyConfirmedUse(itemIndex, requester == NetworkManager.LocalClientId,
-                Time.time);
+            ApplyConfirmedUse(itemIndex, requester == NetworkManager.LocalClientId, Time.time);
+        }
+
+        [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]
+        private void SelectItemServerRpc(int index)
+        {
+            if (index >= 0 && index < _slotCount) SelectedItemIndex = index;
+        }
+
+        [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]
+        private void DropItemServerRpc(int index)
+        {
+            if (index < 0 || index >= _slotCount) return;
+            SelectedItemIndex = index;
+            DropSelectedItem();
         }
 
         private void ApplyConfirmedUse(int itemIndex, bool wasPredicted, float now)
@@ -84,8 +96,8 @@ namespace Tanks.Shared.Items.Active
             if (itemIndex < 0 || itemIndex >= _slotCount) return;
 
             ActiveItemEntry item = _activeItems.Value[itemIndex];
-            if (item.Config is null) return;
 
+            if (item.Config is null) return;
             if (wasPredicted == false) item.RecordUse(now);
 
             UseItem(item);
@@ -103,6 +115,18 @@ namespace Tanks.Shared.Items.Active
             return true;
         }
 
+        public void DropSelectedItem()
+        {
+            ActiveItemEntry activeItem = _activeItems.Value[SelectedItemIndex];
+            if (activeItem.Config is null) return;
+
+            _owner.RemoveItem(activeItem.Config);
+            _activeItems.Value[SelectedItemIndex].Initialize(null);
+            _activeItems.ForceRefresh();
+
+            if (IsSpawned && IsOwner && IsServer == false) DropItemServerRpc(SelectedItemIndex);
+        }
+
         public void SelectItem(int index)
         {
             if (index < 0 || index >= _slotCount || index == SelectedItemIndex) return;
@@ -110,37 +134,6 @@ namespace Tanks.Shared.Items.Active
             SelectedItemIndex = index;
 
             if (IsSpawned && IsOwner && IsServer == false) SelectItemServerRpc(index);
-        }
-
-        [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]
-        private void SelectItemServerRpc(int index)
-        {
-            if (index >= 0 && index < _slotCount) SelectedItemIndex = index;
-        }
-
-        public void OverrideItem(int index, IItemConfig item)
-        {
-            OverrideItem(index, item, null);
-        }
-
-        private void OverrideItem(
-            int index, IItemConfig item, IReadOnlyList<ItemBehaviourBase> newBehaviours)
-        {
-            if (index < 0 || index >= _slotCount) return;
-
-            ActiveItemEntry slot = _activeItems.Value[index];
-            IItemConfig previousItem = slot.Config;
-            IReadOnlyList<ItemBehaviourBase> previousBehaviours = _slotBehaviours[index];
-
-            slot.Initialize(item);
-            _slotBehaviours[index] = newBehaviours;
-
-            if (previousBehaviours is not null)
-            {
-                _owner.RemoveActiveItem(previousItem, previousBehaviours);
-            }
-
-            _activeItems.ForceRefresh();
         }
 
         public override void OnDestroy()
@@ -155,13 +148,8 @@ namespace Tanks.Shared.Items.Active
             _owner.PickedUp += OnItemPickedUp;
 
             ActiveItemEntry[] array = new ActiveItemEntry[_slotCount];
+            for (int i = 0; i < _slotCount; i++) array[i] = new ActiveItemEntry();
 
-            for (int i = 0; i < _slotCount; i++)
-            {
-                array[i] = new ActiveItemEntry();
-            }
-
-            _slotBehaviours = new IReadOnlyList<ItemBehaviourBase>[_slotCount];
             _activeItems = new BindableProperty<ActiveItemEntry[]>(array);
         }
     }

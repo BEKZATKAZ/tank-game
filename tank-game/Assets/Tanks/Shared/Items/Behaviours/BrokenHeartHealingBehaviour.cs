@@ -8,7 +8,7 @@ namespace Tanks.Shared.Items.Behaviours
     {
         public override void OnPickup() => SetCanHeal(false);
 
-        public override void OnRemoved()
+        public override void OnDestroy()
         {
             if (Owner.GetInstanceCountOf(Config.Identifier) == 0) SetCanHeal(true);
         }

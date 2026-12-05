@@ -748,6 +748,16 @@ namespace Tanks.Client.Input
                     ""priority"": 0
                 },
                 {
+                    ""name"": ""Drop"",
+                    ""type"": ""Button"",
+                    ""id"": ""868d1069-cf30-4409-aaf7-27efd79d4eb3"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                },
+                {
                     ""name"": ""PreviousSlot"",
                     ""type"": ""Value"",
                     ""id"": ""ce2a2f7e-ef59-4e68-ae56-45dd50a3aaf7"",
@@ -818,6 +828,28 @@ namespace Tanks.Client.Input
                     ""processors"": """",
                     ""groups"": "";Gamepad"",
                     ""action"": ""Use"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""c70c87d4-0152-4a76-b072-21321d52d14f"",
+                    ""path"": ""<Keyboard>/q"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Keyboard & Mouse"",
+                    ""action"": ""Drop"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""60bcd96b-eee5-4142-87bf-0299757e1443"",
+                    ""path"": ""<Gamepad>/buttonEast"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Gamepad"",
+                    ""action"": ""Drop"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
@@ -1084,6 +1116,7 @@ namespace Tanks.Client.Input
             // Items
             m_Items = asset.FindActionMap("Items", throwIfNotFound: true);
             m_Items_Use = m_Items.FindAction("Use", throwIfNotFound: true);
+            m_Items_Drop = m_Items.FindAction("Drop", throwIfNotFound: true);
             m_Items_PreviousSlot = m_Items.FindAction("PreviousSlot", throwIfNotFound: true);
             m_Items_NextSlot = m_Items.FindAction("NextSlot", throwIfNotFound: true);
             m_Items_Slot1 = m_Items.FindAction("Slot1", throwIfNotFound: true);
@@ -1523,6 +1556,7 @@ namespace Tanks.Client.Input
         private readonly InputActionMap m_Items;
         private List<IItemsActions> m_ItemsActionsCallbackInterfaces = new List<IItemsActions>();
         private readonly InputAction m_Items_Use;
+        private readonly InputAction m_Items_Drop;
         private readonly InputAction m_Items_PreviousSlot;
         private readonly InputAction m_Items_NextSlot;
         private readonly InputAction m_Items_Slot1;
@@ -1543,6 +1577,10 @@ namespace Tanks.Client.Input
             /// Provides access to the underlying input action "Items/Use".
             /// </summary>
             public InputAction @Use => m_Wrapper.m_Items_Use;
+            /// <summary>
+            /// Provides access to the underlying input action "Items/Drop".
+            /// </summary>
+            public InputAction @Drop => m_Wrapper.m_Items_Drop;
             /// <summary>
             /// Provides access to the underlying input action "Items/PreviousSlot".
             /// </summary>
@@ -1592,6 +1630,9 @@ namespace Tanks.Client.Input
                 @Use.started += instance.OnUse;
                 @Use.performed += instance.OnUse;
                 @Use.canceled += instance.OnUse;
+                @Drop.started += instance.OnDrop;
+                @Drop.performed += instance.OnDrop;
+                @Drop.canceled += instance.OnDrop;
                 @PreviousSlot.started += instance.OnPreviousSlot;
                 @PreviousSlot.performed += instance.OnPreviousSlot;
                 @PreviousSlot.canceled += instance.OnPreviousSlot;
@@ -1621,6 +1662,9 @@ namespace Tanks.Client.Input
                 @Use.started -= instance.OnUse;
                 @Use.performed -= instance.OnUse;
                 @Use.canceled -= instance.OnUse;
+                @Drop.started -= instance.OnDrop;
+                @Drop.performed -= instance.OnDrop;
+                @Drop.canceled -= instance.OnDrop;
                 @PreviousSlot.started -= instance.OnPreviousSlot;
                 @PreviousSlot.performed -= instance.OnPreviousSlot;
                 @PreviousSlot.canceled -= instance.OnPreviousSlot;
@@ -1918,6 +1962,13 @@ namespace Tanks.Client.Input
             /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
             /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
             void OnUse(InputAction.CallbackContext context);
+            /// <summary>
+            /// Method invoked when associated input action "Drop" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+            /// </summary>
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+            void OnDrop(InputAction.CallbackContext context);
             /// <summary>
             /// Method invoked when associated input action "PreviousSlot" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
             /// </summary>

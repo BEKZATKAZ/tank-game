@@ -660,6 +660,16 @@
                     "priority": 0
                 },
                 {
+                    "name": "Drop",
+                    "type": "Button",
+                    "id": "868d1069-cf30-4409-aaf7-27efd79d4eb3",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
                     "name": "PreviousSlot",
                     "type": "Value",
                     "id": "ce2a2f7e-ef59-4e68-ae56-45dd50a3aaf7",
@@ -730,6 +740,28 @@
                     "processors": "",
                     "groups": ";Gamepad",
                     "action": "Use",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "c70c87d4-0152-4a76-b072-21321d52d14f",
+                    "path": "<Keyboard>/q",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard & Mouse",
+                    "action": "Drop",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "60bcd96b-eee5-4142-87bf-0299757e1443",
+                    "path": "<Gamepad>/buttonEast",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Gamepad",
+                    "action": "Drop",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },

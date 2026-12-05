@@ -9,12 +9,18 @@ namespace Tanks.Shared.Items
 {
     public struct ItemPickedUp
     {
-        public IReadOnlyList<ItemBehaviourBase> NewBehaviours;
         public int? ActiveSlot;
         public IItemOwnerBehaviour Owner;
         public IItemConfig ItemConfig;
         public ItemIdentifier ItemId;
         public PickupId PickupId;
+    }
+
+    public struct ItemRemoved
+    {
+        public IItemOwnerBehaviour Owner;
+        public IItemConfig ItemConfig;
+        public ItemIdentifier ItemId;
     }
 
     public interface IItemOwnerBehaviour : INetworkBehaviourExtended
@@ -28,7 +34,6 @@ namespace Tanks.Shared.Items
         IEnumerable<ItemBehaviourBase> GetBehavioursOf(ItemIdentifier id);
         int GetInstanceCountOf(in ItemIdentifier id);
         void PickupItem(IItemConfig item, in PickupId pickupId);
-        void RemoveActiveItem(
-            IItemConfig item, IReadOnlyList<ItemBehaviourBase> behaviours);
+        void RemoveItem(IItemConfig item);
     }
 }

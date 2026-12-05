@@ -32,7 +32,7 @@ namespace Tanks.Client.Tests.Items
             _input.Read().Returns(new ItemInput
             {
                 SelectionIndex = index,
-                IsUsePressed = true
+                WasUsePressed = true
             });
 
             _user.Update(0);

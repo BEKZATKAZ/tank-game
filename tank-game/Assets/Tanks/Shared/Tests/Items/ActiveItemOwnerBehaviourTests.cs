@@ -10,6 +10,7 @@ using Tanks.Shared.Items.Data;
 using Tanks.Shared.Items.Pickups;
 using Tanks.Shared.Messaging;
 using UnityEngine;
+using InventoryItemRemoved = Tanks.Shared.Items.ItemRemoved;
 using Object = UnityEngine.Object;
 
 namespace Tanks.Shared.Tests.Items
@@ -21,6 +22,7 @@ namespace Tanks.Shared.Tests.Items
 
         private ActiveItemOwnerBehaviour _owner;
         private ItemOwnerBehaviour _items;
+        private IMessageBus _bus;
 
         [SetUp]
         public void SetUp()
@@ -28,12 +30,13 @@ namespace Tanks.Shared.Tests.Items
             _owner = new GameObject().AddComponent<ActiveItemOwnerBehaviour>();
             _items = _owner.GetComponent<ItemOwnerBehaviour>();
             IItemDatabase database = Substitute.For<IItemDatabase>();
+            _bus = Substitute.For<IMessageBus>();
 
             database.GetBehaviourTypes(Arg.Any<ItemIdentifier>())
                 .Returns(Array.Empty<Type>());
 
             typeof(ItemOwnerBehaviour).GetField("_bus", PRIVATE_INSTANCE)
-                .SetValue(_items, Substitute.For<IMessageBus>());
+                .SetValue(_items, _bus);
 
             typeof(ItemOwnerBehaviour).GetField("_database", PRIVATE_INSTANCE)
                 .SetValue(_items, database);
@@ -79,7 +82,7 @@ namespace Tanks.Shared.Tests.Items
             ActiveItemEntry selected = _owner.ActiveItems.Value[last];
 
             Assert.That(selected.TryUse(10), Is.True);
-            _items.PickupItem(replacement, default(PickupId));
+            _items.PickupItem(replacement, default);
 
             Assert.That(_owner.SelectedItemIndex, Is.EqualTo(last));
             Assert.That(selected.Config, Is.SameAs(replacement));
@@ -87,12 +90,13 @@ namespace Tanks.Shared.Tests.Items
         }
 
         [Test]
-        public void Pickup_UsesAuthoritativeSlotAndStopsOnlyReplacedCopy()
+        public void Drop_RemovesOneInstanceAndDestroysAllOfItsBehaviours()
         {
             IItemConfig item = MakeActiveItem("duplicate");
-            IItemConfig replacement = MakeActiveItem("replacement");
-            ActiveItemBehaviourBase first = Substitute.For<ActiveItemBehaviourBase>();
-            ActiveItemBehaviourBase second = Substitute.For<ActiveItemBehaviourBase>();
+            ActiveItemBehaviourBase retained = Substitute.For<ActiveItemBehaviourBase>();
+            ItemBehaviourBase retainedExtra = Substitute.For<ItemBehaviourBase>();
+            ActiveItemBehaviourBase dropped = Substitute.For<ActiveItemBehaviourBase>();
+            ItemBehaviourBase droppedExtra = Substitute.For<ItemBehaviourBase>();
 
             Dictionary<ItemIdentifier, PickedUpItemEntry> entries =
                 (Dictionary<ItemIdentifier, PickedUpItemEntry>)typeof(ItemOwnerBehaviour)
@@ -101,79 +105,75 @@ namespace Tanks.Shared.Tests.Items
             entries.Add(item.Identifier, new PickedUpItemEntry
             {
                 InstanceCount = 2,
-                Behaviours = new List<ItemBehaviourBase> { first, second }
+                BehaviourCountPerInstance = 2,
+                Behaviours = new List<ItemBehaviourBase>
+                {
+                    retained, retainedExtra, dropped, droppedExtra
+                }
             });
 
             InvokeOwner("OnItemPickedUp", new ItemPickedUp
             {
                 ActiveSlot = 0,
-                ItemConfig = item,
-                NewBehaviours = new[] { first }
+                ItemConfig = item
             });
 
             InvokeOwner("OnItemPickedUp", new ItemPickedUp
             {
                 ActiveSlot = 1,
-                ItemConfig = item,
-                NewBehaviours = new[] { second }
+                ItemConfig = item
             });
 
-            _owner.SelectItem(0);
-
-            InvokeOwner("OnItemPickedUp", new ItemPickedUp
-            {
-                ActiveSlot = 1,
-                ItemConfig = replacement
-            });
-
+            _owner.DropSelectedItem();
             InvokeOwner("ApplyConfirmedUse", 0, false, 0f);
 
-            Assert.That(_owner.ActiveItems.Value[1].Config, Is.SameAs(replacement));
+            Assert.That(_owner.ActiveItems.Value[1].Config, Is.Null);
+            Assert.That(_owner.ActiveItems.Value[0].Config, Is.SameAs(item));
             Assert.That(_items.GetInstanceCountOf(item.Identifier), Is.EqualTo(1));
-            Assert.That(_items.GetAllBehaviours(), Is.EqualTo(new[] { first }));
-            first.DidNotReceive().OnRemoved();
-            first.DidNotReceive().OnDestroy();
-            first.Received(1).OnActiveUse();
-            second.Received(1).OnRemoved();
-            second.Received(1).OnDestroy();
-            second.DidNotReceive().OnActiveUse();
+            Assert.That(_items.GetAllBehaviours(),
+                Is.EqualTo(new ItemBehaviourBase[] { retained, retainedExtra }));
+
+            retained.DidNotReceive().OnDestroy();
+            retainedExtra.DidNotReceive().OnDestroy();
+            retained.Received(1).OnActiveUse();
+
+            dropped.Received(1).OnDestroy();
+            droppedExtra.Received(1).OnDestroy();
+            dropped.DidNotReceive().OnActiveUse();
         }
 
-        [TestCase(true)]
-        [TestCase(false)]
-        public void Confirmation_UsesConfirmedSlotAndPreservesPrediction(bool predicted)
+        [Test]
+        public void Drop_LastInstanceClearsCooldownAndNotifiesOnlyOnce()
         {
-            const float requestedAt = 10;
-            const float confirmedAt = 11;
-            IItemConfig used = MakeActiveItem("used");
-            IItemConfig other = MakeActiveItem("other");
-            IItemOwnerBehaviour items = Substitute.For<IItemOwnerBehaviour>();
-            ActiveItemBehaviourBase behaviour = Substitute.For<ActiveItemBehaviourBase>();
-            int usedIndex = _owner.SlotCount - 1;
+            IItemConfig item = MakeActiveItem("drop");
+            InventoryItemRemoved removed = default;
+            int removalCount = 0;
 
-            items.GetBehavioursOf(used.Identifier)
-                .Returns(new ItemBehaviourBase[] { behaviour });
+            _items.ItemRemoved += message =>
+            {
+                removed = message;
+                removalCount++;
+            };
 
-            typeof(ActiveItemOwnerBehaviour).GetField("_owner", PRIVATE_INSTANCE)
-                .SetValue(_owner, items);
+            _items.PickupItem(item, default);
+            int index = _owner.SelectedItemIndex;
+            ActiveItemEntry slot = _owner.ActiveItems.Value[index];
 
-            _owner.OverrideItem(0, other);
-            _owner.OverrideItem(usedIndex, used);
-            ActiveItemEntry entry = _owner.ActiveItems.Value[usedIndex];
+            Assert.That(slot.TryUse(0), Is.True);
+            _owner.DropSelectedItem();
+            _owner.DropSelectedItem();
 
-            if (predicted) Assert.That(entry.TryUse(requestedAt), Is.True);
+            Assert.That(slot.Config, Is.Null);
+            Assert.That(slot.GetRemainingTimeSeconds(0), Is.Zero);
+            Assert.That(_owner.GetPickupSlot(), Is.EqualTo(index));
+            Assert.That(_items.Items, Is.Empty);
+            Assert.That(_items.GetInstanceCountOf(item.Identifier), Is.Zero);
+            Assert.That(removalCount, Is.EqualTo(1));
+            Assert.That(removed.Owner, Is.SameAs(_items));
+            Assert.That(removed.ItemConfig, Is.SameAs(item));
+            Assert.That(removed.ItemId, Is.EqualTo(item.Identifier));
 
-            _owner.SelectItem(0);
-            InvokeOwner("ApplyConfirmedUse", usedIndex, predicted, confirmedAt);
-
-            behaviour.Received(1).OnActiveUse();
-            Assert.That(_owner.SelectedItemIndex, Is.Zero);
-            Assert.That(_owner.ActiveItems.Value[0].GetRemainingTimeSeconds(confirmedAt),
-                Is.Zero);
-            Assert.That(entry.LastUsedTime, Is.EqualTo(predicted ? requestedAt : confirmedAt));
-            Assert.That(entry.TryUse(confirmedAt), Is.False);
-            Assert.That(entry.TryUse(entry.LastUsedTime + used.ActiveConfig.CooldownSeconds),
-                Is.True);
+            _bus.Received(1).Publish(Arg.Any<InventoryItemRemoved>(), _items);
         }
 
         private static IItemConfig MakeActiveItem(string id)
@@ -189,7 +189,8 @@ namespace Tanks.Shared.Tests.Items
 
         private void InvokeOwner(string method, params object[] args)
         {
-            typeof(ActiveItemOwnerBehaviour).GetMethod(method, PRIVATE_INSTANCE)
+            typeof(ActiveItemOwnerBehaviour)
+                .GetMethod(method, PRIVATE_INSTANCE)
                 .Invoke(_owner, args);
         }
     }

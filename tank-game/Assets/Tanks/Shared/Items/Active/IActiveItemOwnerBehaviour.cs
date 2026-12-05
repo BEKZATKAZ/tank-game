@@ -1,4 +1,3 @@
-using Tanks.Shared.Items.Data;
 using Tanks.Utils;
 
 namespace Tanks.Shared.Items.Active
@@ -9,8 +8,8 @@ namespace Tanks.Shared.Items.Active
         int SlotCount { get; }
         int SelectedItemIndex { get; }
 
-        void OverrideItem(int index, IItemConfig item);
         void SelectItem(int index);
+        void DropSelectedItem();
         bool RequestUsingSelectedAsClient();
     }
 }

@@ -34,10 +34,8 @@ namespace Tanks.Client.Items
                 Behaviour.SelectItem((index + count) % count);
             }
 
-            if (input.IsUsePressed)
-            {
-                Behaviour.RequestUsingSelectedAsClient();
-            }
+            if (input.WasUsePressed) Behaviour.RequestUsingSelectedAsClient();
+            else if (input.WasDropPressed) Behaviour.DropSelectedItem();
         }
     }
 }
