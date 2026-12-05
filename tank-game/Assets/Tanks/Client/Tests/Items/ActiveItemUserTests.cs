@@ -1,5 +1,6 @@
 using NSubstitute;
 using NUnit.Framework;
+using Tanks.Audio;
 using Tanks.Client.Input;
 using Tanks.Client.Items;
 using Tanks.Shared.Items.Active;
@@ -9,6 +10,7 @@ namespace Tanks.Client.Tests.Items
     public sealed class ActiveItemUserTests
     {
         private IInputService<ItemInput> _input;
+        private IAudioPlayer _audioPlayer;
         private IActiveItemOwnerBehaviour _owner;
         private ActiveItemUser _user;
 
@@ -16,8 +18,10 @@ namespace Tanks.Client.Tests.Items
         public void SetUp()
         {
             _input = Substitute.For<IInputService<ItemInput>>();
+            _audioPlayer = Substitute.For<IAudioPlayer>();
+
             _owner = Substitute.For<IActiveItemOwnerBehaviour>();
-            _user = new ActiveItemUser(_input);
+            _user = new ActiveItemUser(_input, _audioPlayer);
 
             _owner.IsOwner.Returns(true);
             _owner.SlotCount.Returns(4);
