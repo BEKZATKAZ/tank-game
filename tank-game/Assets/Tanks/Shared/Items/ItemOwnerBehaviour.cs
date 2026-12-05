@@ -164,6 +164,9 @@ namespace Tanks.Shared.Items
         {
             if (_items.TryGetValue(item.Identifier, out PickedUpItemEntry entry) == false) return;
 
+            if (--entry.InstanceCount == 0) _items.Remove(item.Identifier);
+            else _items[item.Identifier] = entry;
+
             for (int i = 0; i < entry.BehaviourCountPerInstance; i++)
             {
                 try { entry.Behaviours[^1].OnDestroy(); }
@@ -171,9 +174,6 @@ namespace Tanks.Shared.Items
 
                 entry.Behaviours.RemoveAt(entry.Behaviours.Count - 1);
             }
-
-            if (--entry.InstanceCount == 0) _items.Remove(item.Identifier);
-            else _items[item.Identifier] = entry;
 
             ItemRemoved message = new ItemRemoved
             {
@@ -200,7 +200,6 @@ namespace Tanks.Shared.Items
         {
             _bus.UnregisterHandler<HealthChangedFromServer>(this);
             _bus.UnregisterHandler<WeaponUsed>(this);
-            _items.Clear();
 
             foreach (ItemBehaviourBase behaviour in GetAllBehaviours())
             {
@@ -208,6 +207,7 @@ namespace Tanks.Shared.Items
                 catch (Exception ex) { Debug.LogException(ex); }
             }
 
+            _items.Clear();
             base.OnDestroy();
         }
 

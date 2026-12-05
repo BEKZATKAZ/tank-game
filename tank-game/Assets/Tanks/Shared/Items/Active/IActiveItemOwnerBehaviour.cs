@@ -4,6 +4,7 @@ namespace Tanks.Shared.Items.Active
 {
     public interface IActiveItemOwnerBehaviour : INetworkBehaviourExtended
     {
+        IItemOwnerBehaviour ItemOwner { get; }
         IReadOnlyBindableProperty<ActiveItemEntry[]> ActiveItems { get; }
         int SlotCount { get; }
         int SelectedItemIndex { get; }

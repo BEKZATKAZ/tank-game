@@ -7,6 +7,13 @@ using UnityEngine;
 
 namespace Tanks.Shared.Items.Active
 {
+    public struct ActiveItemUsed
+    {
+        public IActiveItemOwnerBehaviour Owner;
+        public IItemConfig Config;
+        public ItemIdentifier ItemId;
+    }
+
     [RequireComponent(typeof(ItemOwnerBehaviour))]
     public sealed class ActiveItemOwnerBehaviour :
         NetworkBehaviourExtended,
@@ -15,11 +22,11 @@ namespace Tanks.Shared.Items.Active
         [SerializeField, Range(1, 5)] private int _slotCount = 3;
 
         private BindableProperty<ActiveItemEntry[]> _activeItems;
-        private IItemOwnerBehaviour _owner;
 
         public IReadOnlyBindableProperty<ActiveItemEntry[]> ActiveItems => _activeItems;
         public int SlotCount => _slotCount;
         public int SelectedItemIndex { get; private set; }
+        public IItemOwnerBehaviour ItemOwner { get; private set; }
 
         private void OnItemPickedUp(ItemPickedUp message)
         {
@@ -46,13 +53,20 @@ namespace Tanks.Shared.Items.Active
 
         private void UseItem(ActiveItemEntry item)
         {
-            foreach (ItemBehaviourBase behaviour in _owner.GetBehavioursOf(item.Config.Identifier))
+            foreach (ItemBehaviourBase behaviour in ItemOwner.GetBehavioursOf(item.Config.Identifier))
             {
                 if (behaviour is not ActiveItemBehaviourBase activeItemBehaviour) continue;
 
                 try { activeItemBehaviour.OnActiveUse(); }
                 catch (Exception ex) { Debug.LogError($"Using an active item failed: {ex}"); }
             }
+
+            EmitMessage(new ActiveItemUsed
+            {
+                Owner = this,
+                Config = item.Config,
+                ItemId = item.Config.Identifier
+            });
 
             _activeItems.ForceRefresh();
         }
@@ -120,7 +134,7 @@ namespace Tanks.Shared.Items.Active
             ActiveItemEntry activeItem = _activeItems.Value[SelectedItemIndex];
             if (activeItem.Config is null) return;
 
-            _owner.RemoveItem(activeItem.Config);
+            ItemOwner.RemoveItem(activeItem.Config);
             _activeItems.Value[SelectedItemIndex].Initialize(null);
             _activeItems.ForceRefresh();
 
@@ -139,13 +153,13 @@ namespace Tanks.Shared.Items.Active
         public override void OnDestroy()
         {
             base.OnDestroy();
-            if (_owner is not null) _owner.PickedUp -= OnItemPickedUp;
+            if (ItemOwner is not null) ItemOwner.PickedUp -= OnItemPickedUp;
         }
 
         protected override void OnInitialize()
         {
-            _owner = GetComponent<ItemOwnerBehaviour>();
-            _owner.PickedUp += OnItemPickedUp;
+            ItemOwner = GetComponent<ItemOwnerBehaviour>();
+            ItemOwner.PickedUp += OnItemPickedUp;
 
             ActiveItemEntry[] array = new ActiveItemEntry[_slotCount];
             for (int i = 0; i < _slotCount; i++) array[i] = new ActiveItemEntry();
