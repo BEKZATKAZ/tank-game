@@ -4,30 +4,43 @@ using Tanks.Client.Input;
 using Tanks.Shared;
 using Tanks.Shared.Items.Active;
 using Tanks.Shared.Items.Data;
+using Tanks.Shared.Messaging;
 
 namespace Tanks.Client.Items
 {
     public sealed class ActiveItemUser :
         NetworkComponent<IActiveItemOwnerBehaviour>,
         INetworkMessageHandler<ActiveItemUsed>,
-        INetworkMessageHandler<ActiveItemDropped>
+        INetworkMessageHandler<ActiveItemDropped>,
+        IMessageSender
     {
-        public ActiveItemUser(IInputService<ItemInput> input, IAudioPlayer audioPlayer)
+        public ActiveItemUser(
+            IInputService<ItemInput> input, IAudioPlayer audioPlayer, IMessageBus bus)
         {
             _input = input;
             _audioPlayer = audioPlayer;
+            _bus = bus;
         }
 
         private readonly IInputService<ItemInput> _input;
         private readonly IAudioPlayer _audioPlayer;
+        private readonly IMessageBus _bus;
 
         private void TryUse()
         {
-            string path = Behaviour.RequestUsingSelectedAsClient()
-                ? "event:/SFX/Items/Active/Use/Prediction"
-                : "event:/SFX/Items/Active/Fail";
+            bool succeeded = Behaviour.RequestUsingSelectedAsClient();
 
-            _audioPlayer.PlayOneShot(path);
+            _audioPlayer.PlayOneShot(succeeded
+                ? "event:/SFX/Items/Active/Use/Prediction"
+                : "event:/SFX/Items/Active/Fail");
+
+            if (succeeded) return;
+
+            _bus.Publish(new ActiveItemUseFailed
+            {
+                Owner = Behaviour,
+                SlotIndex = Behaviour.SelectedItemIndex
+            }, this);
         }
 
         public void Handle(ActiveItemUsed message)

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using NSubstitute;
 using NUnit.Framework;
 using Tanks.Client.Entities;
@@ -6,6 +7,7 @@ using Tanks.Shared.Entities;
 using Tanks.Shared.Items;
 using Tanks.Shared.Items.Active;
 using Tanks.Shared.Items.Data;
+using Tanks.Shared.Messaging;
 using Tanks.UI.Gameplay.ActiveItems;
 using Tanks.Utils;
 using UnityEngine;
@@ -16,6 +18,7 @@ namespace Tanks.UI.Tests.Gameplay
     {
         private IClientEntityService _entities;
         private IClientItemDatabase _items;
+        private MessageBus _bus;
         private ActiveItemsViewModel _model;
 
         [SetUp]
@@ -23,7 +26,61 @@ namespace Tanks.UI.Tests.Gameplay
         {
             _entities = Substitute.For<IClientEntityService>();
             _items = Substitute.For<IClientItemDatabase>();
-            _model = new ActiveItemsViewModel(_entities, _items);
+            _bus = new MessageBus();
+            _model = new ActiveItemsViewModel(_entities, _items, _bus);
+        }
+
+        [TearDown]
+        public void TearDown() => _model.Dispose();
+
+        [Test]
+        public void UseFailed_ReportsTheFailedSlotForEveryCoolingDownAttempt()
+        {
+            ActiveItemEntry used = CreateActiveItem();
+            IActiveItemOwnerBehaviour owner = Possess(new ActiveItemEntry(), used);
+            List<int> failures = new List<int>();
+
+            _model.CooldownUseFailed += failures.Add;
+            _model.Tick(Time.time);
+            Assert.That(used.TryUse(Time.time), Is.True);
+
+            PublishUseFailed(owner, 1);
+            PublishUseFailed(owner, 1);
+
+            Assert.That(failures, Is.EqualTo(new[] { 1, 1 }));
+            Assert.That(_model.Slots.Value[1].Seconds, Is.Positive);
+        }
+
+        [Test]
+        public void UseFailed_IgnoresOtherOwnersAndSlotsWithoutLiveCooldown()
+        {
+            ActiveItemEntry active = CreateActiveItem();
+            ActiveItemEntry expired = CreateActiveItem();
+            ActiveItemEntry ready = CreateActiveItem();
+            IActiveItemOwnerBehaviour otherOwner = Possess(active);
+
+            IActiveItemOwnerBehaviour owner = Possess(
+                active, expired, ready, new ActiveItemEntry());
+
+            List<int> failures = new List<int>();
+
+            _model.CooldownUseFailed += failures.Add;
+            Assert.That(active.TryUse(Time.time), Is.True);
+
+            Assert.That(expired.TryUse(Time.time - expired.Config.ActiveConfig
+                .CooldownSeconds - 1), Is.True);
+
+            PublishUseFailed(otherOwner, 0);
+            PublishUseFailed(owner, -1);
+            PublishUseFailed(owner, owner.ActiveItems.Value.Length);
+            PublishUseFailed(owner, 1);
+            PublishUseFailed(owner, 2);
+            PublishUseFailed(owner, 3);
+
+            _entities.GetPossessedEntity().IsValid.Returns(false);
+            PublishUseFailed(owner, 0);
+
+            Assert.That(failures, Is.Empty);
         }
 
         [Test]
@@ -99,6 +156,28 @@ namespace Tanks.UI.Tests.Gameplay
             _model.Tick(0);
 
             Assert.That(_model.Slots.Value, Is.Empty);
+        }
+
+        private ActiveItemEntry CreateActiveItem()
+        {
+            IItemConfig config = Substitute.For<IItemConfig>();
+            IClientItemConfig clientConfig = Substitute.For<IClientItemConfig>();
+            ItemIdentifier id = new ItemIdentifier("active");
+
+            config.Identifier.Returns(id);
+            config.ActiveConfig.Returns(new ActiveItemConfig(cooldown: 2.5f));
+            _items.Get(id).Returns(clientConfig);
+
+            ActiveItemEntry entry = new ActiveItemEntry();
+
+            entry.Initialize(config);
+            return entry;
+        }
+
+        private void PublishUseFailed(IActiveItemOwnerBehaviour owner, int index)
+        {
+            _bus.Publish(new ActiveItemUseFailed { Owner = owner, SlotIndex = index },
+                Substitute.For<IMessageSender>());
         }
 
         private IActiveItemOwnerBehaviour Possess(params ActiveItemEntry[] entries)

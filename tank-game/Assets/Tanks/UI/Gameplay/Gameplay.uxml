@@ -38,7 +38,7 @@
                 </Bindings>
             </ui:Label>
             <ui:VisualElement name="Slots" class="active-items__content">
-                <Tanks.UI.Gameplay.ActiveItems.ActiveItemSlot/>
+                <Tanks.UI.Gameplay.ActiveItems.ActiveItemSlot icon="project://database/Assets/Tanks/Art/Items/Item_PowerCord.png?fileID=21300000&amp;guid=23d99700ac7a23c4fb520ad5af0119b3&amp;type=3#Item_PowerCord"/>
                 <Tanks.UI.Gameplay.ActiveItems.ActiveItemSlot slot-number="2"/>
                 <Tanks.UI.Gameplay.ActiveItems.ActiveItemSlot slot-number="3"/>
             </ui:VisualElement>

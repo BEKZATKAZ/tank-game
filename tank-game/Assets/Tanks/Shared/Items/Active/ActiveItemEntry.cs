@@ -26,10 +26,14 @@ namespace Tanks.Shared.Items.Active
             return math.max(0, cooldown - elapsed);
         }
 
+        public bool IsUsable()
+        {
+            return Config?.ActiveConfig.CooldownSeconds > 0;
+        }
+
         public bool TryUse(float now)
         {
-            if (Config is null || GetRemainingTimeSeconds(now) > 0) return false;
-
+            if (IsUsable() == false || GetRemainingTimeSeconds(now) > 0) return false;
             RecordUse(now);
             return true;
         }

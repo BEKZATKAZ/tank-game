@@ -26,11 +26,13 @@ namespace Tanks.UI.Gameplay.ActiveItems
         {
             viewModel.Tick(Time.time);
             viewModel.Slots.Bind(UpdateSlots);
+            viewModel.CooldownUseFailed += PlayCooldownFailure;
         }
 
         protected override void Unbind(ActiveItemsViewModel viewModel)
         {
             viewModel.Slots.Unbind(UpdateSlots);
+            viewModel.CooldownUseFailed -= PlayCooldownFailure;
             UpdateSlots(Array.Empty<ActiveItemSlotState>());
         }
 
@@ -39,6 +41,9 @@ namespace Tanks.UI.Gameplay.ActiveItems
             base.Update();
             ViewModel?.Tick(Time.time);
         }
+
+        private void PlayCooldownFailure(int index) =>
+            _slots[index].PlayCooldownFailure();
 
         private void UpdateSlots(IReadOnlyList<ActiveItemSlotState> states)
         {

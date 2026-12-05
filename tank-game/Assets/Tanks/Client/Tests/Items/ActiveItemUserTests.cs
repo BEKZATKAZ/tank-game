@@ -4,6 +4,7 @@ using Tanks.Audio;
 using Tanks.Client.Input;
 using Tanks.Client.Items;
 using Tanks.Shared.Items.Active;
+using Tanks.Shared.Messaging;
 
 namespace Tanks.Client.Tests.Items
 {
@@ -21,7 +22,7 @@ namespace Tanks.Client.Tests.Items
             _audioPlayer = Substitute.For<IAudioPlayer>();
 
             _owner = Substitute.For<IActiveItemOwnerBehaviour>();
-            _user = new ActiveItemUser(_input, _audioPlayer);
+            _user = new ActiveItemUser(_input, _audioPlayer, Substitute.For<IMessageBus>());
 
             _owner.IsOwner.Returns(true);
             _owner.SlotCount.Returns(4);

@@ -37,16 +37,6 @@ namespace Tanks.Shared.Items.Active
             _activeItems.ForceRefresh();
         }
 
-        public int GetPickupSlot()
-        {
-            for (int i = 0; i < _slotCount; i++)
-            {
-                if (_activeItems.Value[i].Config is null) return i;
-            }
-
-            return SelectedItemIndex;
-        }
-
         private void UseItem(ActiveItemEntry item)
         {
             foreach (ItemBehaviourBase behaviour in ItemOwner.GetBehavioursOf(item.Config.Identifier))
@@ -114,6 +104,16 @@ namespace Tanks.Shared.Items.Active
             if (wasPredicted == false) item.RecordUse(now);
 
             UseItem(item);
+        }
+
+        public int GetPickupSlot()
+        {
+            for (int i = 0; i < _slotCount; i++)
+            {
+                if (_activeItems.Value[i].Config is null) return i;
+            }
+
+            return SelectedItemIndex;
         }
 
         public bool RequestUsingSelectedAsClient()

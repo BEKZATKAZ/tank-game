@@ -4,22 +4,27 @@ using Tanks.Client.Entities;
 using Tanks.Client.Items;
 using Tanks.Shared.Entities;
 using Tanks.Shared.Items.Active;
+using Tanks.Shared.Messaging;
 using Tanks.Utils;
 using UnityEngine;
 
 namespace Tanks.UI.Gameplay.ActiveItems
 {
-    public sealed class ActiveItemsViewModel : IViewModel
+    public sealed class ActiveItemsViewModel :
+        IViewModel, IMessageHandler<ActiveItemUseFailed>, IDisposable
     {
         public ActiveItemsViewModel(
-            IClientEntityService entities, IClientItemDatabase items)
+            IClientEntityService entities, IClientItemDatabase items, IMessageBus bus)
         {
             _entities = entities;
             _items = items;
+            _bus = bus;
+            _bus.RegisterHandler<ActiveItemUseFailed>(this);
         }
 
         private readonly IClientEntityService _entities;
         private readonly IClientItemDatabase _items;
+        private readonly IMessageBus _bus;
         private readonly List<ActiveItemSlotState> _current =
             new List<ActiveItemSlotState>();
 
@@ -30,14 +35,33 @@ namespace Tanks.UI.Gameplay.ActiveItems
         public IReadOnlyBindableProperty<IReadOnlyList<ActiveItemSlotState>> Slots =>
             _slots;
 
-        public void Tick(float now)
+        public event Action<int> CooldownUseFailed;
+
+        public void Dispose() => _bus.UnregisterHandler<ActiveItemUseFailed>(this);
+
+        public void Handle(ActiveItemUseFailed message, IMessageSender sender)
         {
-            IEntityBehaviour entity = _entities.GetPossessedEntity();
+            IActiveItemOwnerBehaviour owner = GetPossessedOwner();
 
-            IActiveItemOwnerBehaviour owner = entity is { IsValid: true }
-                ? entity.GetBehaviour<IActiveItemOwnerBehaviour>()
-                : null;
+            if (owner is null || owner != message.Owner) return;
 
+            ActiveItemEntry[] entries = owner.ActiveItems?.Value;
+            int index = message.SlotIndex;
+
+            if (entries is null || index < 0 || index >= entries.Length) return;
+            float now = Time.time;
+
+            if (entries[index].IsUsable() == false) return;
+            if (entries[index].GetRemainingTimeSeconds(now) <= 0) return;
+
+            UpdateSlots(owner, now);
+            CooldownUseFailed?.Invoke(index);
+        }
+
+        public void Tick(float now) => UpdateSlots(GetPossessedOwner(), now);
+
+        private void UpdateSlots(IActiveItemOwnerBehaviour owner, float now)
+        {
             ActiveItemEntry[] entries = owner?.ActiveItems?.Value;
             IReadOnlyList<ActiveItemSlotState> previous = _slots.Value;
             int count = entries?.Length ?? 0;
@@ -55,13 +79,23 @@ namespace Tanks.UI.Gameplay.ActiveItems
 
                 int seconds = Mathf.CeilToInt(entry.GetRemainingTimeSeconds(now));
                 bool selected = owner.SelectedItemIndex == i;
-                ActiveItemSlotState slot = new ActiveItemSlotState(icon, seconds, selected);
+                ActiveItemSlotState slot = new ActiveItemSlotState(
+                    icon, seconds, selected);
 
                 _current.Add(slot);
                 changed = changed || slot.Matches(previous[i]) == false;
             }
 
             if (changed) _slots.Value = _current.ToArray();
+        }
+
+        private IActiveItemOwnerBehaviour GetPossessedOwner()
+        {
+            IEntityBehaviour entity = _entities.GetPossessedEntity();
+
+            return entity is { IsValid: true }
+                ? entity.GetBehaviour<IActiveItemOwnerBehaviour>()
+                : null;
         }
     }
 }

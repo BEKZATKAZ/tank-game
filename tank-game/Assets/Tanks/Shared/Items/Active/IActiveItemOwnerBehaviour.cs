@@ -9,6 +9,13 @@ namespace Tanks.Shared.Items.Active
         public IActiveItemOwnerBehaviour Owner;
         public IItemConfig Config;
         public ItemIdentifier ItemId;
+        public int SlotIndex;
+    }
+
+    public struct ActiveItemUseFailed
+    {
+        public IActiveItemOwnerBehaviour Owner;
+        public int SlotIndex;
     }
 
     public struct ActiveItemDropped
@@ -16,6 +23,7 @@ namespace Tanks.Shared.Items.Active
         public IActiveItemOwnerBehaviour Owner;
         public IItemConfig Config;
         public ItemIdentifier ItemId;
+        public int SlotIndex;
     }
 
     public interface IActiveItemOwnerBehaviour : INetworkBehaviourExtended
