@@ -5,6 +5,8 @@
         PossibleIntegers DesiredPlayerCount { get; }
         PossibleIntegers MaxScoreToReach { get; }
         PossibleIntegers SelfDamagePercent { get; }
+        PossibleEnum<GameModeType> GameMode { get; }
+
         DefaultPlayerStats Stats { get; }
         DefaultMapGeneration MapGeneration { get; }
         DefaultItemSpawn ItemSpawn { get; }

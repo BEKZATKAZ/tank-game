@@ -83,8 +83,12 @@ namespace Tanks.Server.Bootstrap
                 directSceneTest = result.Value.IsDirectSceneTest;
 #endif
 
-                ClientData data = new ClientData(result.Value.DisplayName,
-                    result.Value.Equipped, result.Value.PlayerId, directSceneTest);
+                ClientData data = new ClientData(
+                    result.Value.DisplayName,
+                    result.Value.Equipped,
+                    result.Value.PlayerId,
+                    teamIndex: Random.Range(1, 5),
+                    directSceneTest);
 
                 _clientService.AddClient(request.ClientNetworkId, data);
 

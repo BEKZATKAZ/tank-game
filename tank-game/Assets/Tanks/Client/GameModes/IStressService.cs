@@ -1,7 +1,7 @@
 ﻿using Tanks.Core.Helpers;
 using Unity.Mathematics;
 
-namespace Tanks.Client.Visuals
+namespace Tanks.Client.GameModes
 {
     public interface IStressService
     {

@@ -2,15 +2,17 @@
 using NSubstitute.ReceivedExtensions;
 using NUnit.Framework;
 using Tanks.Core.Lobbies.Sessions;
+using Tanks.Server.GameModes;
 using Tanks.Shared;
 using Tanks.Shared.Entities;
 using Tanks.Shared.Entities.Health;
+using Tanks.Shared.GameModes.DangerZone;
 using Tanks.Shared.Generation;
 using Tanks.Shared.Messaging;
 using Unity.Mathematics;
 using UnityEngine;
 
-namespace Tanks.Server.Tests
+namespace Tanks.Server.Tests.GameModes
 {
     public sealed class DangerZoneTests
     {

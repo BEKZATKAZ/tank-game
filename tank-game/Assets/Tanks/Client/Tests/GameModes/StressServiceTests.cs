@@ -1,8 +1,8 @@
 using NUnit.Framework;
-using Tanks.Client.Visuals;
+using Tanks.Client.GameModes;
 using Unity.Mathematics;
 
-namespace Tanks.Client.Tests.Visuals
+namespace Tanks.Client.Tests.GameModes
 {
     public sealed class StressServiceTests
     {

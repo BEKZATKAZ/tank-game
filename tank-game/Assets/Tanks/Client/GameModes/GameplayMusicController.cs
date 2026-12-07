@@ -1,10 +1,9 @@
 ﻿using Cysharp.Threading.Tasks;
 using System;
-using System.Linq;
 using Tanks.Audio;
 using Tanks.Client.Bootstrap;
-using Tanks.Client.Input;
 using Tanks.Shared.Entities.Health;
+using Tanks.Shared.GameModes;
 using Tanks.Shared.Generation;
 using Tanks.Shared.Messaging;
 using Tanks.Shared.Teams;
@@ -12,11 +11,12 @@ using Unity.Netcode;
 using UnityEngine;
 using VContainer;
 
-namespace Tanks.Client.Visuals
+namespace Tanks.Client.GameModes
 {
     public sealed class GameplayMusicController :
         MonoBehaviour,
         IMessageHandler<Died>,
+        IMessageHandler<RoundEnded>,
         IMessageHandler<TilemapGenerated>,
         IMessageHandler<GameStartedFromClient>
     {
@@ -26,25 +26,17 @@ namespace Tanks.Client.Visuals
         private IMessageBus _bus;
         private IAudioInstance _music;
         private IStressService _stress;
-        private IInputService<ManualDriveInput> _driveInput;
-        private IInputService<TurretInput> _turretInput;
         private int _currentMusicIndex = -1;
 
         [Inject]
-        public void Inject(
-            IAudioFactory audioFactory,
-            IMessageBus bus,
-            IStressService stress,
-            IInputService<ManualDriveInput> driveInput,
-            IInputService<TurretInput> turretInput)
+        public void Inject(IAudioFactory audioFactory, IMessageBus bus, IStressService stress)
         {
             _audioFactory = audioFactory;
             _bus = bus;
             _stress = stress;
-            _driveInput = driveInput;
-            _turretInput = turretInput;
 
             _bus.RegisterHandler<Died>(this);
+            _bus.RegisterHandler<RoundEnded>(this);
             _bus.RegisterHandler<TilemapGenerated>(this);
             _bus.RegisterHandler<GameStartedFromClient>(this);
         }
@@ -83,27 +75,15 @@ namespace Tanks.Client.Visuals
             await UniTask.DelayFrame(2);
 
             var allClients = NetworkManager.Singleton.ConnectedClients;
-
             int totalClientCount = allClients.Count - 1;
 
-            int eliminatedCount = allClients
-                .Where(x => x.Key > 0)
-                .Count(x => x.Value.PlayerObject == false);
+            _stress.AddStress((1f / totalClientCount) + 0.01f);
+        }
 
-            int remaining = totalClientCount - eliminatedCount;
-
-            if (remaining > 1)
-            {
-                _stress.AddStress((1f / totalClientCount) + 0.01f);
-                return;
-            }
-
-            _driveInput.Disable();
-            _turretInput.Disable();
-
+        public void Handle(RoundEnded message, IMessageSender sender)
+        {
             DisposeMusic();
             PlayNext();
-            return;
         }
 
         private void PlayNext()
@@ -119,25 +99,22 @@ namespace Tanks.Client.Visuals
 
         private void DisposeMusic()
         {
-            if (_music is null) return;
-            _music.Stop();
-            _music.Dispose();
+            _music?.Stop();
+            _music?.Dispose();
             _music = null;
         }
 
         private void Update()
         {
-            if (_music is null) return;
-            _music.SetParameter("Stress", _stress.Stress);
+            _music?.SetParameter("Stress", _stress.Stress);
         }
 
         private void OnDestroy()
         {
-            if (_bus is null) return;
-
-            _bus.UnregisterHandler<Died>(this);
-            _bus.UnregisterHandler<TilemapGenerated>(this);
-            _bus.UnregisterHandler<GameStartedFromClient>(this);
+            _bus?.UnregisterHandler<Died>(this);
+            _bus?.UnregisterHandler<RoundEnded>(this);
+            _bus?.UnregisterHandler<TilemapGenerated>(this);
+            _bus?.UnregisterHandler<GameStartedFromClient>(this);
 
             DisposeMusic();
         }

@@ -202,6 +202,7 @@ Transform:
   - {fileID: 315083340}
   - {fileID: 1421461475}
   - {fileID: 253405766}
+  - {fileID: 897301633}
   m_Father: {fileID: 1015993410}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &51623414
@@ -1106,6 +1107,80 @@ MonoBehaviour:
     OldPrefabList: []
   RunInBackground: 1
   LogLevel: 1
+--- !u!1 &897301632
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 897301633}
+  - component: {fileID: 897301635}
+  - component: {fileID: 897301636}
+  m_Layer: 0
+  m_Name: Game Mode Service
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &897301633
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 897301632}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 23867538}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &897301635
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 897301632}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
+  GlobalObjectIdHash: 1990252530
+  InScenePlacedSourceGlobalObjectIdHash: 0
+  m_InScenePlacedDisabledByDefault: 0
+  DeferredDespawnTick: 0
+  Ownership: 1
+  AlwaysReplicateAsRoot: 0
+  SynchronizeTransform: 0
+  m_InScenePlaced: 1
+  ActiveSceneSynchronization: 0
+  SceneMigrationSynchronization: 0
+  SpawnWithObservers: 1
+  DontDestroyWithOwner: 0
+  AutoObjectParentSync: 1
+  SyncOwnerTransformWhenParented: 1
+  AllowOwnerToParent: 0
+--- !u!114 &897301636
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 897301632}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb4c9925519585f44abceceaeedc8791, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Tanks.Shared::Tanks.Shared.GameModes.GameModeBehaviourService
+  ShowTopMostFoldoutHeaderGroup: 1
+  _bootstrap: {fileID: 1183163573}
 --- !u!1 &900000001
 GameObject:
   m_ObjectHideFlags: 0
@@ -1599,6 +1674,7 @@ MonoBehaviour:
   _projectilePool: {fileID: 315083342}
   _teamService: {fileID: 1421461476}
   _lagCompensation: {fileID: 253405767}
+  _gameModeService: {fileID: 897301636}
   _pickupSpawner: {fileID: 415803224}
   _crateSpawner: {fileID: 210262175}
   _debriefing:
@@ -2279,6 +2355,7 @@ MonoBehaviour:
   _projectilePool: {fileID: 315083342}
   _teamService: {fileID: 1421461476}
   _lagCompensation: {fileID: 253405767}
+  _gameModeService: {fileID: 897301636}
   _cameraFollowService: {fileID: 824819784}
   _shakeService: {fileID: 51623415}
   _zoomService: {fileID: 2040965952}

@@ -1,7 +1,9 @@
 ﻿using System;
 using System.Linq;
 using Unity.Mathematics;
+using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
+using static UnityEditorInternal.ReorderableList;
 
 namespace Tanks.Core.Lobbies.Sessions
 {
@@ -72,6 +74,21 @@ namespace Tanks.Core.Lobbies.Sessions
     }
 
     [Serializable]
+    public struct PossibleEnum<TEnum> where TEnum : Enum
+    {
+        [AutoStaticsCleanup]
+        public static readonly TEnum[] Values = (TEnum[])Enum.GetValues(typeof(TEnum));
+
+        public TEnum Default;
+
+        public readonly TEnum CorrectValue(TEnum original)
+        {
+            if (Values.Contains(original)) return original;
+            return Default;
+        }
+    }
+
+    [Serializable]
     public class DefaultPlayerStats
     {
         public PossibleIntegers ForwardMovementSpeed = new(8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20);
@@ -104,9 +121,11 @@ namespace Tanks.Core.Lobbies.Sessions
     public sealed class SessionDefaultSettingsConfig :
         ScriptableObject, ISessionDefaultSettingsConfig
     {
+        [SerializeField] private GameModeType _defaultGameMode = GameModeType.Deathmatch;
         [SerializeField] private PossibleIntegers _desiredPlayerCount = new(1, 2, 3, 4, 5, 6, 7, 8);
         [SerializeField] private PossibleIntegers _maxScoreToReach = new(5, 15, 30, 45, 60, 75, 90);
         [SerializeField] private PossibleIntegers _selfDamagePercent = new(5, 15, 25, 50, 75, 100, 125, 150, 175, 200, 300, 400, 500) { Default = 100 };
+
         [SerializeField] private DefaultPlayerStats _stats;
         [SerializeField] private DefaultMapGeneration _mapGeneration;
         [SerializeField] private DefaultItemSpawn _itemSpawn;
@@ -115,6 +134,8 @@ namespace Tanks.Core.Lobbies.Sessions
         public PossibleIntegers DesiredPlayerCount => _desiredPlayerCount;
         public PossibleIntegers MaxScoreToReach => _maxScoreToReach;
         public PossibleIntegers SelfDamagePercent => _selfDamagePercent;
+        public PossibleEnum<GameModeType> GameMode => new() { Default = _defaultGameMode };
+
         public DefaultPlayerStats Stats => _stats;
         public DefaultMapGeneration MapGeneration => _mapGeneration;
         public DefaultItemSpawn ItemSpawn => _itemSpawn;

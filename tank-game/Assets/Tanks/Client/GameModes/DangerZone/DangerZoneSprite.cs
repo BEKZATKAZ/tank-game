@@ -1,13 +1,13 @@
 ﻿using Tanks.Client.Bootstrap;
-using Tanks.Client.Visuals;
 using Tanks.Core.Lobbies.Sessions;
 using Tanks.Shared;
 using Tanks.Shared.Adapters;
+using Tanks.Shared.GameModes.DangerZone;
 using Tanks.Shared.Messaging;
 using Unity.Mathematics;
 using UnityEngine;
 
-namespace Tanks.Client.DangerZone
+namespace Tanks.Client.GameModes.DangerZone
 {
     public sealed class DangerZoneSprite :
         NetworkComponent<IDangerZoneBehaviour>,

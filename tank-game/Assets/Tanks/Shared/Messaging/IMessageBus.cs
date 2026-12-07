@@ -23,7 +23,7 @@ namespace Tanks.Shared.Messaging
 
             if (_handlers.TryGetValue(type, out List<IMessageHandler> list) == false)
             {
-                Debug.LogWarningFormat("No message handlers found for {0}", type.Name);
+                // Debug.LogWarningFormat("No message handlers found for {0}", type.Name);
                 return;
             }
 

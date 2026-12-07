@@ -2,12 +2,13 @@
 using Tanks.Shared;
 using Tanks.Shared.Entities;
 using Tanks.Shared.Entities.Health;
+using Tanks.Shared.GameModes.DangerZone;
 using Tanks.Shared.Generation;
 using Tanks.Shared.Messaging;
 using Unity.Mathematics;
 using UnityEngine;
 
-namespace Tanks.Server
+namespace Tanks.Server.GameModes
 {
     public sealed class DangerZone :
         NetworkComponent<IDangerZoneBehaviour>,

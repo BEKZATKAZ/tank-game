@@ -198,8 +198,8 @@ namespace Tanks.Shared.Items
 
         public override void OnDestroy()
         {
-            _bus.UnregisterHandler<HealthChangedFromServer>(this);
-            _bus.UnregisterHandler<WeaponUsed>(this);
+            _bus?.UnregisterHandler<HealthChangedFromServer>(this);
+            _bus?.UnregisterHandler<WeaponUsed>(this);
 
             foreach (ItemBehaviourBase behaviour in GetAllBehaviours())
             {

@@ -2,10 +2,11 @@ using Tanks.Audio;
 using Tanks.Client.Entities;
 using Tanks.Shared;
 using Tanks.Shared.Entities;
+using Tanks.Shared.GameModes.DangerZone;
 using Unity.Mathematics;
 using UnityEngine;
 
-namespace Tanks.Client.DangerZone
+namespace Tanks.Client.GameModes.DangerZone
 {
     public sealed class DangerZoneSound : NetworkComponent<IDangerZoneBehaviour>
     {

@@ -3,7 +3,7 @@ using NUnit.Framework;
 using Tanks.Client.Bootstrap;
 using Tanks.Core.Lobbies.Sessions;
 using Tanks.Localization;
-using Tanks.Shared;
+using Tanks.Shared.GameModes.DangerZone;
 using Tanks.Shared.Messaging;
 using Tanks.UI.Gameplay.Timer;
 using UnityEngine;

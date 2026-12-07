@@ -1,6 +1,7 @@
 using NaughtyAttributes;
 using Tanks.Server.Debriefing;
 using Tanks.Server.Entities;
+using Tanks.Server.GameModes;
 using Tanks.Server.Generation;
 using Tanks.Server.Generation.Crates;
 using Tanks.Server.Lag;
@@ -55,6 +56,8 @@ namespace Tanks.Server.Bootstrap
             builder.Register<IDamageService, AuthoritativeDamageService>(Lifetime.Singleton);
             builder.Register<ICrateGenerator, CrateGenerator>(Lifetime.Singleton);
             builder.Register<IEntitySpawner, EntitySpawner>(Lifetime.Singleton);
+            builder.Register<IServerGameModeService, ServerGameModeService>(
+                Lifetime.Scoped);
         }
     }
 }

@@ -159,7 +159,16 @@ namespace Tanks.Shared.Bootstrap
             player.SpawnAsPlayerObject(clientId, destroyWithScene: true);
         }
 
-        public void PrepareGame() => EmitMessage(new PrepareGameRequested());
-		public void WaitForPlayers() => EmitMessage(new WaitingForPlayersRequested());
+        public void PrepareGame()
+        {
+            EmitMessage(new PrepareGameRequested());
+            _bus.Publish(new PrepareGameRequested(), this);
+        }
+
+        public void WaitForPlayers()
+        {
+            EmitMessage(new WaitingForPlayersRequested());
+            _bus.Publish(new WaitingForPlayersRequested(), this);
+        }
     }
 }

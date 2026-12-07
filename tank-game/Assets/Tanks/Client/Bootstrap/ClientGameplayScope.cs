@@ -3,6 +3,7 @@ using Tanks.Audio;
 using Tanks.Client.Connection;
 using Tanks.Client.Entities;
 using Tanks.Client.Entities.Health;
+using Tanks.Client.GameModes;
 using Tanks.Client.Input;
 using Tanks.Client.Input.Bindings;
 using Tanks.Client.Input.Driving;

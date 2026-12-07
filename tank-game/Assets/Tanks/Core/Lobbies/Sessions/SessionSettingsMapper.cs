@@ -27,6 +27,9 @@ namespace Tanks.Core.Lobbies.Sessions
                 SelfDamagePercent = defaultConfig.SelfDamagePercent
                     .CorrectValue(from.SelfDamagePercent),
 
+                GameMode = defaultConfig.GameMode
+                    .CorrectValue(from.GameMode),
+
                 Stats = new PlayerStatSettings
                 {
                     ForwardMovementSpeed = stats.ForwardMovementSpeed

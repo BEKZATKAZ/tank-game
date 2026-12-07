@@ -8,11 +8,18 @@ namespace Tanks.Core.Lobbies.Sessions
         int DesiredPlayerCount { get; }
         int MaxScore { get; }
         int SelfDamagePercent { get; }
+        GameModeType GameMode { get; }
 
         PlayerStatSettings Stats { get; }
         MapGenerationSettings MapGeneration { get; }
         ItemSpawnSettings ItemSpawn { get; }
         DangerZoneSettings DangerZone { get; }
+    }
+
+    public enum GameModeType
+    {
+        Teams,
+        Deathmatch
     }
 
     [Serializable]
@@ -51,6 +58,7 @@ namespace Tanks.Core.Lobbies.Sessions
         public int DesiredPlayerCount { get; set; }
         public int MaxScore { get; set; }
         public int SelfDamagePercent { get; set; }
+        public GameModeType GameMode { get; set; }
 
         public PlayerStatSettings Stats { get; set; }
         public MapGenerationSettings MapGeneration { get; set; }

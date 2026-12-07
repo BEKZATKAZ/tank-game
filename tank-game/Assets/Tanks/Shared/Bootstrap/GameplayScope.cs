@@ -11,6 +11,7 @@ using Tanks.Shared.Entities;
 using NaughtyAttributes;
 using Tanks.Shared.Teams;
 using Tanks.Shared.Lag;
+using Tanks.Shared.GameModes;
 
 namespace Tanks.Shared.Bootstrap
 {
@@ -28,11 +29,16 @@ namespace Tanks.Shared.Bootstrap
         [SerializeField]
         private LagCompensationGateway _lagCompensation;
 
+        [Required]
+        [SerializeField]
+        private GameModeBehaviourService _gameModeService;
+
         protected override void Configure(IContainerBuilder builder)
         {
             builder.RegisterComponent(_projectilePool).As<IProjectilePoolService>();
             builder.RegisterComponent(_teamService).As<ITeamBehaviourService>();
             builder.RegisterComponent(_lagCompensation).As<ILagCompensationGateway>();
+            builder.RegisterComponent(_gameModeService).As<IGameModeBehaviourService>();
 
             builder.Register<IMazeGenerator, DFSGenerator>(Lifetime.Singleton);
             builder.Register<ITilemapGenerator, TilemapGenerator>(Lifetime.Singleton);
