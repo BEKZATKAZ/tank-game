@@ -19,6 +19,9 @@ namespace Tanks.Server.Tests.GameModes
 {
     public sealed class ServerGameModeTests
     {
+        private static readonly GameModeType[] _modes =
+            { GameModeType.Teams, GameModeType.Deathmatch };
+
         private static MapGenerationSettings Map => new MapGenerationSettings
         {
             Resolution = new Vector2Int(4, 2),
@@ -117,10 +120,11 @@ namespace Tanks.Server.Tests.GameModes
         }
 
         [UnityTest]
-        public IEnumerator Elimination_AwardsRoundAndEndsMatchAtConfiguredScore()
+        public IEnumerator Elimination_AwardsRoundAndEndsMatchAtConfiguredScore(
+            [ValueSource(nameof(_modes))] GameModeType mode)
         {
             using ServerGameModeTestContext context =
-                new ServerGameModeTestContext(GameModeType.Deathmatch, Map);
+                new ServerGameModeTestContext(mode, Map);
 
             IGameStartBehaviour bootstrap = Substitute.For<IGameStartBehaviour>();
             IEntityBehaviour target = Substitute.For<IEntityBehaviour>();
@@ -130,25 +134,34 @@ namespace Tanks.Server.Tests.GameModes
             SessionSettings settings = context.Settings;
             settings.MaxScore = 5;
             context.Settings = settings;
-            context.AddClient(1);
-            context.AddClient(2);
+            context.AddClient(1, teamIndex: 1);
+            context.AddClient(2, teamIndex: 2);
+            context.AddClient(3, teamIndex: 3);
 
             context.ActiveMode.SpawnPlayers(bootstrap, Map);
 
             Team[] teams = context.TeamService.GetAllTeams().ToArray();
             Team winner = teams.Single(team => team.Players.Single().PlayerId == 1);
-            Team losingTeam = teams.Single(team => team != winner);
-            PlayerState loser = losingTeam.Players.Single();
+            PlayerState firstLoser = teams.SelectMany(team => team.Players)
+                .Single(player => player.PlayerId == 2);
+
+            PlayerState lastLoser = teams.SelectMany(team => team.Players)
+                .Single(player => player.PlayerId == 3);
 
             target.GetBehaviour<ITeamParticipantBehaviour>().Returns(participant);
+            participant.State.Returns(firstLoser);
             winner.AddScore(settings.MaxScore - 2);
             Died died = new Died { Target = target };
 
             context.Bus.Publish(died, null);
+
+            Assert.That(firstLoser.IsEliminated, Is.True);
             context.Behaviour.DidNotReceive().EmitMessage(Arg.Any<RoundEnded>());
 
-            loser.SetEliminated(true);
+            participant.State.Returns(lastLoser);
             context.Bus.Publish(died, null);
+
+            Assert.That(lastLoser.IsEliminated, Is.True);
             context.Behaviour.Received(1).EmitMessage(Arg.Any<RoundEnded>());
 
             yield return WaitForScore(winner, settings.MaxScore - 1);
@@ -157,6 +170,7 @@ namespace Tanks.Server.Tests.GameModes
             context.Behaviour.Received(1).MoveToNextRound();
             context.Behaviour.DidNotReceive().EndGame(Arg.Any<TeamId>());
 
+            lastLoser.SetEliminated(false);
             context.Bus.Publish(died, null);
             yield return WaitForScore(winner, settings.MaxScore);
 

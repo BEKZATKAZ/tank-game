@@ -24,6 +24,11 @@ namespace Tanks.Shared.Teams
             return _players[ownerClientId];
         }
 
+        public bool TryGetPlayer(ulong ownerClientId, out PlayerState state)
+        {
+            return _players.TryGetValue(ownerClientId, out state);
+        }
+
         public PlayerState AddPlayer(ulong ownerClientId, string displayName, EquippedCosmetics equipped = default)
         {
             PlayerState state = new PlayerState(ownerClientId, displayName, Id, equipped);

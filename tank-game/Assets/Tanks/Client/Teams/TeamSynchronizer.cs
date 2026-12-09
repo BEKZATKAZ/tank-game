@@ -13,6 +13,7 @@ namespace Tanks.Client.Teams
         {
             string displayName = message.DisplayName.ToString();
             Team team = Behaviour.GetTeam(message.BelongsTo);
+
             team.AddPlayer(message.OwnerPlayerId, displayName, new EquippedCosmetics
             {
                 Body = message.Body.ToString(),
@@ -22,7 +23,8 @@ namespace Tanks.Client.Teams
 
         public void Handle(UpdatePlayerPointsPayload message)
         {
-            Team team = Behaviour.GetTeamByPlayerId(message.TargetPlayer);
+            if (Behaviour.TryGetTeamByPlayerId(message.TargetPlayer, out Team team) == false) return;
+
             PlayerState state = team.GetPlayer(message.TargetPlayer);
             state.OverridePoints(message.Eliminations, message.Assistance, message.Deaths);
         }

@@ -20,7 +20,7 @@ namespace Tanks.UI.Gameplay.GameStats
             _eliminations.AddToClassList("game-stats__player-eliminations");
 
             _assistance = new Label("0") { name = "Assistance" };
-            _assistance.AddToClassList("game-stats__player-eliminations");
+            _assistance.AddToClassList("game-stats__player-assistance");
 
             _deaths = new Label("0") { name = "Deaths" };
             _deaths.AddToClassList("game-stats__player-deaths");
@@ -41,6 +41,8 @@ namespace Tanks.UI.Gameplay.GameStats
             AddToClassList("game-stats__player");
         }
 
+        public PlayerState Player { get; private set; }
+
         private readonly Label _displayName;
         private readonly Label _eliminations;
         private readonly Label _assistance;
@@ -50,12 +52,13 @@ namespace Tanks.UI.Gameplay.GameStats
 
         public void SetPing(string text) => _ping.text = text;
 
-        public void Set(PlayerState state, Team team, string displayName)
+        public void Set(PlayerState state, int score, string displayName)
         {
+            Player = state;
             _eliminations.text = state.Eliminations.ToString();
             _assistance.text = state.Assistance.ToString();
             _deaths.text = state.Deaths.ToString();
-            _victories.text = team.Score.Value.ToString();
+            _victories.text = score.ToString();
 
             _displayName.text = displayName;
 

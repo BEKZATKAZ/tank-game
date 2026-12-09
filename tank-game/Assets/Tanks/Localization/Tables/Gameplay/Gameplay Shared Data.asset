@@ -99,6 +99,10 @@ MonoBehaviour:
     m_Key: gameplay.stat.ping-value
     m_Metadata:
       m_Items: []
+  - m_Id: 39000000000000004
+    m_Key: gameplay.stat.team-name
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

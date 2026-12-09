@@ -324,13 +324,19 @@
 
 .game-stats__header {
     font-size: 36px;
+    flex-shrink: 0;
     padding: 30px;
     -unity-text-align: middle-center;
     -unity-font-style: bold;
 }
 
+.game-stats__container {
+    max-height: 85%;
+}
+
 .game-stats__list-header {
     flex-direction: row;
+    flex-shrink: 0;
 }
 
 .game-stats__list-header * {
@@ -344,8 +350,49 @@
     margin-left: 300px;
 }
 
-.game-stats .unity-scroll-view {
-    padding-bottom: 20px;
+.game-stats__scroll {
+    flex-shrink: 1;
+    min-height: 0;
+    margin-bottom: 20px;
+}
+
+.game-stats--teams .game-stats__score-column,
+.game-stats--teams .game-stats__player-victories {
+    display: none;
+}
+
+.game-stats__team--spaced {
+    margin-top: 24px;
+}
+
+.game-stats__team-header {
+    flex-direction: row;
+    align-items: center;
+    padding: 7px 40px 7px 38px;
+    border-left-width: 2px;
+    border-left-color: rgba(0, 0, 0, 0);
+    -unity-font-style: bold;
+}
+
+.game-stats__team--local .game-stats__team-header {
+    border-left-color: rgba(216, 190, 112, 0.55);
+}
+
+.game-stats__team-score {
+    flex-direction: row;
+    align-items: center;
+    margin-left: 14px;
+    padding-left: 14px;
+    border-left-width: 1px;
+    border-left-color: rgba(255, 255, 255, 0.16);
+}
+
+.game-stats__team-score-caption {
+    margin-right: 6px;
+    color: var(--text-secondary-color);
+    font-size: 16px;
+    letter-spacing: 1px;
+    -unity-font-style: normal;
 }
 
 .game-stats__player {

@@ -21,7 +21,11 @@ namespace Tanks.Shared.Teams
         {
             get
             {
-                _state ??= BelongsTo?.GetPlayer(OwnerClientId);
+                if (_state is null)
+                {
+                    BelongsTo?.TryGetPlayer(OwnerClientId, out _state);
+                }
+
                 return _state;
             }
         }

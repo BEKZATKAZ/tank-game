@@ -16,6 +16,7 @@ namespace Tanks.Shared.Teams
         void SyncPlayerState(PlayerState state);
 
         void AddPlayerClientRpc(AddPlayerPayload payload);
+        void RemovePlayerEveryoneRpc(TeamId teamId, ulong playerId);
         void AddPlayerPointsClientRpc(UpdatePlayerPointsPayload payload);
         void AddTeamScoreEveryoneRpc(TeamId id, int amount);
         void CreateTeamEveryoneRpc(TeamId id);

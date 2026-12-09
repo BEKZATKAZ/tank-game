@@ -39,7 +39,12 @@ namespace Tanks.Shared.GameModes
 
         public void Handle(Died message, IMessageSender sender)
         {
-            if (message.Target.GetBehaviour<ITeamParticipantBehaviour>() is null) return;
+            ITeamParticipantBehaviour participant =
+                message.Target.GetBehaviour<ITeamParticipantBehaviour>();
+
+            if (participant is null) return;
+
+            participant.State?.SetEliminated(true);
             OnPlayerEliminated(message);
         }
 

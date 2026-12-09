@@ -82,6 +82,7 @@ namespace Tanks.Core.Lobbies.Sessions
                 PlayerCount = defaultConfig.DesiredPlayerCount.Default,
                 MaxScore = defaultConfig.MaxScoreToReach.Default,
                 SelfDamagePercent = defaultConfig.SelfDamagePercent.Default,
+                GameMode = defaultConfig.GameMode.Default,
 
                 Stats = new PlayerStatSettingsFromLobby
                 {

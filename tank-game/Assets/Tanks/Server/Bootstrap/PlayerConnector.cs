@@ -87,7 +87,7 @@ namespace Tanks.Server.Bootstrap
                     result.Value.DisplayName,
                     result.Value.Equipped,
                     result.Value.PlayerId,
-                    teamIndex: Random.Range(1, 5),
+                    teamIndex: Random.Range(1, 3),
                     directSceneTest);
 
                 _clientService.AddClient(request.ClientNetworkId, data);
@@ -131,7 +131,7 @@ namespace Tanks.Server.Bootstrap
 
             if (_teamService.TryGetTeamByPlayerId(clientId, out Team team))
             {
-                team.RemovePlayer(clientId);
+                _teamService.RemovePlayerEveryoneRpc(team.Id, clientId);
             }
 
             if (_clientService.ConnectedClientCount > 0) return;

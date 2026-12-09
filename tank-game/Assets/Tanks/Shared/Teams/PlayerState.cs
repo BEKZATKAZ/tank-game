@@ -54,7 +54,10 @@ namespace Tanks.Shared.Teams
 
         public PlayerState SetLocalPlayer(bool value)
         {
+            if (IsLocalPlayer == value) return this;
+
             IsLocalPlayer = value;
+            Updated?.Invoke(this);
             return this;
         }
 

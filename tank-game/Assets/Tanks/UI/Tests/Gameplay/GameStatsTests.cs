@@ -16,20 +16,27 @@ namespace Tanks.UI.Tests.Gameplay
         private ILocalizationDatabase _localization;
         private BindableProperty<int> _roundProperty;
         private Team _team;
+        private Team _otherTeam;
 
         protected override GameStatsViewModel CreateViewModel()
         {
             _roundProperty = new BindableProperty<int>();
             _team = new Team(new TeamId(101));
+            _otherTeam = new Team(new TeamId(202));
 
             _teamService = Substitute.For<ITeamBehaviourService>();
             _teamService.CurrentRound.Returns(_roundProperty);
 
             _teamService.GetTeam(_team.Id).Returns(_team);
-            _teamService.GetAllTeams().Returns(new Team[] { _team });
+            _teamService.GetAllTeams().Returns(new Team[] { _team, _otherTeam });
 
             _settings = Substitute.For<ISessionSettingsService>();
-            _settings.GetSettings().MaxScore.Returns(30);
+
+            _settings.GetSettings().Returns(new SessionSettings
+            {
+                GameMode = GameModeType.Deathmatch,
+                MaxScore = 30
+            });
 
             _localization = Substitute.For<ILocalizationDatabase>();
             return new GameStatsViewModel(_settings, _teamService, _localization);
@@ -118,7 +125,7 @@ namespace Tanks.UI.Tests.Gameplay
 
             _team.AddPlayer(1, "self").SetLocalPlayer(true);
             _team.AddPlayer(2, "other");
-            _team.AddScore(30);
+            _team.AddScore(_settings.GetSettings().MaxScore);
 
             Assert.AreEqual("VICTORY", ViewModel.Header.Value);
 
@@ -126,6 +133,25 @@ namespace Tanks.UI.Tests.Gameplay
             _team.AddScore(1);
 
             Assert.AreEqual("DEFEAT", ViewModel.Header.Value);
+        }
+
+        [Test]
+        public void Players_FollowScoreOrderAndKeepTiesStable()
+        {
+            PlayerState first = _team.AddPlayer(5, "First");
+            PlayerState second = _otherTeam.AddPlayer(6, "Second");
+
+            Assert.That(ViewModel.IsTeamsMode, Is.False);
+            Assert.That(ViewModel.Players.Value, Is.EqualTo(new[] { first, second }));
+
+            _otherTeam.AddScore(1);
+
+            Assert.That(ViewModel.Players.Value, Is.EqualTo(new[] { second, first }));
+            Assert.That(ViewModel.GetScore(second), Is.EqualTo(_otherTeam.Score.Value));
+
+            _team.AddScore(_otherTeam.Score.Value);
+
+            Assert.That(ViewModel.Players.Value, Is.EqualTo(new[] { first, second }));
         }
 
         [Test]

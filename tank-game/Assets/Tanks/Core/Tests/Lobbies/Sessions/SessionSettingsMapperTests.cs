@@ -132,6 +132,20 @@ namespace Tanks.Core.Tests.Lobbies.Sessions
             Assert.That(result.SelfDamagePercent, Is.EqualTo(200));
         }
 
+        [TestCase(GameModeType.Deathmatch)]
+        [TestCase(GameModeType.Teams)]
+        public void ConfiguredGameMode_SurvivesLobbySettingsRoundTrip(GameModeType mode)
+        {
+            _config.GameMode.Returns(new PossibleEnum<GameModeType> { Default = mode });
+
+            SessionSettingsFromLobby lobby = SessionSettingsMapper
+                .FromDefaultToLobby(_config);
+
+            SessionSettings settings = SessionSettingsMapper.FromLobby(lobby, _config);
+
+            Assert.That(settings.GameMode, Is.EqualTo(mode));
+        }
+
         private static ISessionDefaultSettingsConfig CreateConfig()
         {
             var config = Substitute.For<ISessionDefaultSettingsConfig>();

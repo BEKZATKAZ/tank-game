@@ -3,6 +3,7 @@ using Tanks.Core.Common.Processes;
 using Tanks.Core.Lobbies.Payloads;
 using Tanks.Core.Lobbies.Responses;
 using Tanks.Core.Lobbies.Sessions;
+using Tanks.Core.Lobbies.Sessions.DTOs;
 using Unity.Multiplayer.PlayMode;
 using Unity.Netcode;
 using Unity.Netcode.Transports.UTP;
@@ -26,6 +27,11 @@ namespace Tanks.Client.Connection
         public async UniTask SetupAsync()
         {
 #if UNITY_EDITOR
+            ISessionDefaultSettingsConfig defaults = _settings.DefaultSettings;
+
+            SessionSettingsFromLobby lobbySettings = SessionSettingsMapper
+                .FromDefaultToLobby(defaults);
+
             if (_client.IsConnected == false) _client.Reinitialize();
 
             if (CurrentPlayer.IsMainEditor)
@@ -40,13 +46,12 @@ namespace Tanks.Client.Connection
                     new PrepareServerRequest
                     {
                         IsLocalhost = true,
-                        Settings = SessionSettingsMapper.FromDefaultToLobby(
-                            _settings.DefaultSettings)
+                        Settings = lobbySettings
                     });
             }
 
             SessionSettings defaultSettings = SessionSettingsMapper
-                .FromLobby(default, _settings.DefaultSettings);
+                .FromLobby(lobbySettings, defaults);
 
             _settings.SetSettings(defaultSettings);
 #endif

@@ -16,8 +16,9 @@ namespace Tanks.Shared.Teams
         private void SyncPlayerStateClientRpc(
             ulong playerId, int eliminations, int assistance, int deaths)
         {
-            GetTeamByPlayerId(playerId).GetPlayer(playerId)
-                .OverridePoints(eliminations, assistance, deaths);
+            if (TryGetTeamByPlayerId(playerId, out Team team) == false) return;
+
+            team.GetPlayer(playerId).OverridePoints(eliminations, assistance, deaths);
         }
 
         [Rpc(SendTo.Everyone, InvokePermission = RpcInvokePermission.Server)]
@@ -30,6 +31,15 @@ namespace Tanks.Shared.Teams
         public void AddPlayerClientRpc(AddPlayerPayload payload)
         {
             EmitMessage(payload);
+        }
+
+        [Rpc(SendTo.Everyone, InvokePermission = RpcInvokePermission.Server)]
+        public void RemovePlayerEveryoneRpc(TeamId teamId, ulong playerId)
+        {
+            if (_teams.TryGetValue(teamId, out Team team))
+            {
+                team.RemovePlayer(playerId);
+            }
         }
 
         [Rpc(SendTo.NotServer, InvokePermission = RpcInvokePermission.Server)]
@@ -78,12 +88,10 @@ namespace Tanks.Shared.Teams
         {
             foreach (Team team in _teams.Values)
             {
-                foreach (var player in team.Players)
-                {
-                    if (player.PlayerId != clientId) continue;
-                    result = team;
-                    return true;
-                }
+                if (team.TryGetPlayer(clientId, out _) == false) continue;
+
+                result = team;
+                return true;
             }
 
             result = null;

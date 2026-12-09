@@ -118,14 +118,39 @@ namespace Tanks.Server.Tests.Bootstrap
             _component.Behaviour.Received(1).PrepareGame();
         }
 
-        [TestCase(1ul)]
-        [TestCase(5ul)]
-        [TestCase(10ul)]
-        public void Disconnect_RemovesClient(ulong id)
+        [Test]
+        public void Disconnect_UnrosteredPlayer_RemovesClientWithoutBroadcasting()
         {
-            _component.OnClientDisconnected(id);
-            _clientService.Received(1).RemoveClient(id);
-            _teamService.Received(1).TryGetTeamByPlayerId(id, out Arg.Any<Team>());
+            const ulong PLAYER_ID = 5;
+
+            _clientService.ConnectedClientCount.Returns(1);
+
+            _component.OnClientDisconnected(PLAYER_ID);
+
+            _clientService.Received(1).RemoveClient(PLAYER_ID);
+            _teamService.DidNotReceive().RemovePlayerEveryoneRpc(
+                Arg.Any<TeamId>(), Arg.Any<ulong>());
+        }
+
+        [Test]
+        public void Disconnect_RosteredPlayer_BroadcastsRosterRemoval()
+        {
+            Team team = new Team(new TeamId(3));
+            PlayerState player = team.AddPlayer(5, "Player");
+
+            _clientService.ConnectedClientCount.Returns(1);
+
+            _teamService.TryGetTeamByPlayerId(player.PlayerId, out Arg.Any<Team>())
+                .Returns(call =>
+                {
+                    call[1] = team;
+                    return true;
+                });
+
+            _component.OnClientDisconnected(player.PlayerId);
+
+            _clientService.Received(1).RemoveClient(player.PlayerId);
+            _teamService.Received(1).RemovePlayerEveryoneRpc(team.Id, player.PlayerId);
         }
     }
 }

@@ -49,7 +49,10 @@ namespace Tanks.UI.Gameplay.Input
             UIGameplayInput input = _input.Read();
             UpdateSpectatorControls(input);
 
-            bool gameStatsOpen = input.GameStatsOpen || _isGameEnded;
+            bool gameplayVisible =
+                _gameplayUI.rootVisualElement.style.display != DisplayStyle.None;
+
+            bool gameStatsOpen = gameplayVisible && (input.GameStatsOpen || _isGameEnded);
 
             if (gameStatsOpen && _gameStats.IsVisible == false)
             {

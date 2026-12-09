@@ -1,19 +1,18 @@
-﻿using System.Collections.Generic;
-using System.Linq;
+using System.Collections.Generic;
 using Tanks.Shared.Teams;
+using UnityEngine;
 using UnityEngine.UIElements;
-using VContainer;
 
 namespace Tanks.UI.Gameplay.GameStats
 {
     public sealed class GameStatsView : ViewBase<GameStatsViewModel>
     {
-        [Inject] private readonly ITeamBehaviourService _teamService;
+        private readonly Dictionary<PlayerState, PlayerElement> _rows = new();
+        private readonly Dictionary<TeamId, VisualElement> _sections = new();
 
         private VisualElement _root;
         private Label _header;
         private ScrollView _playerList;
-        private PlayerState[] _lastPlayerList;
 
         protected override VisualElement GetRootElement() => _root;
 
@@ -21,59 +20,136 @@ namespace Tanks.UI.Gameplay.GameStats
         {
             _root = root.Q("GameStats");
             _header = _root.Q<Label>("GameStatsHeader");
-            _playerList = _root.Q<ScrollView>();
+            _playerList = _root.Q<ScrollView>("PlayerList");
         }
 
         protected override void Bind(GameStatsViewModel viewModel)
         {
-            viewModel.Header.Bind(x => _header.text = x);
+            _root.EnableInClassList("game-stats--teams", viewModel.IsTeamsMode);
+            viewModel.Header.Bind(RefreshHeader);
+            viewModel.PlayerChanged += RefreshPlayer;
+
+            if (viewModel.IsTeamsMode)
+            {
+                viewModel.Sections.Bind(RefreshSections);
+                return;
+            }
+
             viewModel.Players.Bind(RefreshPlayers);
         }
 
         protected override void Unbind(GameStatsViewModel viewModel)
         {
-            ClearLastPlayerList();
+            viewModel.Header.Unbind(RefreshHeader);
+            viewModel.PlayerChanged -= RefreshPlayer;
+            viewModel.Sections.Unbind(RefreshSections);
+            viewModel.Players.Unbind(RefreshPlayers);
+
+            _playerList.Clear();
+            _playerList.scrollOffset = Vector2.zero;
+            _rows.Clear();
+            _sections.Clear();
         }
 
-        private void ClearLastPlayerList()
-        {
-            if (_lastPlayerList is null) return;
-
-            foreach (PlayerState player in _lastPlayerList)
-            {
-                player.Updated -= OnPlayerStateModified;
-            }
-
-            _lastPlayerList = null;
-        }
-
-        private void OnPlayerStateModified(PlayerState _)
-        {
-            RefreshPlayers(ViewModel.Players.Value);
-        }
+        private void RefreshHeader(string title) => _header.text = title;
 
         private void RefreshPlayers(List<PlayerState> players)
         {
-            ClearLastPlayerList();
+            RefreshRows(_playerList.contentContainer, players);
+        }
 
-            _lastPlayerList = players
-                .OrderByDescending(x => _teamService.GetTeam(x.BelongsTo).Score.Value)
-                .ToArray();
-
-            _playerList.Clear();
-
-            foreach (PlayerState player in _lastPlayerList)
+        private void RefreshSections(IReadOnlyList<TeamStatsSection> sections)
+        {
+            for (int i = 0; i < sections.Count; i++)
             {
-                PlayerElement element = new PlayerElement();
+                TeamStatsSection section = sections[i];
 
-                element.Set(player, _teamService.GetTeam(player.BelongsTo),
-                    ViewModel.FormatDisplayName(player));
+                if (_sections.TryGetValue(section.Id, out VisualElement element) == false)
+                {
+                    element = CreateSection();
+                    _sections.Add(section.Id, element);
+                }
 
-                element.SetPing(ViewModel.FormatPing(player.PingMilliseconds));
+                PlaceAt(_playerList.contentContainer, element, i);
+                element.Q<Label>("TeamName").text = section.Name;
+                element.Q<Label>("TeamScoreCaption").text = ViewModel.ScoreCaption;
+                element.Q<Label>("TeamScore").text = section.Score.ToString();
 
-                _playerList.Add(element);
-                player.Updated += OnPlayerStateModified;
+                element.EnableInClassList("game-stats__team--local", section.IsLocalTeam);
+                element.EnableInClassList("game-stats__team--spaced", i > 0);
+
+                RefreshRows(element.Q("TeamPlayers"), section.Players);
             }
+        }
+
+        private static VisualElement CreateSection()
+        {
+            VisualElement section = new VisualElement();
+            VisualElement header = new VisualElement();
+            VisualElement scoreGroup = new VisualElement();
+
+            Label name = new Label { name = "TeamName" };
+            Label scoreCaption = new Label { name = "TeamScoreCaption" };
+            Label score = new Label { name = "TeamScore" };
+
+            section.AddToClassList("game-stats__team");
+            header.AddToClassList("game-stats__team-header");
+            scoreGroup.AddToClassList("game-stats__team-score");
+            scoreCaption.AddToClassList("game-stats__team-score-caption");
+
+            scoreGroup.Add(scoreCaption);
+            scoreGroup.Add(score);
+            header.Add(name);
+            header.Add(scoreGroup);
+            section.Add(header);
+            section.Add(new VisualElement { name = "TeamPlayers" });
+
+            return section;
+        }
+
+        private void RefreshRows(VisualElement roster, IReadOnlyList<PlayerState> players)
+        {
+            for (int i = 0; i < players.Count; i++)
+            {
+                PlayerState player = players[i];
+
+                bool isNew = _rows.TryGetValue(player, out PlayerElement row) == false;
+
+                if (isNew)
+                {
+                    row = new PlayerElement();
+                    _rows.Add(player, row);
+                }
+
+                if (isNew || ViewModel.IsTeamsMode == false) RefreshPlayer(player);
+
+                PlaceAt(roster, row, i);
+            }
+
+            for (int i = roster.childCount - 1; i >= players.Count; i--)
+            {
+                PlayerElement row = (PlayerElement)roster[i];
+                _rows.Remove(row.Player);
+                roster.RemoveAt(i);
+            }
+        }
+
+        private void RefreshPlayer(PlayerState player)
+        {
+            if (_rows.TryGetValue(player, out PlayerElement row) == false) return;
+
+            int score = ViewModel.IsTeamsMode ? 0 : ViewModel.GetScore(player);
+
+            row.Set(player, score, ViewModel.FormatDisplayName(player));
+            row.SetPing(ViewModel.FormatPing(player.PingMilliseconds));
+        }
+
+        private static void PlaceAt(VisualElement parent, VisualElement child, int index)
+        {
+            if (index < parent.childCount && parent[index] == child) return;
+
+            child.RemoveFromHierarchy();
+            parent.Insert(index, child);
         }
     }
 }
