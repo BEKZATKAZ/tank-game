@@ -4,7 +4,7 @@ using Tanks.Shared.Messaging;
 namespace Tanks.Shared.Generation
 {
     public sealed class CurrentTilemapService :
-        IMessageHandler<TilemapGenerated>, IDisposable
+        ICurrentTilemapService, IMessageHandler<TilemapGenerated>, IDisposable
     {
         public CurrentTilemapService(IMessageBus bus)
         {

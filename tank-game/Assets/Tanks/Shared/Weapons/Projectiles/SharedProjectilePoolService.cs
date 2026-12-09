@@ -46,6 +46,11 @@ namespace Tanks.Shared.Weapons.Projectiles
             return _logic.TryGetById(id, out instance);
         }
 
+        public IEnumerable<IProjectileBehaviour> GetActiveProjectiles()
+        {
+            return _logic.GetActiveProjectiles();
+        }
+
         public void RequestReconciliation(
             IProjectileBehaviour projectile, ProjectileSnapshotFromServer snapshot)
         {

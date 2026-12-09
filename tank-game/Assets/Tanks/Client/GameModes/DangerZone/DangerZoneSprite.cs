@@ -67,6 +67,7 @@ namespace Tanks.Client.GameModes.DangerZone
             RendererTransform.WorldPosition = message.StartSize * 0.5f;
             RendererTransform.LocalScale = message.StartSize;
             Renderer.gameObject.SetActive(true);
+            UpdateCurrentBounds();
         }
 
         protected override void OnTick(int tick, float tickDelta)
@@ -83,11 +84,16 @@ namespace Tanks.Client.GameModes.DangerZone
             float zoneSize = ShrinkStep(deltaTime);
             if (zoneSize <= 0) _stress.SetMinStress(0.95f);
 
+            Renderer.sharedMaterial.SetFloat("_ZoneSize", zoneSize);
+            UpdateCurrentBounds();
+        }
+
+        private void UpdateCurrentBounds()
+        {
             float2 difference = _maxSize - _currentSize;
             float2 min = difference * 0.5f;
             float2 max = _maxSize - difference * 0.5f;
 
-            Renderer.sharedMaterial.SetFloat("_ZoneSize", zoneSize);
             Behaviour.SetCurrentState(Rect.MinMaxRect(min.x, min.y, max.x, max.y));
         }
 

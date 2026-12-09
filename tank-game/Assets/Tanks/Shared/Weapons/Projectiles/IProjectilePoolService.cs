@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using Unity.Netcode;
 
@@ -40,6 +41,7 @@ namespace Tanks.Shared.Weapons.Projectiles
         bool TryInitializePool(ProjectileBehaviour prefab);
         bool TryGetProjectile(ProjectileId id, out IProjectileBehaviour instance);
         bool TryRent(string name, ProjectileId id, out IProjectileBehaviour instance);
+        IEnumerable<IProjectileBehaviour> GetActiveProjectiles();
 
         void RequestReconciliation(IProjectileBehaviour projectile, ProjectileSnapshotFromServer snapshot);
         void ReturnProjectileClientRpc(ProjectileId id);

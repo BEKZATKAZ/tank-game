@@ -54,8 +54,13 @@ namespace Tanks.Shared.Tests.Runtime.Weapons
             i1.Launch(null, new ProjectileId(new(1), 1));
             i2.Launch(null, new ProjectileId(new(2), 1));
 
+            CollectionAssert.AreEquivalent(new[] { i1, i2 }, _pool.GetActiveProjectiles());
+
             _pool.Return(i1.Id);
+            CollectionAssert.AreEqual(new[] { i2 }, _pool.GetActiveProjectiles());
+
             _pool.Return(i2.Id);
+            Assert.IsEmpty(_pool.GetActiveProjectiles());
 
             Assert.True(_pool.TryRent(_prefab.Name, new ProjectileId(new(1), 1), out _),
                 "Failed to rent after returning");

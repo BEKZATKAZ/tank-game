@@ -21,6 +21,7 @@ namespace Tanks.Shared.Items.Pickups
     public interface IPickupSpawnBehaviour : INetworkBehaviourExtended
     {
         IReadOnlyDictionary<ItemTier, int> ItemCounts { get; }
+        IEnumerable<IPickupBehaviour> GetActivePickups();
 
         void SpawnEveryoneRpc(PickupSpawned payload);
         void DespawnEveryoneRpc(PickupId id);
@@ -39,6 +40,11 @@ namespace Tanks.Shared.Items.Pickups
         private PickupId _lastPickupId;
 
         public IReadOnlyDictionary<ItemTier, int> ItemCounts => _itemCounts;
+
+        public IEnumerable<IPickupBehaviour> GetActivePickups()
+        {
+            return _pickups.Values;
+        }
 
         [Rpc(SendTo.Everyone, InvokePermission = RpcInvokePermission.Server)]
         public void SpawnEveryoneRpc(PickupSpawned payload)

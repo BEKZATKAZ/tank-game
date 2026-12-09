@@ -2432,6 +2432,7 @@ GameObject:
   - component: {fileID: 1821635266}
   - component: {fileID: 1821635268}
   - component: {fileID: 1821635267}
+  - component: {fileID: 1821635273}
   m_Layer: 0
   m_Name: UI
   m_TagString: Untagged
@@ -2693,6 +2694,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Tanks.UI::Tanks.UI.Gameplay.PlayerNames.PlayerNamesView
   _showOnPlay: 1
+--- !u!114 &1821635273
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1821635251}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c492584421a149aab3946e3ff5b580c3, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Tanks.UI::Tanks.UI.Gameplay.Minimap.MinimapView
+  _showOnPlay: 1
+  _allowUnassignedOpponents: 0
 --- !u!114 &1821635268
 MonoBehaviour:
   m_ObjectHideFlags: 0

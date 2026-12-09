@@ -4,6 +4,7 @@ using Tanks.Client.Connection;
 using Tanks.Client.Entities;
 using Tanks.Client.Entities.Health;
 using Tanks.Client.GameModes;
+using Tanks.Client.GameModes.DangerZone;
 using Tanks.Client.Input;
 using Tanks.Client.Input.Bindings;
 using Tanks.Client.Input.Driving;
@@ -17,6 +18,7 @@ using Tanks.Localization;
 using Tanks.Shared.Bootstrap;
 using Tanks.Shared.Entities.Health;
 using Tanks.Shared.Generation;
+using Tanks.Shared.Items.Pickups;
 using Unity.Multiplayer;
 using UnityEngine;
 using VContainer;
@@ -39,6 +41,7 @@ namespace Tanks.Client.Bootstrap
 #endif
 
             base.Configure(builder);
+            RegisterPickupSpawner(builder);
 
             builder.Register<IControlBindingService, ControlBindingService>(Lifetime.Singleton);
             builder.Register<DirectionalDriveResolverService>(Lifetime.Singleton);
@@ -67,9 +70,16 @@ namespace Tanks.Client.Bootstrap
             builder.Register<ISpectatorTargetProvider, SpectatorTargetProvider>(Lifetime.Singleton);
 
             builder.Register<IClientItemDatabase, ClientItemDatabase>(Lifetime.Singleton);
-            builder.Register<CurrentTilemapService>(Lifetime.Singleton);
+            builder.Register<CurrentTilemapService>(Lifetime.Singleton)
+                .AsSelf()
+                .As<ICurrentTilemapService>();
             builder.RegisterBuildCallback(resolver =>
                 resolver.Resolve<CurrentTilemapService>().Subscribe());
+            builder.Register<CurrentDangerZoneService>(Lifetime.Singleton)
+                .AsSelf()
+                .As<ICurrentDangerZoneService>();
+            builder.RegisterBuildCallback(resolver =>
+                resolver.Resolve<CurrentDangerZoneService>().Subscribe());
 
             builder.Register<IHitstopService, HitstopService>(Lifetime.Singleton);
             builder.Register<IStressService, StressService>(Lifetime.Singleton);
@@ -80,6 +90,23 @@ namespace Tanks.Client.Bootstrap
             builder.RegisterComponent(_shakeService).As<ICameraShakeService>();
             builder.RegisterComponent(_cameraFollowService).As<ICameraFollowService>();
             builder.RegisterComponent(_visualService).As<IVisualService>();
+        }
+
+        private void RegisterPickupSpawner(IContainerBuilder builder)
+        {
+            if (autoInjectGameObjects == null) return;
+
+            foreach (GameObject target in autoInjectGameObjects)
+            {
+                if (target == false ||
+                    target.TryGetComponent(out PickupSpawnBehaviour spawner) == false)
+                {
+                    continue;
+                }
+
+                builder.RegisterInstance<IPickupSpawnBehaviour>(spawner);
+                return;
+            }
         }
     }
 }

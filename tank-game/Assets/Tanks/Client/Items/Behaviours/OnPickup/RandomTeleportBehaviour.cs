@@ -8,12 +8,12 @@ namespace Tanks.Client.Items.Behaviours.OnPickup
     [ItemBehaviour("random-teleport")]
     public sealed class RandomTeleportBehaviour : ItemBehaviourBase
     {
-        public RandomTeleportBehaviour(CurrentTilemapService tilemap)
+        public RandomTeleportBehaviour(ICurrentTilemapService tilemap)
         {
             _tilemap = tilemap;
         }
 
-        private readonly CurrentTilemapService _tilemap;
+        private readonly ICurrentTilemapService _tilemap;
 
         public override void OnPickup()
         {

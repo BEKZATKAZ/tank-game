@@ -45,6 +45,7 @@
             <ui:VisualElement name="PlayerEffects" picking-mode="Ignore" class="player-effects"/>
         </ui:VisualElement>
     </ui:VisualElement>
+    <ui:VisualElement name="Minimap" picking-mode="Ignore" class="minimap"/>
     <ui:VisualElement name="PlayerStats" class="stats">
         <Tanks.UI.Gameplay.PlayerStats.PlayerStatElement icon="project://database/Assets/Tanks/Art/Stats/Stat_Speed.png?fileID=21300000&amp;guid=fde38c6e8dcbbde4e816c132830850fb&amp;type=3#Stat_Speed" name="Speed" type="Speed"/>
         <Tanks.UI.Gameplay.PlayerStats.PlayerStatElement icon="project://database/Assets/Tanks/Art/Stats/Stat_Damage.png?fileID=21300000&amp;guid=eec19d99c7c71174d878e2a2f6a5f780&amp;type=3#Stat_Damage" name="Damage" type="Damage"/>

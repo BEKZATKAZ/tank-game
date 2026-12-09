@@ -1,6 +1,7 @@
 using Tanks.Client.Bootstrap;
 using Tanks.Client.Input;
 using Tanks.Core.Common.Scenes;
+using Tanks.Shared.Items.Pickups;
 using Tanks.UI.Gameplay.ActiveItems;
 using Tanks.UI.Gameplay.Effects;
 using Tanks.UI.Gameplay.Eliminated;
@@ -10,6 +11,7 @@ using Tanks.UI.Gameplay.ItemDescription;
 using Tanks.UI.Gameplay.ItemList;
 using Tanks.UI.Gameplay.ItemTagline;
 using Tanks.UI.Gameplay.Killfeed;
+using Tanks.UI.Gameplay.Minimap;
 using Tanks.UI.Gameplay.Pause;
 using Tanks.UI.Gameplay.PickupFeed;
 using Tanks.UI.Gameplay.PlayerNames;
@@ -57,6 +59,12 @@ namespace Tanks.UI.Gameplay
             builder.Register<TimerViewModel>(Lifetime.Transient);
             builder.Register<KillfeedViewModel>(Lifetime.Transient);
             builder.Register<PickupFeedViewModel>(Lifetime.Transient);
+            builder.Register<MinimapViewModel>(Lifetime.Transient)
+                .WithParameter<IPickupSpawnBehaviour>(resolver =>
+                {
+                    resolver.TryResolve(out IPickupSpawnBehaviour spawner);
+                    return spawner;
+                });
 
             builder.Register<
                 IInputService<UIGameplayInput>,

@@ -34,6 +34,23 @@
     -unity-text-align: middle-center;
 }
 
+.minimap {
+    position: absolute;
+    bottom: 40px;
+    left: 40px;
+    padding: 16px;
+    background-color: rgba(0, 0, 0, 0.667);
+    border-width: 1px;
+    border-radius: 0;
+    border-color: rgba(128, 128, 128, 0.1);
+    visibility: hidden;
+}
+
+.minimap__arena {
+    position: absolute;
+    overflow: hidden;
+}
+
 .spectator-controls {
     position: absolute;
     bottom: 20px;

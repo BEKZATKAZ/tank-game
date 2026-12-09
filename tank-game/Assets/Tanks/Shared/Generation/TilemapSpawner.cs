@@ -15,6 +15,7 @@ namespace Tanks.Shared.Generation
         public TilemapGenerationSettings Settings;
         public int2 Resolution;
         public Bounds Bounds;
+        public Tilemap WallTilemap;
     }
 
     [RequireComponent(typeof(Tilemap), typeof(Grid), typeof(TilemapCollider2D))]

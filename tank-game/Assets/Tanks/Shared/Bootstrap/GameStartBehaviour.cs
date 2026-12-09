@@ -54,7 +54,8 @@ namespace Tanks.Shared.Bootstrap
 			{
 				Bounds = bounds,
 				Settings = settings,
-				Resolution = newResolution
+                Resolution = newResolution,
+                WallTilemap = _tilemap.Tilemap
 			};
 
             EmitMessage(message);

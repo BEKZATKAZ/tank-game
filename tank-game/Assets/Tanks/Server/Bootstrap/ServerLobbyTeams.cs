@@ -26,7 +26,7 @@ namespace Tanks.Server.Bootstrap
         {
             if (_teams == null)
             {
-                team = UnityEngine.Random.Range(1, 3);
+                team = UnityEngine.Random.Range(1, 5);
                 return true;
             }
 
