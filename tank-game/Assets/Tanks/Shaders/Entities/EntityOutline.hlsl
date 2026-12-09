@@ -46,5 +46,5 @@ void EntityOutline_float(
     sideOutline = max(sideOutline, SampleOutlineSide(color, UV - float2(0, offset.y), MainTex));
 
     float outline = saturate(max(sideOutline, uvOutline));
-    Out = lerp(color, float4(OutlineColor, 1), outline);
+    Out = lerp(float4(In, color.a), float4(OutlineColor, 1), outline);
 }
