@@ -5,9 +5,13 @@ namespace Tanks.UI.Menus.LobbyRoom.Elements
 {
     public sealed class LobbySettingSelector : VisualElement
     {
-        public LobbySettingSelector(LobbySetting type)
+        public LobbySettingSelector(LobbySetting type) : this(type.ToString())
         {
-            name = type.ToString();
+        }
+
+        public LobbySettingSelector(string selectorName)
+        {
+            name = selectorName;
             AddToClassList("setting");
             AddToClassList("lobby-room__setting");
 

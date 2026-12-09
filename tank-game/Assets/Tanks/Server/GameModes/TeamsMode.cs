@@ -19,15 +19,13 @@ namespace Tanks.Server.GameModes
 
         protected override void CreateTeams()
         {
-            ushort nextTeamId = 1;
-
             foreach (IGrouping<int, (ulong, ClientData)> teamPlayers in ClientService
                 .GetConnectedClientIds()
                 .Select(id => (Id: id, Data: ClientService.GetClientData(id)))
                 .GroupBy(player => player.Data.TeamIndex)
                 .OrderBy(team => team.Key))
             {
-                TeamId id = new TeamId(nextTeamId++);
+                TeamId id = new TeamId((ushort)teamPlayers.Key);
 
                 TeamService.CreateTeamEveryoneRpc(id);
                 Team team = TeamService.GetTeam(id);

@@ -31,9 +31,13 @@
 .menu-player-name-row {
     position: absolute;
     translate: -50% -100%;
-    flex-direction: row;
     align-items: center;
     padding-bottom: 8px;
+}
+
+.menu-player-name-line {
+    flex-direction: row;
+    align-items: center;
 }
 
 .menu-player-name-row .player-name {
@@ -54,4 +58,14 @@
     border-width: 2px;
     font-size: 24px;
     letter-spacing: 0;
+}
+
+.menu-player-name-row .menu-player-name--local-team {
+    color: rgb(106, 230, 119);
+}
+
+.menu-player-team {
+    margin-top: 2px;
+    font-size: 20px;
+    text-shadow: 3px 3px 0 rgb(0, 0, 0);
 }

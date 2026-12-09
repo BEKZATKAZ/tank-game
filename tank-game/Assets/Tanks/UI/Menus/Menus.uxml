@@ -6,7 +6,7 @@
     <Style src="project://database/Assets/Tanks/UI/Menus/Debriefing/Debriefing.uss?fileID=7433441132597879392&amp;guid=3d5672bf45054b32903a52166dd926b5&amp;type=3#Debriefing"/>
     <ui:VisualElement name="MenuPlayerNames" picking-mode="Ignore" class="player-names"/>
     <Tanks.UI.Elements.CopyrightNotice name="Notice"/>
-    <ui:VisualElement name="MainSection" picking-mode="Ignore" class="main-buttons" style="display: flex;">
+    <ui:VisualElement name="MainSection" picking-mode="Ignore" class="main-buttons">
         <ui:Label text="T.A.N.K.S." name="GameTitle" class="game-title"/>
         <Tanks.UI.Elements.CustomButton name="PlayButton" click-sound-path="event:/UI/Click_1">
             <Bindings>
@@ -176,24 +176,29 @@
                 <Tanks.UI.Elements.CustomButton name="ReadyButton" text="READY"/>
             </ui:VisualElement>
         </ui:VisualElement>
-        <ui:VisualElement name="Chat" class="lobby-chat" style="display: flex;">
-            <ui:Label class="lobby-chat__title">
-                <Bindings>
-                    <UnityEngine.Localization.LocalizedString property="text" table="GUID:34510603f8b6d1a44b1b2ffa9aa551c9" entry="Id(5085350316171264)"/>
-                </Bindings>
-            </ui:Label>
-            <ui:ScrollView name="ChatMessages" horizontal-scroller-visibility="Hidden" class="lobby-chat__messages"/>
-            <ui:VisualElement class="lobby-chat__composer">
-                <ui:TextField name="ChatField" max-length="500" class="lobby-chat__field">
+        <ui:VisualElement class="lobby-sidebar">
+            <ui:VisualElement name="TeamPicker" class="lobby-team-picker" style="display: none;">
+                <ui:Label name="TeamHint" class="lobby-team-picker__hint"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="Chat" class="lobby-chat" style="display: flex;">
+                <ui:Label class="lobby-chat__title">
                     <Bindings>
-                        <UnityEngine.Localization.LocalizedString property="placeholderText" table="GUID:34510603f8b6d1a44b1b2ffa9aa551c9" entry="Id(5219211482193920)"/>
+                        <UnityEngine.Localization.LocalizedString property="text" table="GUID:34510603f8b6d1a44b1b2ffa9aa551c9" entry="Id(5085350316171264)"/>
                     </Bindings>
-                </ui:TextField>
-                <Tanks.UI.Elements.CustomButton name="SendButton" class="lobby-chat__send">
-                    <Bindings>
-                        <UnityEngine.Localization.LocalizedString property="text" table="GUID:34510603f8b6d1a44b1b2ffa9aa551c9" entry="Id(5086135213056000)"/>
-                    </Bindings>
-                </Tanks.UI.Elements.CustomButton>
+                </ui:Label>
+                <ui:ScrollView name="ChatMessages" horizontal-scroller-visibility="Hidden" class="lobby-chat__messages"/>
+                <ui:VisualElement class="lobby-chat__composer">
+                    <ui:TextField name="ChatField" max-length="500" class="lobby-chat__field">
+                        <Bindings>
+                            <UnityEngine.Localization.LocalizedString property="placeholderText" table="GUID:34510603f8b6d1a44b1b2ffa9aa551c9" entry="Id(5219211482193920)"/>
+                        </Bindings>
+                    </ui:TextField>
+                    <Tanks.UI.Elements.CustomButton name="SendButton" class="lobby-chat__send">
+                        <Bindings>
+                            <UnityEngine.Localization.LocalizedString property="text" table="GUID:34510603f8b6d1a44b1b2ffa9aa551c9" entry="Id(5086135213056000)"/>
+                        </Bindings>
+                    </Tanks.UI.Elements.CustomButton>
+                </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>

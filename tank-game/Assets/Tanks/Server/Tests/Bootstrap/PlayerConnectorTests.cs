@@ -1,5 +1,6 @@
 using NSubstitute;
 using NUnit.Framework;
+using System.Collections.Generic;
 using Tanks.Core;
 using Tanks.Core.Lobbies.Sessions;
 using Tanks.Server.Bootstrap;
@@ -16,6 +17,7 @@ namespace Tanks.Server.Tests.Bootstrap
         private ISessionSettingsService _settings;
         private ITeamBehaviourService _teamService;
         private PlayerConnector _component;
+        private ServerLobbyTeams _lobbyTeams;
 
         [SetUp]
         public void Setup()
@@ -24,9 +26,10 @@ namespace Tanks.Server.Tests.Bootstrap
             _clientService = Substitute.For<IConnectedClientService>();
             _settings = Substitute.For<ISessionSettingsService>();
             _teamService = Substitute.For<ITeamBehaviourService>();
+            _lobbyTeams = new ServerLobbyTeams();
 
             _component = new PlayerConnector(
-                _validator, _clientService, _settings, _teamService);
+                _validator, _clientService, _settings, _teamService, _lobbyTeams);
 
             _component.Initialize(Substitute.For<IGameStartBehaviour>());
         }
@@ -35,6 +38,40 @@ namespace Tanks.Server.Tests.Bootstrap
         public void TearDown()
         {
             _component.Destroy();
+        }
+
+        [TestCase("host", true)]
+        [TestCase("unknown", false)]
+        public void TeamsApproval_UsesLobbyAssignment(string player, bool approved)
+        {
+            Dictionary<string, int> teams = new Dictionary<string, int>
+            {
+                ["host"] = 4,
+                ["guest"] = 2
+            };
+
+            _lobbyTeams.SetTeams(teams, teams.Count);
+            _validator.Validate(Arg.Any<byte[]>()).Returns(Result.Success(
+                new ClientConnectionPayload { PlayerId = player, DisplayName = player }));
+
+            NetworkManager.ConnectionApprovalResponse response =
+                new NetworkManager.ConnectionApprovalResponse();
+
+            _component.ApprovalCheck(new NetworkManager.ConnectionApprovalRequest
+            {
+                ClientNetworkId = 1
+            }, response);
+
+            Assert.That(response.Approved, Is.EqualTo(approved));
+
+            if (approved)
+            {
+                _clientService.Received(1).AddClient(1,
+                    Arg.Is<ClientData>(data => data.TeamIndex == teams[player]));
+                return;
+            }
+
+            _clientService.DidNotReceive().AddClient(Arg.Any<ulong>(), Arg.Any<ClientData>());
         }
 
         [Test]

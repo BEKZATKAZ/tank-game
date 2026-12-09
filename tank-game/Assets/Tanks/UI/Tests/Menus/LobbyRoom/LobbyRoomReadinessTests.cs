@@ -8,6 +8,7 @@ using Tanks.Core.Common;
 using Tanks.Core.Lobbies;
 using Tanks.Core.Lobbies.Payloads;
 using Tanks.Core.Lobbies.Sessions;
+using Tanks.Core.Lobbies.Sessions.DTOs;
 using Tanks.Core.Lobbies.UseCases;
 using Tanks.Localization;
 using Tanks.UI.Menus.Dialogs;
@@ -47,6 +48,10 @@ namespace Tanks.UI.Tests.Menus.LobbyRoom
             _prepare.PrepareAsync().Returns(_ => UniTask.FromResult(Result.Success("JOIN")));
 
             var defaults = Substitute.For<ISessionDefaultSettingsConfig>();
+            defaults.GameMode.Returns(new PossibleEnum<GameModeType>
+            {
+                Default = GameModeType.Deathmatch
+            });
             defaults.DesiredPlayerCount.Returns(new PossibleIntegers(1, 2));
             defaults.MaxScoreToReach.Returns(new PossibleIntegers(5, 15));
             defaults.SelfDamagePercent.Returns(new PossibleIntegers(100));
@@ -237,6 +242,8 @@ namespace Tanks.UI.Tests.Menus.LobbyRoom
 
             _prepare.Received(1).PrepareAsync();
             _dialog.Received(1).ShowErrorFromCode("error.lobby", "start-error");
+            _service.Received(1).UpdateLobbyAsync(Arg.Is<LobbyUpdateRequest>(update =>
+                update.Status == LobbyStatus.WaitingForPlayers && update.IsLocked == false));
 
             SetPlayers(true, false);
             SetPlayers(true, true);
@@ -307,6 +314,65 @@ namespace Tanks.UI.Tests.Menus.LobbyRoom
             _lobby.Settings.Value = new() { MaxScore = 15 };
 
             Assert.That(_lobby.Players.Value["host"].IsReady, Is.True);
+        }
+
+        [Test]
+        public async Task GameModeSelector_SavesTeamsAndShowsPickerOnConfirmation()
+        {
+            Assert.That(ViewModel.Teams.Visible.Value, Is.False);
+            await ViewModel.Settings.SetValueAsync(LobbySetting.GameMode, (int)GameModeType.Teams);
+
+            await _service.Received(1).UpdateLobbyAsync(Arg.Is<LobbyUpdateRequest>(request =>
+                request.Settings.HasValue && request.Settings.Value.GameMode == GameModeType.Teams));
+
+            _lobby.LobbyData["settings"] = "published";
+            _lobby.Settings.Value = new SessionSettingsFromLobby
+            {
+                GameMode = GameModeType.Teams,
+                MaxScore = 15
+            };
+
+            Assert.That(ViewModel.Teams.Visible.Value, Is.True);
+            Assert.That(ViewModel.Teams.CanEdit.Value, Is.True);
+        }
+
+        [TestCase("0")]
+        [TestCase("-1")]
+        [TestCase("5")]
+        public async Task TeamsWithoutValidSelection_CannotReadyOrStart(string invalidTeam)
+        {
+            _lobby.LobbyData["settings"] = "published";
+            _lobby.Settings.Value = new SessionSettingsFromLobby
+            {
+                GameMode = GameModeType.Teams,
+                MaxScore = 15
+            };
+
+            LobbyPlayerState host = Player("host", true);
+            LobbyPlayerState guest = Player("guest", true);
+            host.Data["team"] = invalidTeam;
+            guest.Data["team"] = "4";
+            _lobby.Players.Value = new Dictionary<string, LobbyPlayerState>
+            {
+                ["host"] = host,
+                ["guest"] = guest
+            };
+
+            await ViewModel.ToggleReadyAsync();
+            Assert.That(ViewModel.Teams.Visible.Value, Is.True);
+            Assert.That(ViewModel.Teams.Choice.Value.SelectedIndex, Is.Zero);
+            Assert.That(ViewModel.CanReady.Value, Is.False);
+            await _service.DidNotReceive().SetReadyAsync(Arg.Any<bool>());
+            _prepare.DidNotReceive().PrepareAsync().Forget();
+
+            host.Data["team"] = "4";
+            _lobby.Players.ForceRefresh();
+            Assert.That(ViewModel.CanReady.Value, Is.True);
+            _prepare.DidNotReceive().PrepareAsync().Forget();
+
+            host.Data["team"] = "1";
+            _lobby.Players.ForceRefresh();
+            _prepare.Received(1).PrepareAsync().Forget();
         }
     }
 }

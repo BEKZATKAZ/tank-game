@@ -32,6 +32,10 @@ namespace Tanks.Core.Tests.Lobbies.UseCases
             _settings = Substitute.For<ISessionSettingsService>();
 
             var defaults = Substitute.For<ISessionDefaultSettingsConfig>();
+            defaults.GameMode.Returns(new PossibleEnum<GameModeType>
+            {
+                Default = GameModeType.Deathmatch
+            });
             defaults.DesiredPlayerCount.Returns(new PossibleIntegers(1, 2, 3, 4));
             defaults.MaxScoreToReach.Returns(new PossibleIntegers(5, 15, 30));
             defaults.SelfDamagePercent.Returns(new PossibleIntegers(5, 100, 200) { Default = 100 });
@@ -94,7 +98,7 @@ namespace Tanks.Core.Tests.Lobbies.UseCases
             await _lobbyService
                 .Received(1)
                 .UpdateLobbyAsync(Arg.Is<LobbyUpdateRequest>(x =>
-                    x.Status == LobbyStatus.PreparingServer));
+                    x.Status == LobbyStatus.PreparingServer && x.IsLocked == true));
 
             await _lobbyService
                 .Received(1)
@@ -210,6 +214,39 @@ namespace Tanks.Core.Tests.Lobbies.UseCases
                     Arg.Any<CancellationToken>())
                 .Returns(Task.FromResult(
                     Result.Success(new ServerStandBy { JoinCode = joinCode })));
+        }
+
+        [TestCase("", false)]
+        [TestCase("1", false)]
+        [TestCase("4", true)]
+        public async Task TeamsStart_RequiresOpponentsAndSendsSelectedTeams(
+            string guestTeam, bool canStart)
+        {
+            LobbyState lobby = _lobbyService.CurrentLobbyState;
+            lobby.LobbyData["settings"] = "published";
+            lobby.Settings.Value = new SessionSettingsFromLobby { GameMode = GameModeType.Teams };
+            lobby.Players.Value["player-1"].Data["team"] = "1";
+            lobby.Players.Value["player-2"].Data["team"] = "1";
+            lobby.Players.Value["player-3"].Data["team"] = guestTeam;
+
+            _lobbyService.UpdateLobbyAsync(Arg.Any<LobbyUpdateRequest>())
+                .Returns(Task.FromResult(Result.Success(lobby)));
+
+            RequestReturns("JOIN");
+            ResultType<string> result = await _useCase.PrepareAsync();
+
+            Assert.That(result.IsSuccess, Is.EqualTo(canStart));
+
+            if (canStart)
+            {
+                await _client.Received(1).SendRequestAsync<PrepareServerRequest, ServerStandBy>(
+                    Arg.Is<PrepareServerRequest>(x => x.TeamsByPlayerId["player-1"] == 1 &&
+                        x.TeamsByPlayerId["player-2"] == 1 && x.TeamsByPlayerId["player-3"] == 4),
+                    Arg.Any<CancellationToken>());
+                return;
+            }
+
+            await _lobbyService.DidNotReceive().UpdateLobbyAsync(Arg.Any<LobbyUpdateRequest>());
         }
     }
 }

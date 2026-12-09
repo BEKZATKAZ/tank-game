@@ -3,7 +3,6 @@ using System;
 using System.Collections.Generic;
 using Tanks.Core;
 using Tanks.Core.Lobbies;
-using Tanks.Core.Lobbies.Payloads;
 using Tanks.Core.Lobbies.Sessions;
 using Tanks.Core.Lobbies.UseCases;
 using Tanks.Localization;
@@ -14,7 +13,7 @@ using Tanks.Utils;
 
 namespace Tanks.UI.Menus.LobbyRoom
 {
-    public sealed class LobbyRoomViewModel : IViewModel, IDisposable
+    public sealed partial class LobbyRoomViewModel : IViewModel, IDisposable
     {
         public LobbyRoomViewModel(
             ILobbyService service,
@@ -37,7 +36,10 @@ namespace Tanks.UI.Menus.LobbyRoom
             _connectToServer = connectToServer;
 
             Settings = settings;
+            Teams = new LobbyTeamsViewModel(service, dialog, localization);
             Settings.CanEdit.Bind(OnCanEditChanged);
+            Settings.Settings.Bind(OnSettingsChanged);
+            Teams.IsUpdating.Bind(OnCanEditChanged);
 
             _service.CurrentLobbyState.Players.Bind(OnPlayersChanged);
             _service.CurrentLobbyState.Id.Bind(OnLobbyChanged);
@@ -51,6 +53,7 @@ namespace Tanks.UI.Menus.LobbyRoom
         }
 
         public LobbySettingsViewModel Settings { get; }
+        public LobbyTeamsViewModel Teams { get; }
         public BindableProperty<bool> CanStart { get; } = new();
         public BindableProperty<bool> CanReady { get; } = new();
         public BindableProperty<string> ReadyText { get; } = new();
@@ -98,6 +101,11 @@ namespace Tanks.UI.Menus.LobbyRoom
             RefreshReadiness();
         }
 
+        private void OnSettingsChanged(IReadOnlyList<LobbySettingOption> settings)
+        {
+            RefreshReadiness();
+        }
+
         private void OnPlayersChanged(IDictionary<string, LobbyPlayerState> players)
         {
             RefreshReadiness();
@@ -105,6 +113,7 @@ namespace Tanks.UI.Menus.LobbyRoom
 
         private void OnLocaleChanged(string locale)
         {
+            Teams.RefreshLocale();
             RefreshReadiness();
         }
 
@@ -124,21 +133,35 @@ namespace Tanks.UI.Menus.LobbyRoom
         private void RefreshReadiness()
         {
             LobbyState lobby = _service.CurrentLobbyState;
-            
-            bool member = lobby.Players.Value.TryGetValue(_auth.CurrentProfile.UserId.Value ?? "", out var player);
+            if (lobby.IsApplyingSnapshot) return;
+
+            string userId = _auth.CurrentProfile.UserId.Value;
+            bool member = lobby.Players.Value.TryGetValue(userId ?? "", out LobbyPlayerState player);
             bool waiting = _disposed == false && _isStarting == false &&
                 string.IsNullOrEmpty(lobby.Id.Value.Value) == false &&
                 lobby.Status.Value == LobbyStatus.WaitingForPlayers;
 
-            CanReady.Value = waiting && member && _isUpdatingReady == false;
-            string entry = player.IsReady ? "unready" : "ready";
+            bool teams = Settings.GameMode == GameModeType.Teams;
+            int team = player.TeamNumber;
+            bool hasRequiredTeam = teams == false || team != 0;
+            bool eligible = lobby.AllPlayersReady &&
+                (teams == false || LobbyTeams.CanStart(lobby.Players.Value.Values));
+
+            bool showTeams = teams && member && string.IsNullOrEmpty(lobby.Id.Value.Value) == false;
+            Teams.Refresh(showTeams, waiting && _isUpdatingReady == false, team);
+
+            CanReady.Value = waiting && member && _isUpdatingReady == false && hasRequiredTeam &&
+                Teams.IsUpdating.Value == false;
+
+            string entry = hasRequiredTeam && lobby.IsPlayerReady(player) ? "unready" : "ready";
 
             _localization.TryGet("Menus", $"menu.lobby.{entry}", out var text);
             ReadyText.Value = text?.Get() ?? entry.ToUpperInvariant();
             CanStart.Value = waiting && Settings.CanEdit.Value && member &&
-                lobby.HostId.Value == _auth.CurrentProfile.UserId.Value && lobby.AllPlayersReady;
+                lobby.HostId.Value == userId && eligible &&
+                _isUpdatingReady == false && Teams.IsUpdating.Value == false;
 
-            if (lobby.AllPlayersReady == false) _startAttempted = false;
+            if (eligible == false) _startAttempted = false;
             if (CanStart.Value && _startAttempted == false) StartGameAsync().Forget();
         }
 
@@ -147,7 +170,7 @@ namespace Tanks.UI.Menus.LobbyRoom
             if (CanReady.Value == false) return;
             LobbyState lobby = _service.CurrentLobbyState;
             LobbyId id = lobby.Id.Value;
-            bool ready = lobby.Players.Value[_auth.CurrentProfile.UserId.Value].IsReady;
+            bool ready = lobby.IsPlayerReady(lobby.Players.Value[_auth.CurrentProfile.UserId.Value]);
             _isUpdatingReady = true;
             RefreshReadiness();
 
@@ -176,77 +199,6 @@ namespace Tanks.UI.Menus.LobbyRoom
             }
         }
 
-        private void OnConnectionAllowed(SessionSettings settings)
-        {
-            // Join code is updated before settings
-            string code = _service.CurrentLobbyState.JoinCode.Value;
-
-            // Prevent false updates when we switch to another lobby
-            if (string.IsNullOrWhiteSpace(code)) return;
-
-            _connectToServer.Load(code, settings);
-        }
-
-        public async UniTask StartGameAsync()
-        {
-            if (CanStart.Value == false || _isStarting || _startAttempted ||
-                _service.CurrentLobbyState.HostId.Value != _auth.CurrentProfile.UserId.Value ||
-                _service.CurrentLobbyState.AllPlayersReady == false) return;
-
-            _startAttempted = true;
-            _isStarting = true;
-            Settings.SetStarting(true);
-            LobbyId lobbyId = _service.CurrentLobbyState.Id.Value;
-
-            try
-            {
-                ResultType<string> result = await _startServer.PrepareAsync();
-                
-                if (_disposed || _service.CurrentLobbyState.Id.Value.Value != lobbyId.Value) return;
-                if (result.IsSuccess) return;
-
-                _dialog.ShowErrorFromCode("error.lobby", result.ErrorCode);
-                
-                await RestoreWaitingAsync(lobbyId);
-            }
-            catch (Exception)
-            {
-                if (_disposed == false && _service.CurrentLobbyState.Id.Value.Value == lobbyId.Value)
-                {
-                    _dialog.ShowErrorFromCode("error.lobby", "failed-to-update");
-                    await RestoreWaitingAsync(lobbyId);
-                }
-            }
-            finally
-            {
-                _isStarting = false;
-                Settings.SetStarting(false);
-            }
-        }
-
-        private async UniTask RestoreWaitingAsync(LobbyId lobbyId)
-        {
-            if (_service.CurrentLobbyState.HostId.Value != _auth.CurrentProfile.UserId.Value) return;
-
-            try
-            {
-                ResultType restored = await _service.UpdateLobbyAsync(new LobbyUpdateRequest
-                {
-                    Status = LobbyStatus.WaitingForPlayers
-                });
-
-                if (_disposed || _service.CurrentLobbyState.Id.Value.Value != lobbyId.Value) return;
-                if (restored.IsSuccess == false) _dialog.ShowErrorFromCode("error.lobby", restored.ErrorCode);
-            }
-            catch (Exception)
-            {
-                if (_disposed == false && _service.CurrentLobbyState.Id.Value.Value == lobbyId.Value)
-                {
-                    _dialog.ShowErrorFromCode("error.lobby", "failed-to-update");
-                }
-            }
-        }
-
         public void Dispose()
         {
             _disposed = true;
@@ -254,6 +206,8 @@ namespace Tanks.UI.Menus.LobbyRoom
             CanReady.Value = false;
 
             Settings.CanEdit.Unbind(OnCanEditChanged);
+            Settings.Settings.Unbind(OnSettingsChanged);
+            Teams.IsUpdating.Unbind(OnCanEditChanged);
             _service.CurrentLobbyState.Players.Unbind(OnPlayersChanged);
             _service.CurrentLobbyState.Id.Unbind(OnLobbyChanged);
 
@@ -264,28 +218,7 @@ namespace Tanks.UI.Menus.LobbyRoom
             _service.CurrentLobbyState.ServerConfirmedSettings.Unbind(OnConnectionAllowed);
 
             Settings.Dispose();
-        }
-
-        public void LeaveLobbyConfirmation()
-        {
-            _dialog.ShowConfirmation("leave-lobby", onYes: async () =>
-            {
-                _localization.TryGet("Menus", "menu.lobby.leaving", out var leaving);
-                _loading.Begin(leaving);
-                _navigation.OpenSection(MenuSectionType.None, instant: true);
-
-                ResultType result = await _service.LeaveLobbyAsync();
-                _loading.End();
-
-                if (result.IsSuccess)
-                {
-                    _navigation.OpenSection(MenuSectionType.Main);
-                    return;
-                }
-
-                _dialog.ShowErrorFromCode("error.lobby", result.ErrorCode);
-                _navigation.OpenSection(MenuSectionType.LobbyRoom, instant: true);
-            });
+            Teams.Dispose();
         }
     }
 }

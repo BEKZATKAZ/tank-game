@@ -1,31 +1,72 @@
+using System;
 using System.Collections.Generic;
 using Tanks.Client.Rendering;
+using Tanks.Core.Lobbies;
+using Tanks.Localization;
 using Tanks.UI.Gameplay.PlayerNames;
+using Tanks.UI.Menus.LobbyRoom;
 using Tanks.UI.TankModel;
 using Unity.Mathematics;
 using UnityEngine;
 
 namespace Tanks.UI.Menus.TankModel
 {
-    public sealed class MenuPlayerNamesViewModel : IViewModel
+    public sealed class MenuPlayerNamesViewModel : IViewModel, IDisposable
     {
         private const float NameHeight = 1.1f;
 
-        public MenuPlayerNamesViewModel(ITankModelService tankModels, ICameraMainService camera)
+        public MenuPlayerNamesViewModel(
+            ITankModelService tankModels,
+            ICameraMainService camera,
+            ILocalizationDatabase localization)
         {
             _tankModels = tankModels;
             _camera = camera;
+            _localization = localization;
+            _teamText = new LobbyTeamText(localization);
+            _localization.LocaleChanged += OnLocaleChanged;
         }
 
         public IReadOnlyList<PlayerNameEntry> Entries => _entries;
 
         private readonly ITankModelService _tankModels;
         private readonly ICameraMainService _camera;
+        private readonly ILocalizationDatabase _localization;
+        private readonly LobbyTeamText _teamText;
         private readonly List<PlayerNameEntry> _entries = new();
+        private List<string> _teamLabels;
 
         public int GetLevel(int index) => _tankModels.Models[index].Level;
 
         public bool IsReady(int index) => _tankModels.Models[index].IsReady;
+
+        public string GetTeamSubtitle(int index)
+        {
+            int? team = _tankModels.Models[index].LobbyTeam;
+            if (team.HasValue == false) return "";
+
+            if (_teamLabels == null)
+            {
+                _teamLabels = _teamText.Choices();
+
+                for (int i = 0; i < _teamLabels.Count; i++)
+                {
+                    _teamLabels[i] = $"({_teamLabels[i]})";
+                }
+            }
+
+            return _teamLabels[LobbyTeams.Normalize(team.Value)];
+        }
+
+        public bool IsLocalTeam(int index)
+        {
+            IReadOnlyList<TankModelEntry> models = _tankModels.Models;
+            return LobbyTeams.SameTeam(models[0].LobbyTeam ?? 0, models[index].LobbyTeam ?? 0);
+        }
+
+        public void Dispose() => _localization.LocaleChanged -= OnLocaleChanged;
+
+        private void OnLocaleChanged(string locale) => _teamLabels = null;
 
         public Vector2 GetTankScreenPosition(int index)
         {

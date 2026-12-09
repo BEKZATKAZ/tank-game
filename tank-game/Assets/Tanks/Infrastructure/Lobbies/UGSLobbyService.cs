@@ -17,7 +17,7 @@ using static Unity.Services.Lobbies.Models.PlayerDataObject;
 
 namespace Tanks.Infrastructure.Lobbies
 {
-    public sealed class UGSLobbyService : Core.Lobbies.ILobbyService, IDisposable
+    public sealed partial class UGSLobbyService : Core.Lobbies.ILobbyService, IDisposable
     {
         public UGSLobbyService(IAuthService auth, ISessionSettingsService settings, ILocalPlayerService player = null)
         {
@@ -130,34 +130,30 @@ namespace Tanks.Infrastructure.Lobbies
 
         private async Task<Lobby> RememberAsync(Task<Lobby> request)
         {
+            return Remember(await request);
+        }
+
+        private async Task<Lobby> RememberCurrentLobbyAsync(Task<Lobby> request)
+        {
+            int generation = _generation;
             Lobby lobby = await request;
 
+            if (_disposed || generation != _generation)
+            {
+                throw new OperationCanceledException();
+            }
+
+            return Remember(lobby);
+        }
+
+        private Lobby Remember(Lobby lobby)
+        {
             if (_lobby == null || _lobby.Id != lobby.Id || lobby.Version >= _lobby.Version)
             {
                 _lobby = lobby;
             }
 
             return _lobby;
-        }
-
-        public async Task<ResultType> SetReadyAsync(bool ready)
-        {
-            LobbyId lobbyId = CurrentLobbyState.Id.Value;
-            string userId = _auth.CurrentProfile.UserId.Value;
-            
-            if (lobbyId.Value == null || CurrentLobbyState.Status.Value != LobbyStatus.WaitingForPlayers)
-            {
-                return Result.Failure("failed-to-update");
-            }
-
-            return await UGSLobbyMapper.MapAsync(() => RememberAsync(Service.UpdatePlayerAsync(
-                lobbyId.Value, userId, new UpdatePlayerOptions
-                {
-                    Data = new Dictionary<string, PlayerDataObject>
-                    {
-                        ["ready"] = new(VisibilityOptions.Member, ready.ToString())
-                    }
-                })), CurrentLobbyState, errorCode: "failed-to-update");
         }
 
         public async Task<ResultType> SendMessageAsync(string message)
@@ -331,9 +327,16 @@ namespace Tanks.Infrastructure.Lobbies
                 return Task.FromResult(Result.Failure<LobbyState>("failed-to-update"));
             }
 
-            return UGSLobbyMapper.MapAsync(() => RememberAsync(Service.UpdateLobbyAsync(lobbyId.Value, new()
+            if (options.Settings.HasValue && options.Settings.Value.GameMode !=
+                CurrentLobbyState.GetGameMode(_settings.DefaultSettings))
+            {
+                options.ReadyRevision = Guid.NewGuid().ToString("N");
+            }
+
+            return UGSLobbyMapper.MapAsync(() => RememberCurrentLobbyAsync(Service.UpdateLobbyAsync(lobbyId.Value, new()
             {
                 Name = options.Name,
+                IsLocked = options.IsLocked,
                 Data = UGSLobbyMapper.MapDataToUpdate(options)
             })), CurrentLobbyState, errorCode: "failed-to-update");
         }

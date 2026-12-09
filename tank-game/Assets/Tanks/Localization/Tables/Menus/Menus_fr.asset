@@ -1246,6 +1246,38 @@ MonoBehaviour:
     m_Localized: Effacer
     m_Metadata:
       m_Items: []
+  - m_Id: 45000000000000410
+    m_Localized: Mode de jeu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000411
+    m_Localized: "Combat en \xE9quipe"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000412
+    m_Localized: "Combat \xE0 mort"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000413
+    m_Localized: "Choisir une \xE9quipe"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000414
+    m_Localized: "Sans \xE9quipe"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000415
+    m_Localized: "\xC9quipe {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000416
+    m_Localized: "Chaque joueur doit choisir une \xE9quipe."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000417
+    m_Localized: "Au moins deux \xE9quipes doivent avoir des joueurs."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

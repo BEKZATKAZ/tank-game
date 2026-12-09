@@ -170,5 +170,77 @@ namespace Tanks.Infrastructure.Tests.Lobbies
             Assert.That(_service.CurrentLobbyState.Settings.Value, Is.EqualTo(selected));
             Assert.That(member.Settings.Value, Is.EqualTo(selected));
         }
+
+        [Test]
+        public async Task ModeAndTeamChanges_InvalidateReadinessAndPreserveOtherPlayerData()
+        {
+            Unity.Services.Lobbies.ILobbyService ugs =
+                Substitute.For<Unity.Services.Lobbies.ILobbyService>();
+
+            typeof(UGSLobbyService).GetField("_service",
+                BindingFlags.Instance | BindingFlags.NonPublic).SetValue(_service, ugs);
+
+            ugs.UpdateLobbyAsync("lobby", Arg.Any<UpdateLobbyOptions>()).Returns(call =>
+            {
+                foreach (KeyValuePair<string, DataObject> entry in call.Arg<UpdateLobbyOptions>().Data)
+                {
+                    _lobby.Data[entry.Key] = entry.Value;
+                }
+
+                return Task.FromResult(_lobby);
+            });
+
+            ugs.UpdatePlayerAsync("lobby", "host", Arg.Any<UpdatePlayerOptions>()).Returns(call =>
+            {
+                foreach (KeyValuePair<string, PlayerDataObject> entry in call.Arg<UpdatePlayerOptions>().Data)
+                {
+                    _lobby.Players[0].Data[entry.Key] = entry.Value;
+                }
+
+                return Task.FromResult(_lobby);
+            });
+
+            foreach (Player player in _lobby.Players)
+            {
+                player.Data["ready"] = new(PlayerDataObject.VisibilityOptions.Member, "True");
+            }
+
+            _lobby.Data["settings"] = UGSLobbyMapper.MapDataToUpdate(new LobbyUpdateRequest
+            {
+                Settings = new SessionSettingsFromLobby { GameMode = GameModeType.Deathmatch }
+            })["settings"];
+
+            _lobby.Players[0].Data["team"] = new(PlayerDataObject.VisibilityOptions.Member, "1");
+            UGSLobbyMapper.MapLobby(_lobby, _service.CurrentLobbyState);
+
+            LobbyState state = _service.CurrentLobbyState;
+            Assert.That(state.AllPlayersReady, Is.True);
+            await _service.UpdateLobbyAsync(new LobbyUpdateRequest
+            {
+                Settings = new SessionSettingsFromLobby { GameMode = GameModeType.Teams }
+            });
+
+            Assert.That(state.IsPlayerReady(state.Players.Value["host"]), Is.False);
+            Assert.That(state.IsPlayerReady(state.Players.Value["guest"]), Is.False);
+            Assert.That(state.Players.Value["host"].TeamNumber, Is.EqualTo(1));
+
+            await _service.SetReadyAsync(true);
+            Assert.That(state.IsPlayerReady(state.Players.Value["host"]), Is.True);
+            await _service.SetTeamAsync(4);
+            Assert.That(state.Players.Value["host"].TeamNumber, Is.EqualTo(4));
+            Assert.That(state.IsPlayerReady(state.Players.Value["host"]), Is.False);
+
+            await _service.SetTeamAsync(-1);
+            ResultType ready = await _service.SetReadyAsync(true);
+            Assert.That(ready.IsSuccess, Is.False);
+            Assert.That(state.Players.Value["host"].TeamNumber, Is.Zero);
+
+            await _service.UpdateLobbyAsync(new LobbyUpdateRequest
+            {
+                Settings = new SessionSettingsFromLobby { GameMode = GameModeType.Deathmatch }
+            });
+
+            Assert.That(state.IsPlayerReady(state.Players.Value["guest"]), Is.False);
+        }
     }
 }

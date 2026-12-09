@@ -15,6 +15,7 @@ namespace Tanks.UI.Menus.LobbyRoom
         private Label _lobbyName;
         private Label _lobbyCode;
         private Label _status;
+        private LobbyTeamPicker _teamPicker;
 
         protected override VisualElement GetRootElement() => _root;
 
@@ -26,6 +27,7 @@ namespace Tanks.UI.Menus.LobbyRoom
             _lobbyName = _root.Q<Label>("LobbyName");
             _lobbyCode = _root.Q<Label>("LobbyCode");
             _status = _root.Q<Label>("LobbyStatus");
+            _teamPicker = new LobbyTeamPicker(_root.Q("TeamPicker"));
 
             Button leaveButton = _root.Q<Button>("LeaveButton");
             _readyButton = _root.Q<Button>("ReadyButton");
@@ -53,6 +55,7 @@ namespace Tanks.UI.Menus.LobbyRoom
         protected override void Bind(LobbyRoomViewModel viewModel)
         {
             GetComponent<LobbyChatView>().Show();
+            _teamPicker.Bind(viewModel.Teams);
 
             viewModel.Name.Bind(OnNameChanged);
             viewModel.Address.Bind(OnAddressChanged);
@@ -68,6 +71,7 @@ namespace Tanks.UI.Menus.LobbyRoom
         protected override void Unbind(LobbyRoomViewModel viewModel)
         {
             GetComponent<LobbyChatView>().Hide();
+            _teamPicker.Unbind(viewModel.Teams);
 
             viewModel.Name.Unbind(OnNameChanged);
             viewModel.Address.Unbind(OnAddressChanged);

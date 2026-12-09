@@ -25,6 +25,10 @@ namespace Tanks.Infrastructure.Lobbies
             {
                 return MapLobby(await task(), destination);
             }
+            catch (OperationCanceledException)
+            {
+                return Result.Failure<LobbyState>(errorCode);
+            }
             catch (LobbyServiceException ex)
             {
                 Debug.LogException(ex);
@@ -59,6 +63,24 @@ namespace Tanks.Infrastructure.Lobbies
 
         public static LobbyState MapLobby(Lobby from, LobbyState destination)
         {
+            // Readiness can start the match once both settings and players are current.
+            destination.IsApplyingSnapshot = true;
+
+            try
+            {
+                MapLobbyData(from, destination);
+            }
+            finally
+            {
+                destination.IsApplyingSnapshot = false;
+            }
+
+            destination.Players.Value = from.Players.ToDictionary(k => k.Id, v => MapPlayer(v));
+            return destination;
+        }
+
+        private static void MapLobbyData(Lobby from, LobbyState destination)
+        {
             destination.Id.Value = new LobbyId(from.Id);
             destination.Address.Value = new LobbyAddress(from.LobbyCode);
 
@@ -77,8 +99,6 @@ namespace Tanks.Infrastructure.Lobbies
             }
 
             destination.Refresh();
-            destination.Players.Value = from.Players.ToDictionary(k => k.Id, v => MapPlayer(v));
-            return destination;
         }
 
         public static LobbySearchState MapLobbySearch(Lobby from) => new LobbySearchState
@@ -121,6 +141,11 @@ namespace Tanks.Infrastructure.Lobbies
         public static Dictionary<string, DataObject> MapDataToUpdate(LobbyUpdateRequest options)
         {
             Dictionary<string, DataObject> result = new();
+
+            if (options.ReadyRevision != null)
+            {
+                result["ready-revision"] = new(VisibilityOptions.Member, options.ReadyRevision);
+            }
 
             if (options.JoinCode != null)
             {

@@ -8,6 +8,8 @@ namespace Tanks.Core.Lobbies.Payloads
         public string Name;
         public string JoinCode;
         public LobbyStatus? Status;
+        public bool? IsLocked;
+        public string ReadyRevision;
         public SessionSettingsFromLobby? Settings;
         public SessionSettings? ServerConfirmedSettings;
     }

@@ -79,10 +79,16 @@ namespace Tanks.UI.Menus.TankModel
             _models[tankIndex].IsReady = ready;
         }
 
+        public void SetLobbyTeam(int tankIndex, int? team)
+        {
+            _models[tankIndex].LobbyTeam = team;
+        }
+
         public void Return(int tankIndex)
         {
             ClearCosmeticPreview(tankIndex);
             SetReady(tankIndex, false);
+            SetLobbyTeam(tankIndex, null);
             Transform model = _tankModels[tankIndex];
 
             for (int i = 0; i < _animations.Count; i++)

@@ -16,6 +16,7 @@ namespace Tanks.UI.Menus.TankModel
         public int Level { get; internal set; }
         public EquippedCosmetics Equipped { get; internal set; }
         public bool IsReady { get; internal set; }
+        public int? LobbyTeam { get; internal set; }
         internal SpriteRenderer[] SpriteRenderers { get; }
     }
 }

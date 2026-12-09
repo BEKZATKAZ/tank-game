@@ -13,6 +13,7 @@ namespace Tanks.UI.TankModel
         void PreviewCosmetics(int tankIndex, EquippedCosmetics cosmetics);
         void ClearCosmeticPreview(int tankIndex);
         void SetReady(int tankIndex, bool ready);
+        void SetLobbyTeam(int tankIndex, int? team);
         void StartDrivingInPlace();
         void DriveByCurve(int tankIndex, int curveIndex, bool instant);
         void StopDrivingInPlace();

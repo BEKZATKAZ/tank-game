@@ -1235,6 +1235,38 @@ MonoBehaviour:
     m_Key: menu.settings.clear-row
     m_Metadata:
       m_Items: []
+  - m_Id: 45000000000000410
+    m_Key: menu.lobby.settings.game-mode
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000411
+    m_Key: menu.lobby.settings.game-mode.teams
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000412
+    m_Key: menu.lobby.settings.game-mode.deathmatch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000413
+    m_Key: menu.lobby.teams.choose
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000414
+    m_Key: menu.lobby.teams.no-team
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000415
+    m_Key: menu.lobby.teams.team-number
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000416
+    m_Key: menu.lobby.teams.unassigned
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000417
+    m_Key: menu.lobby.teams.two-teams
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

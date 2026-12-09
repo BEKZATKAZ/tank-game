@@ -1,4 +1,5 @@
 using Cysharp.Threading.Tasks;
+using System.Collections.Generic;
 using System.Threading;
 using Tanks.Core.Common.Processes;
 using Tanks.Core.Lobbies.Payloads;
@@ -39,7 +40,7 @@ namespace Tanks.Core.Lobbies.UseCases
 
             if (string.IsNullOrEmpty(lobbyId.Value) ||
                 lobby.HostId.Value != _auth.CurrentProfile.UserId.Value ||
-                lobby.Status.Value != LobbyStatus.WaitingForPlayers || lobby.AllPlayersReady == false)
+                lobby.Status.Value != LobbyStatus.WaitingForPlayers || CanStart(lobby) == false)
             {
                 return Result.Failure<string>("failed-to-update");
             }
@@ -48,7 +49,8 @@ namespace Tanks.Core.Lobbies.UseCases
 
             ResultType starting = await _lobbyService.UpdateLobbyAsync(new LobbyUpdateRequest
             {
-                Status = LobbyStatus.PreparingServer
+                Status = LobbyStatus.PreparingServer,
+                IsLocked = true
             });
 
             if (starting.IsSuccess == false)
@@ -57,7 +59,7 @@ namespace Tanks.Core.Lobbies.UseCases
             }
 
             if (lobby.Id.Value.Value != lobbyId.Value ||
-                lobby.HostId.Value != _auth.CurrentProfile.UserId.Value || lobby.AllPlayersReady == false)
+                lobby.HostId.Value != _auth.CurrentProfile.UserId.Value || CanStart(lobby) == false)
             {
                 return Result.Failure<string>("failed-to-update");
             }
@@ -67,15 +69,34 @@ namespace Tanks.Core.Lobbies.UseCases
                 : SessionSettingsMapper.FromDefaultToLobby(_settings.DefaultSettings);
 
             settings.PlayerCount = lobby.Players.Value.Count;
+            Dictionary<string, int> teams = null;
+
+            if (lobby.GetGameMode(_settings.DefaultSettings) == GameModeType.Teams)
+            {
+                teams = new Dictionary<string, int>(settings.PlayerCount);
+
+                foreach (KeyValuePair<string, LobbyPlayerState> player in lobby.Players.Value)
+                {
+                    teams.Add(player.Key, player.Value.TeamNumber);
+                }
+            }
+
             using CancellationTokenSource timeout = new CancellationTokenSource(15000);
 
             ResultType<ServerStandBy> standBy = await _client
                 .SendRequestAsync<PrepareServerRequest, ServerStandBy>(new PrepareServerRequest
                 {
-                    Settings = settings
+                    Settings = settings,
+                    TeamsByPlayerId = teams
                 }, timeout.Token);
 
             if (standBy.IsSuccess == false) return Result.Failure<string>(standBy.ErrorCode);
+            if (lobby.Id.Value.Value != lobbyId.Value ||
+                lobby.HostId.Value != _auth.CurrentProfile.UserId.Value)
+            {
+                return Result.Failure<string>("failed-to-update");
+            }
+
             string joinCode = standBy.Value.JoinCode;
 
             ResultType started = await _lobbyService.UpdateLobbyAsync(new LobbyUpdateRequest
@@ -93,5 +114,9 @@ namespace Tanks.Core.Lobbies.UseCases
 
             return Result.Failure<string>(started.ErrorCode);
         }
+
+        private bool CanStart(LobbyState lobby) => lobby.AllPlayersReady &&
+            (lobby.GetGameMode(_settings.DefaultSettings) != GameModeType.Teams ||
+                LobbyTeams.CanStart(lobby.Players.Value.Values));
     }
 }

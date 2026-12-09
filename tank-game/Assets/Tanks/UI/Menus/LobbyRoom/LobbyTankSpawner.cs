@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using Tanks.Core;
 using Tanks.Core.Players;
 using Tanks.Core.Lobbies;
+using Tanks.Core.Lobbies.Sessions;
 using Tanks.UI.TankModel;
 using UnityEngine;
 using VContainer;
@@ -14,6 +15,7 @@ namespace Tanks.UI.Menus.LobbyRoom
         [Inject] private readonly ILobbyService _lobbyService;
         [Inject] private readonly IAuthService _auth;
         [Inject] private readonly ILocalPlayerService _player;
+        [Inject] private readonly ISessionSettingsService _settings;
 
         private readonly Dictionary<string, int> _tankIndices = new();
         private readonly Stack<int> _availableIndices = new();
@@ -91,12 +93,19 @@ namespace Tanks.UI.Menus.LobbyRoom
                 _tankModelService.Return(index);
             }
 
+            LobbyState lobby = _lobbyService.CurrentLobbyState;
+            bool teams = lobby.GetGameMode(_settings?.DefaultSettings) == GameModeType.Teams;
+
             foreach (LobbyPlayerState player in players.Values)
             {
+                int? team = teams ? player.TeamNumber : null;
+                bool ready = team != 0 && lobby.IsPlayerReady(player);
+
                 if (player.UserId == _auth.CurrentProfile.UserId.Value)
                 {
                     OnDisplayNameChanged(player.DisplayName);
-                    _tankModelService.SetReady(0, player.IsReady);
+                    _tankModelService.SetReady(0, ready);
+                    _tankModelService.SetLobbyTeam(0, team);
                     continue;
                 }
 
@@ -110,7 +119,8 @@ namespace Tanks.UI.Menus.LobbyRoom
                 }
 
                 _tankModelService.SetPlayerData(index, player.DisplayData);
-                _tankModelService.SetReady(index, player.IsReady);
+                _tankModelService.SetReady(index, ready);
+                _tankModelService.SetLobbyTeam(index, team);
             }
         }
     }

@@ -1,6 +1,7 @@
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Threading;
 using Tanks.Core.Lobbies.Sessions;
 using Tanks.Core.Lobbies.Sessions.DTOs;
@@ -18,6 +19,14 @@ namespace Tanks.Core.Lobbies
 
         public readonly bool IsReady => Data != null &&
             Data.TryGetValue("ready", out string ready) && bool.TryParse(ready, out bool value) && value;
+
+        public readonly int TeamNumber => Data != null &&
+            Data.TryGetValue("team", out string team) &&
+            int.TryParse(team, NumberStyles.Integer, CultureInfo.InvariantCulture, out int number)
+                ? LobbyTeams.Normalize(number) : 0;
+
+        public readonly string ReadyRevision => Data != null &&
+            Data.TryGetValue("ready-revision", out string revision) ? revision : "";
 
         public readonly PlayerDisplayData DisplayData
         {
@@ -76,6 +85,22 @@ namespace Tanks.Core.Lobbies
         public BindableProperty<LobbyStatus> Status { get; } = new();
         public BindableProperty<SessionSettingsFromLobby> Settings { get; } = new();
         public BindableProperty<SessionSettings> ServerConfirmedSettings { get; } = new();
+        public bool IsApplyingSnapshot { get; set; }
+
+        public string ReadyRevision => LobbyData.TryGetValue("ready-revision", out string revision)
+            ? revision : "";
+
+        public GameModeType GetGameMode(ISessionDefaultSettingsConfig defaults)
+        {
+            GameModeType fallback = defaults?.GameMode.Default ?? GameModeType.Deathmatch;
+            if (LobbyData.ContainsKey("settings") == false) return fallback;
+
+            GameModeType mode = Settings.Value.GameMode;
+            return Enum.IsDefined(typeof(GameModeType), mode) ? mode : fallback;
+        }
+
+        public bool IsPlayerReady(LobbyPlayerState player) =>
+            player.IsReady && player.ReadyRevision == ReadyRevision;
 
         public bool AllPlayersReady
         {
@@ -84,7 +109,7 @@ namespace Tanks.Core.Lobbies
                 if (Players.Value is not { Count: > 0 }) return false;
                 foreach (LobbyPlayerState player in Players.Value.Values)
                 {
-                    if (player.IsReady == false) return false;
+                    if (IsPlayerReady(player) == false) return false;
                 }
 
                 return true;
@@ -111,13 +136,13 @@ namespace Tanks.Core.Lobbies
         {
             Id.Value = default;
             Address.Value = default;
+            LobbyData.Clear();
             Settings.Value = default;
             ServerConfirmedSettings.Value = default;
             Status.Value = default;
             HostId.Value = default;
             MaxPlayerCount.Value = default;
             Players.Value = new Dictionary<string, LobbyPlayerState>();
-            LobbyData.Clear();
         }
 
         private void TryDeserializeFromJson<T>(BindableProperty<T> destination, string json)

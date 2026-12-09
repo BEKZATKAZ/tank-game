@@ -52,6 +52,7 @@ namespace Tanks.Server.Bootstrap
                 ConnectedClientService>(Lifetime.Singleton);
 
             builder.Register<IHitSimulator, HitSimulator>(Lifetime.Singleton);
+            builder.Register<ServerLobbyTeams>(Lifetime.Singleton);
             builder.Register<ILagCompensationService, LagCompensationService>(Lifetime.Singleton);
             builder.Register<IDamageService, AuthoritativeDamageService>(Lifetime.Singleton);
             builder.Register<ICrateGenerator, CrateGenerator>(Lifetime.Singleton);

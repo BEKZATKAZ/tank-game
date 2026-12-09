@@ -26,6 +26,7 @@ namespace Tanks.Server.Bootstrap
         [Inject] private readonly IServerCommunicationService _server;
         [Inject] private readonly IAuthService _auth;
         [Inject] private readonly IResourceLoader _loader;
+        [Inject] private readonly ServerLobbyTeams _lobbyTeams;
 
         private IRelayService Relay => RelayService.Instance;
 
@@ -107,6 +108,11 @@ namespace Tanks.Server.Bootstrap
                     .FromLobby(request.Settings, _settings.DefaultSettings);
 
                 _settings.SetSettings(settings);
+
+                if (settings.GameMode == GameModeType.Teams && request.IsLocalhost == false)
+                {
+                    _lobbyTeams.SetTeams(request.TeamsByPlayerId, settings.DesiredPlayerCount);
+                }
 
                 string joinCode = request.IsLocalhost
                     ? SetupLocalhost()

@@ -15,18 +15,21 @@ namespace Tanks.Server.Bootstrap
             IClientConnectionValidator validator,
             IConnectedClientService clientService,
             ISessionSettingsService sessionSettings,
-            ITeamBehaviourService teamService)
+            ITeamBehaviourService teamService,
+            ServerLobbyTeams lobbyTeams)
         {
             _validator = validator;
             _clientService = clientService;
             _sessionSettings = sessionSettings;
             _teamService = teamService;
+            _lobbyTeams = lobbyTeams;
         }
 
         private readonly IClientConnectionValidator _validator;
         private readonly IConnectedClientService _clientService;
         private readonly ISessionSettingsService _sessionSettings;
         private readonly ITeamBehaviourService _teamService;
+        private readonly ServerLobbyTeams _lobbyTeams;
         private bool _allPlayersConnected;
 
         protected override void OnInitialize()
@@ -83,11 +86,18 @@ namespace Tanks.Server.Bootstrap
                 directSceneTest = result.Value.IsDirectSceneTest;
 #endif
 
+                if (_lobbyTeams.TryGetTeam(result.Value.PlayerId, out int team) == false)
+                {
+                    response.Reason = "invalid-player-id";
+                    response.Approved = false;
+                    return;
+                }
+
                 ClientData data = new ClientData(
                     result.Value.DisplayName,
                     result.Value.Equipped,
                     result.Value.PlayerId,
-                    teamIndex: Random.Range(1, 3),
+                    teamIndex: team,
                     directSceneTest);
 
                 _clientService.AddClient(request.ClientNetworkId, data);

@@ -1,5 +1,8 @@
 ﻿using System;
 
+using System.ComponentModel;
+using Newtonsoft.Json;
+
 namespace Tanks.Core.Lobbies.Sessions.DTOs
 {
     [Serializable]
@@ -8,6 +11,8 @@ namespace Tanks.Core.Lobbies.Sessions.DTOs
         public int PlayerCount;
         public int MaxScore;
         public int SelfDamagePercent;
+        [DefaultValue(GameModeType.Deathmatch)]
+        [JsonProperty(DefaultValueHandling = DefaultValueHandling.Populate)]
         public GameModeType GameMode;
 
         public PlayerStatSettingsFromLobby Stats;

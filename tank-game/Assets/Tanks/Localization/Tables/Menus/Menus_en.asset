@@ -1246,6 +1246,38 @@ MonoBehaviour:
     m_Localized: Clear
     m_Metadata:
       m_Items: []
+  - m_Id: 45000000000000410
+    m_Localized: Game mode
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000411
+    m_Localized: Team Deathmatch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000412
+    m_Localized: Deathmatch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000413
+    m_Localized: Choose team
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000414
+    m_Localized: No team
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000415
+    m_Localized: Team {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000416
+    m_Localized: Everyone must choose a team.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000417
+    m_Localized: At least two teams need players.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

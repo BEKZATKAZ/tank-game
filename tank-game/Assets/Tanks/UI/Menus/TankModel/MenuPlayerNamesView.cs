@@ -10,6 +10,7 @@ namespace Tanks.UI.Menus.TankModel
     {
         private readonly List<Label> _labels = new();
         private readonly List<Label> _levels = new();
+        private readonly List<Label> _teams = new();
         private readonly List<VisualElement> _nameRows = new();
         private readonly List<VisualElement> _readyChecks = new();
         private VisualElement _root;
@@ -26,6 +27,7 @@ namespace Tanks.UI.Menus.TankModel
             _root.Clear();
             _labels.Clear();
             _levels.Clear();
+            _teams.Clear();
             _nameRows.Clear();
             _readyChecks.Clear();
         }
@@ -43,6 +45,7 @@ namespace Tanks.UI.Menus.TankModel
                 _nameRows[^1].RemoveFromHierarchy();
                 _nameRows.RemoveAt(_nameRows.Count - 1);
                 _levels.RemoveAt(_levels.Count - 1);
+                _teams.RemoveAt(_teams.Count - 1);
                 _labels.RemoveAt(_labels.Count - 1);
                 _readyChecks[^1].RemoveFromHierarchy();
                 _readyChecks.RemoveAt(_readyChecks.Count - 1);
@@ -78,11 +81,18 @@ namespace Tanks.UI.Menus.TankModel
                     createdLevel.AddToClassList("menu-player-level");
                     VisualElement row = new() { pickingMode = PickingMode.Ignore };
                     row.AddToClassList("menu-player-name-row");
-                    row.Add(createdLevel);
-                    row.Add(created);
+                    VisualElement name = new() { pickingMode = PickingMode.Ignore };
+                    name.AddToClassList("menu-player-name-line");
+                    name.Add(createdLevel);
+                    name.Add(created);
+                    Label team = new Label { pickingMode = PickingMode.Ignore };
+                    team.AddToClassList("menu-player-team");
+                    row.Add(name);
+                    row.Add(team);
                     _root.Add(row);
                     _nameRows.Add(row);
                     _levels.Add(createdLevel);
+                    _teams.Add(team);
                     _labels.Add(created);
                     _readyChecks.Add(check);
                 }
@@ -99,6 +109,11 @@ namespace Tanks.UI.Menus.TankModel
                 if (nameRow.style.display.value != display) nameRow.style.display = display;
                 if (entry.IsVisible == false) continue;
                 if (label.text != entry.DisplayName) label.text = entry.DisplayName;
+                label.EnableInClassList("menu-player-name--local-team", ViewModel.IsLocalTeam(i));
+                Label teamLabel = _teams[i];
+                string subtitle = ViewModel.GetTeamSubtitle(i);
+                if (teamLabel.text != subtitle) teamLabel.text = subtitle;
+                teamLabel.style.display = subtitle.Length == 0 ? DisplayStyle.None : DisplayStyle.Flex;
 
                 Vector2 local = ToLocalPosition(entry.ScreenPosition);
                 nameRow.style.left = local.x;

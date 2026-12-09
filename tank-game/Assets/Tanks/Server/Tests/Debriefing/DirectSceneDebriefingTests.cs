@@ -35,7 +35,7 @@ namespace Tanks.Server.Tests.Debriefing
             teams.GetAllTeams().Returns(new[] { team });
 
             PlayerConnector connector = new(new ClientConnectionValidator(),
-                clients, settings, teams);
+                clients, settings, teams, new ServerLobbyTeams());
 
             for (ulong id = 1; id <= 2; id++)
             {
