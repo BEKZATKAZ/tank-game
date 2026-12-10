@@ -13,7 +13,7 @@ namespace Tanks.UI.Menus.Settings.Appliers
 
             _settings.Bind(PlayerSetting.MasterVolume, ApplyMasterVolume);
             _settings.Bind(PlayerSetting.MusicVolume, ApplyMusicVolume);
-            _settings.Bind(PlayerSetting.SFXVolume, ApplySPXVolume);
+            _settings.Bind(PlayerSetting.SFXVolume, ApplySFXVolume);
             _settings.Bind(PlayerSetting.UIVolume, ApplyUIVolume);
         }
 
@@ -24,25 +24,25 @@ namespace Tanks.UI.Menus.Settings.Appliers
         {
             _settings.Unbind(PlayerSetting.MasterVolume, ApplyMasterVolume);
             _settings.Unbind(PlayerSetting.MusicVolume, ApplyMusicVolume);
-            _settings.Unbind(PlayerSetting.SFXVolume, ApplySPXVolume);
+            _settings.Unbind(PlayerSetting.SFXVolume, ApplySFXVolume);
             _settings.Unbind(PlayerSetting.UIVolume, ApplyUIVolume);
         }
 
         private void ApplyMasterVolume(int volume)
         {
-            _mixer.SetMasterVolume(volume * 0.01f);
+            // -40% otherwise it's too loud
+            _mixer.SetMasterVolume(volume * 0.6f * 0.01f);
         }
 
         private void ApplyMusicVolume(int volume)
         {
-            // -60% otherwise it's too loud
-            _mixer.SetMusicVolume(volume * 0.4f * 0.01f);
+            // -70% otherwise it's too loud
+            _mixer.SetMusicVolume(volume * 0.3f * 0.01f);
         }
 
-        private void ApplySPXVolume(int volume)
+        private void ApplySFXVolume(int volume)
         {
-            // -10%
-            _mixer.SetSFXVolume(volume * 0.9f * 0.01f);
+            _mixer.SetSFXVolume(volume * 0.01f);
         }
 
         private void ApplyUIVolume(int volume)
