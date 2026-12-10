@@ -1278,6 +1278,70 @@ MonoBehaviour:
     m_Localized: At least two teams need players.
     m_Metadata:
       m_Items: []
+  - m_Id: 45000000000000418
+    m_Localized: Match
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000419
+    m_Localized: Tank Movement
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000420
+    m_Localized: Arena
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000421
+    m_Localized: Danger Zone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000422
+    m_Localized: Minimap
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000423
+    m_Localized: Projectiles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000424
+    m_Localized: None
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000425
+    m_Localized: Allies
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000426
+    m_Localized: All
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000427
+    m_Localized: Items
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000428
+    m_Localized: None
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000429
+    m_Localized: All
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000430
+    m_Localized: Enemies
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000431
+    m_Localized: None
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000432
+    m_Localized: When making noise
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000433
+    m_Localized: All
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

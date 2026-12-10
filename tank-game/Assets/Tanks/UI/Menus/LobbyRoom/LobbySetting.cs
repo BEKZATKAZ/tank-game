@@ -12,6 +12,9 @@ namespace Tanks.UI.Menus.LobbyRoom
         ItemSpawnRate,
         DangerZoneDelay,
         DangerZoneDuration,
-        DangerZoneDamage
+        DangerZoneDamage,
+        MinimapProjectiles,
+        MinimapItems,
+        MinimapEnemies
     }
 }

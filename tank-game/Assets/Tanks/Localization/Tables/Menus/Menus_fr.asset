@@ -1278,6 +1278,70 @@ MonoBehaviour:
     m_Localized: "Au moins deux \xE9quipes doivent avoir des joueurs."
     m_Metadata:
       m_Items: []
+  - m_Id: 45000000000000418
+    m_Localized: Partie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000419
+    m_Localized: Déplacement du char
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000420
+    m_Localized: Arène
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000421
+    m_Localized: Zone dangereuse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000422
+    m_Localized: Minicarte
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000423
+    m_Localized: Projectiles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000424
+    m_Localized: Aucun
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000425
+    m_Localized: Alliés
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000426
+    m_Localized: Tous
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000427
+    m_Localized: Objets
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000428
+    m_Localized: Aucun
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000429
+    m_Localized: Tous
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000430
+    m_Localized: Ennemis
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000431
+    m_Localized: Aucun
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000432
+    m_Localized: Lors des tirs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000433
+    m_Localized: Tous
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

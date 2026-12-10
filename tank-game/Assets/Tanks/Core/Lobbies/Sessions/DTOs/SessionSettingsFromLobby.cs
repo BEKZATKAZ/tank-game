@@ -1,5 +1,4 @@
 ﻿using System;
-
 using System.ComponentModel;
 using Newtonsoft.Json;
 
@@ -11,6 +10,7 @@ namespace Tanks.Core.Lobbies.Sessions.DTOs
         public int PlayerCount;
         public int MaxScore;
         public int SelfDamagePercent;
+
         [DefaultValue(GameModeType.Deathmatch)]
         [JsonProperty(DefaultValueHandling = DefaultValueHandling.Populate)]
         public GameModeType GameMode;
@@ -19,5 +19,8 @@ namespace Tanks.Core.Lobbies.Sessions.DTOs
         public MapGenerationSettingsFromLobby MapGeneration;
         public ItemSpawnSettingsFromLobby ItemSpawn;
         public DangerZoneSettingsFromLobby DangerZone;
+
+        [JsonProperty]
+        public MinimapSettingsFromLobby? Minimap { get; set; }
     }
 }

@@ -14,12 +14,33 @@ namespace Tanks.Core.Lobbies.Sessions
         MapGenerationSettings MapGeneration { get; }
         ItemSpawnSettings ItemSpawn { get; }
         DangerZoneSettings DangerZone { get; }
+        MinimapSettings Minimap { get; }
     }
 
     public enum GameModeType
     {
         Teams,
         Deathmatch
+    }
+
+    public enum MinimapProjectileVisibility
+    {
+        None,
+        Allies,
+        All
+    }
+
+    public enum MinimapItemVisibility
+    {
+        None,
+        All
+    }
+
+    public enum MinimapEnemyVisibility
+    {
+        None,
+        WhenMakingNoise,
+        All
     }
 
     [Serializable]
@@ -53,6 +74,14 @@ namespace Tanks.Core.Lobbies.Sessions
     }
 
     [Serializable]
+    public struct MinimapSettings
+    {
+        public MinimapProjectileVisibility ProjectileVisibility;
+        public MinimapItemVisibility ItemVisibility;
+        public MinimapEnemyVisibility EnemyVisibility;
+    }
+
+    [Serializable]
     public struct SessionSettings : ISessionSettings
     {
         public int DesiredPlayerCount { get; set; }
@@ -64,5 +93,6 @@ namespace Tanks.Core.Lobbies.Sessions
         public MapGenerationSettings MapGeneration { get; set; }
         public ItemSpawnSettings ItemSpawn { get; set; }
         public DangerZoneSettings DangerZone { get; set; }
+        public MinimapSettings Minimap { get; set; }
     }
 }

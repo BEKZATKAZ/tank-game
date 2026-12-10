@@ -40,7 +40,10 @@ namespace Tanks.UI.Menus.LobbyRoom
         private void Refresh()
         {
             SessionSettingsFromLobby settings = CurrentSettings;
-            Settings.Value = new[]
+            MinimapSettingsFromLobby minimap =
+                SessionSettingsMapper.NormalizeLobbyMinimap(settings.Minimap, _defaults);
+
+            LobbySettingOption[] options =
             {
                 EnumOption(LobbySetting.GameMode, "game-mode", GameMode),
                 Numeric(LobbySetting.MaxScore, "max-score", _defaults.MaxScoreToReach, settings.MaxScore),
@@ -58,9 +61,53 @@ namespace Tanks.UI.Menus.LobbyRoom
                 Numeric(LobbySetting.DangerZoneDuration, "danger-zone-duration",
                     _defaults.DangerZone.DurationSeconds, settings.DangerZone.DurationSeconds),
                 Numeric(LobbySetting.DangerZoneDamage, "danger-zone-damage",
-                    _defaults.DangerZone.DamagePerSecond, settings.DangerZone.DamagePerSecond)
+                    _defaults.DangerZone.DamagePerSecond, settings.DangerZone.DamagePerSecond),
+                EnumOption(LobbySetting.MinimapProjectiles, "minimap-projectiles",
+                    minimap.ProjectileVisibility),
+                EnumOption(LobbySetting.MinimapItems, "minimap-items", minimap.ItemVisibility),
+                EnumOption(LobbySetting.MinimapEnemies, "minimap-enemies", minimap.EnemyVisibility)
             };
+
+            foreach (LobbySettingOption option in options)
+            {
+                string section = option.Type switch
+                {
+                    LobbySetting.GameMode => "match",
+                    LobbySetting.ForwardMovementSpeed => "tank-movement",
+                    LobbySetting.MapSize => "arena",
+                    LobbySetting.DangerZoneDelay => "danger-zone",
+                    LobbySetting.MinimapProjectiles => "minimap",
+                    _ => null
+                };
+
+                if (section != null)
+                    option.SectionHeading = Localize("menu.lobby.settings.section." + section);
+            }
+
+            Settings.Value = options;
             RefreshPermissions();
+        }
+
+        private MinimapSettingsFromLobby SetMinimapValue(
+            MinimapSettingsFromLobby? current, LobbySetting type, int index)
+        {
+            MinimapSettingsFromLobby settings =
+                SessionSettingsMapper.NormalizeLobbyMinimap(current, _defaults);
+
+            switch (type)
+            {
+                case LobbySetting.MinimapProjectiles:
+                    settings.ProjectileVisibility = (MinimapProjectileVisibility)index;
+                    break;
+                case LobbySetting.MinimapItems:
+                    settings.ItemVisibility = (MinimapItemVisibility)index;
+                    break;
+                case LobbySetting.MinimapEnemies:
+                    settings.EnemyVisibility = (MinimapEnemyVisibility)index;
+                    break;
+            }
+
+            return settings;
         }
     }
 }

@@ -164,9 +164,9 @@ namespace Tanks.UI.Gameplay.Minimap
             Vector2 size = _markers.contentRect.size;
             Painter2D painter = context.painter2D;
 
-            foreach (var (position, _, isLocal) in ViewModel.Tanks)
+            foreach (var (position, _, affiliation) in ViewModel.Tanks)
             {
-                if (isLocal == false) continue;
+                if (affiliation != MinimapAffiliation.Local) continue;
 
                 _groundCircle.Draw(context, _map.Walls, size, Vector2.Scale(position, size));
                 break;
@@ -184,28 +184,35 @@ namespace Tanks.UI.Gameplay.Minimap
 
             foreach (var (position, affiliation) in ViewModel.Projectiles)
             {
-                Color color = affiliation switch
-                {
-                    MinimapAffiliation.Local => Color.white,
-                    MinimapAffiliation.Teammate => _teamColor,
-                    MinimapAffiliation.Enemy => _enemyColor,
-                    _ => Color.gray
-                };
-
+                Color color = GetMarkerColor(affiliation);
                 FillDot(painter, Vector2.Scale(position, size), 1.5f, color);
             }
 
-            foreach (var (position, aim, isLocal) in ViewModel.Tanks)
+            foreach (var (position, aim, affiliation) in ViewModel.Tanks)
             {
-                DrawTank(painter, Vector2.Scale(position, size), aim, isLocal);
+                DrawTank(painter, Vector2.Scale(position, size), aim, affiliation);
             }
         }
 
-        private static void DrawTank(
-            Painter2D painter, Vector2 position, Vector2 aim, bool isLocal)
+        private static Color GetMarkerColor(MinimapAffiliation affiliation)
         {
-            float radius = isLocal ? 7 : 5.5f;
-            Color color = isLocal ? Color.white : _teamColor;
+            return affiliation switch
+            {
+                MinimapAffiliation.Local => Color.white,
+                MinimapAffiliation.Teammate => _teamColor,
+                MinimapAffiliation.Enemy => _enemyColor,
+                _ => Color.gray
+            };
+        }
+
+        private static void DrawTank(
+            Painter2D painter,
+            Vector2 position,
+            Vector2 aim,
+            MinimapAffiliation affiliation)
+        {
+            float radius = affiliation == MinimapAffiliation.Local ? 7 : 5.5f;
+            Color color = GetMarkerColor(affiliation);
 
             if (aim != Vector2.zero)
             {

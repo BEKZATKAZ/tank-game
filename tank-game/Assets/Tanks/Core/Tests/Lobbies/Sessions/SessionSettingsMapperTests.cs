@@ -17,6 +17,39 @@ namespace Tanks.Core.Tests.Lobbies.Sessions
         }
 
         [Test]
+        public void LegacyLobbyUsesSameMinimapDefaultsAsNewLobby()
+        {
+            SessionSettingsFromLobby newLobby =
+                SessionSettingsMapper.FromDefaultToLobby(_config);
+
+            MinimapSettingsFromLobby defaults = newLobby.Minimap.Value;
+            newLobby.Minimap = null;
+            MinimapSettings actual = SessionSettingsMapper.FromLobby(newLobby, _config).Minimap;
+
+            Assert.AreEqual(defaults.ProjectileVisibility, actual.ProjectileVisibility);
+            Assert.AreEqual(defaults.ItemVisibility, actual.ItemVisibility);
+            Assert.AreEqual(defaults.EnemyVisibility, actual.EnemyVisibility);
+        }
+
+        [Test]
+        public void FromLobbyPreservesExplicitMinimapSelections()
+        {
+            SessionSettingsFromLobby lobby = CreateLobby();
+            lobby.Minimap = new MinimapSettingsFromLobby
+            {
+                ProjectileVisibility = MinimapProjectileVisibility.Allies,
+                ItemVisibility = MinimapItemVisibility.None,
+                EnemyVisibility = MinimapEnemyVisibility.All
+            };
+
+            MinimapSettings actual = SessionSettingsMapper.FromLobby(lobby, _config).Minimap;
+
+            Assert.AreEqual(MinimapProjectileVisibility.Allies, actual.ProjectileVisibility);
+            Assert.AreEqual(MinimapItemVisibility.None, actual.ItemVisibility);
+            Assert.AreEqual(MinimapEnemyVisibility.All, actual.EnemyVisibility);
+        }
+
+        [Test]
         public void FromLobby_MapsValues()
         {
             var lobby = CreateLobby();

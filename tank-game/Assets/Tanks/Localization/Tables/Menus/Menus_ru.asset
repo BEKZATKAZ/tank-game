@@ -1278,6 +1278,70 @@ MonoBehaviour:
     m_Localized: "\u0418\u0433\u0440\u043E\u043A\u0438 \u0434\u043E\u043B\u0436\u043D\u044B \u0431\u044B\u0442\u044C \u0445\u043E\u0442\u044F \u0431\u044B \u0432 \u0434\u0432\u0443\u0445 \u043A\u043E\u043C\u0430\u043D\u0434\u0430\u0445."
     m_Metadata:
       m_Items: []
+  - m_Id: 45000000000000418
+    m_Localized: Матч
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000419
+    m_Localized: Движение танка
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000420
+    m_Localized: Арена
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000421
+    m_Localized: Опасная зона
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000422
+    m_Localized: Мини-карта
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000423
+    m_Localized: Снаряды
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000424
+    m_Localized: Нет
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000425
+    m_Localized: Союзники
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000426
+    m_Localized: Все
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000427
+    m_Localized: Предметы
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000428
+    m_Localized: Нет
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000429
+    m_Localized: Все
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000430
+    m_Localized: Противники
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000431
+    m_Localized: Нет
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000432
+    m_Localized: При стрельбе
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000433
+    m_Localized: Все
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

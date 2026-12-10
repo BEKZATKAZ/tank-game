@@ -37,6 +37,9 @@ namespace Tanks.UI.Tests.Gameplay
         private MessageBus _bus;
         private CurrentTilemapService _tilemap;
         private Team _localTeam;
+        private ISessionSettingsService _settings;
+        private IPickupSpawnBehaviour _pickupSpawner;
+        private IClientItemDatabase _itemDatabase;
         private MinimapViewModel _viewModel;
 
         [SetUp]
@@ -61,23 +64,24 @@ namespace Tanks.UI.Tests.Gameplay
             ISpectatorTargetProvider players =
                 Substitute.For<ISpectatorTargetProvider>();
             ITeamBehaviourService teams = Substitute.For<ITeamBehaviourService>();
-            ISessionSettingsService settings =
+            _settings =
                 Substitute.For<ISessionSettingsService>();
             IProjectilePoolService pool = Substitute.For<IProjectilePoolService>();
-            IPickupSpawnBehaviour pickups = Substitute.For<IPickupSpawnBehaviour>();
-            IClientItemDatabase itemDatabase = Substitute.For<IClientItemDatabase>();
+            _pickupSpawner = Substitute.For<IPickupSpawnBehaviour>();
+            _itemDatabase = Substitute.For<IClientItemDatabase>();
             _localTeam = new Team(_firstTeam);
 
             players.GetTargets().Returns(_roster);
             teams.GetAllTeams().Returns(new[] { _localTeam });
             pool.GetActiveProjectiles().Returns(_activeProjectiles);
-            pickups.GetActivePickups().Returns(System.Array.Empty<IPickupBehaviour>());
+            _settings.GetSettings().Returns((ISessionSettings)null);
+            _pickupSpawner.GetActivePickups().Returns(System.Array.Empty<IPickupBehaviour>());
 
             _bus = new MessageBus();
             _tilemap = new CurrentTilemapService(_bus);
             _viewModel = new MinimapViewModel(
-                _bus, _tilemap, players, teams, settings, pool, pickups,
-                itemDatabase, Substitute.For<ICurrentDangerZoneService>());
+                _bus, _tilemap, players, teams, _settings, pool, _pickupSpawner,
+                _itemDatabase, Substitute.For<ICurrentDangerZoneService>());
 
             _tilemap.Subscribe();
             _bus.Publish(_map, null);
@@ -108,14 +112,16 @@ namespace Tanks.UI.Tests.Gameplay
 
             Assert.AreEqual(new Rect(0, 0.75f, 0.125f, 0.25f), wall);
             Assert.AreEqual(1, _viewModel.Tanks.Count);
-            Assert.AreEqual((new Vector2(0.25f, 0.25f), new Vector2(0, -1), true),
+            Assert.AreEqual((new Vector2(0.25f, 0.25f), new Vector2(0, -1),
+                    MinimapAffiliation.Local),
                 _viewModel.Tanks[0]);
             Assert.IsEmpty(_viewModel.Pulses);
 
             teammate.Transform.WorldPosition = new float2(6, 1);
             _viewModel.Tick(0);
 
-            Assert.AreEqual((new Vector2(0.75f, 0.75f), new Vector2(0, -1), false),
+            Assert.AreEqual((new Vector2(0.75f, 0.75f), new Vector2(0, -1),
+                    MinimapAffiliation.Teammate),
                 _viewModel.Tanks[0]);
         }
 
@@ -142,7 +148,7 @@ namespace Tanks.UI.Tests.Gameplay
             _viewModel.Tick(0);
 
             Assert.AreEqual(1, _viewModel.Tanks.Count);
-            Assert.IsFalse(_viewModel.Tanks[0].IsLocal);
+            Assert.AreEqual(MinimapAffiliation.Teammate, _viewModel.Tanks[0].Affiliation);
             Assert.AreEqual(new Vector2(0.25f, 0.5f), _viewModel.Tanks[0].Position);
             Assert.AreEqual(1, _viewModel.Pulses.Count);
         }

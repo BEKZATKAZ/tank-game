@@ -6,6 +6,7 @@ namespace Tanks.UI.Menus.LobbyRoom
     {
         public LobbySetting Type;
         public string Label;
+        public string SectionHeading;
         public List<string> Choices;
         public int SelectedIndex;
     }

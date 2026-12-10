@@ -54,3 +54,7 @@ MonoBehaviour:
     DamagePerSecond:
       Values: 050000000a000000140000001e000000280000003200000064000000i
       Default: 10
+  _minimap:
+    _projectileVisibility: 2
+    _itemVisibility: 1
+    _enemyVisibility: 1

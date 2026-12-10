@@ -124,6 +124,11 @@ namespace Tanks.UI.Menus.LobbyRoom
                     case LobbySetting.DangerZoneDamage:
                         settings.DangerZone.DamagePerSecond = _defaults.DangerZone.DamagePerSecond.Values[index];
                         break;
+                    case LobbySetting.MinimapProjectiles:
+                    case LobbySetting.MinimapItems:
+                    case LobbySetting.MinimapEnemies:
+                        settings.Minimap = SetMinimapValue(settings.Minimap, type, index);
+                        break;
                 }
 
                 ResultType<LobbyState> result = await _service.UpdateLobbyAsync(new LobbyUpdateRequest

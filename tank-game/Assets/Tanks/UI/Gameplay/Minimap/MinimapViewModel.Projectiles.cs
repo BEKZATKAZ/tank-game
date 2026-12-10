@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Tanks.Core.Lobbies.Sessions;
 using Tanks.Shared.Adapters;
 using Tanks.Shared.Entities;
 using Tanks.Shared.Teams;
@@ -16,7 +17,10 @@ namespace Tanks.UI.Gameplay.Minimap
         private readonly List<(Vector2, MinimapAffiliation)> _projectiles =
             new List<(Vector2, MinimapAffiliation)>();
 
-        private void UpdateProjectiles(TeamId? localTeam, bool freeForAll)
+        private void UpdateProjectiles(
+            TeamId? localTeam,
+            bool freeForAll,
+            MinimapProjectileVisibility visibility)
         {
             foreach (IProjectileBehaviour projectile in
                 _projectilePool.GetActiveProjectiles())
@@ -33,6 +37,13 @@ namespace Tanks.UI.Gameplay.Minimap
                 IEntityBehaviour shooter = projectile.Owner?.Entity;
                 MinimapAffiliation affiliation =
                     GetProjectileAffiliation(shooter, localTeam, freeForAll);
+
+                if (visibility == MinimapProjectileVisibility.Allies &&
+                    affiliation != MinimapAffiliation.Local &&
+                    affiliation != MinimapAffiliation.Teammate)
+                {
+                    continue;
+                }
 
                 _projectiles.Add((position, affiliation));
             }

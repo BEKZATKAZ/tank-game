@@ -10,6 +10,8 @@ namespace Tanks.UI.Menus.LobbyRoom
     public sealed class LobbyRoomView : ViewBase<LobbyRoomViewModel>
     {
         private readonly Dictionary<LobbySetting, LobbySettingSelector> _settings = new();
+        private readonly Dictionary<LobbySetting, Label> _headings = new();
+        private ScrollView _settingsScroll;
         private VisualElement _root;
         private Button _readyButton;
         private Label _lobbyName;
@@ -35,8 +37,8 @@ namespace Tanks.UI.Menus.LobbyRoom
             leaveButton.clicked += () => ViewModel.LeaveLobbyConfirmation();
             _readyButton.clicked += () => ViewModel.ToggleReadyAsync().Forget();
 
-            ScrollView settings = _root.Q<ScrollView>("LobbySettings");
-            settings.horizontalScrollerVisibility = ScrollerVisibility.Hidden;
+            _settingsScroll = _root.Q<ScrollView>("LobbySettings");
+            _settingsScroll.horizontalScrollerVisibility = ScrollerVisibility.Hidden;
 
             foreach (LobbySetting type in System.Enum.GetValues(typeof(LobbySetting)))
             {
@@ -47,7 +49,7 @@ namespace Tanks.UI.Menus.LobbyRoom
                     ViewModel?.Settings.SetValueAsync(type, index).Forget();
                 };
 
-                settings.Add(selector);
+                _settingsScroll.Add(selector);
                 _settings.Add(type, selector);
             }
         }
@@ -90,7 +92,29 @@ namespace Tanks.UI.Menus.LobbyRoom
 
         private void OnSettingsChanged(IReadOnlyList<LobbySettingOption> settings)
         {
-            foreach (LobbySettingOption option in settings) _settings[option.Type].SetOption(option);
+            foreach (LobbySettingOption option in settings)
+            {
+                LobbySettingSelector selector = _settings[option.Type];
+
+                if (option.SectionHeading != null) SetHeading(option, selector);
+
+                selector.SetOption(option);
+            }
+        }
+
+        private void SetHeading(LobbySettingOption option, LobbySettingSelector selector)
+        {
+            if (_headings.TryGetValue(option.Type, out Label heading) == false)
+            {
+                heading = new Label { pickingMode = PickingMode.Ignore };
+                VisualElement content = _settingsScroll.contentContainer;
+
+                heading.AddToClassList("lobby-room__settings-heading");
+                content.Insert(content.IndexOf(selector), heading);
+                _headings.Add(option.Type, heading);
+            }
+
+            heading.text = option.SectionHeading;
         }
 
         private void OnCanEditChanged(bool canEdit)

@@ -3,7 +3,6 @@ using System.Linq;
 using Unity.Mathematics;
 using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
-using static UnityEditorInternal.ReorderableList;
 
 namespace Tanks.Core.Lobbies.Sessions
 {
@@ -117,6 +116,18 @@ namespace Tanks.Core.Lobbies.Sessions
         public PossibleIntegers DamagePerSecond = new(5, 10, 20, 50, 100) { Default = 10 };
     }
 
+    [Serializable]
+    public class DefaultMinimap
+    {
+        [SerializeField] private MinimapProjectileVisibility _projectileVisibility = MinimapProjectileVisibility.All;
+        [SerializeField] private MinimapItemVisibility _itemVisibility = MinimapItemVisibility.All;
+        [SerializeField] private MinimapEnemyVisibility _enemyVisibility = MinimapEnemyVisibility.WhenMakingNoise;
+
+        public PossibleEnum<MinimapProjectileVisibility> ProjectileVisibility => new() { Default = _projectileVisibility };
+        public PossibleEnum<MinimapItemVisibility> ItemVisibility => new() { Default = _itemVisibility };
+        public PossibleEnum<MinimapEnemyVisibility> EnemyVisibility => new() { Default = _enemyVisibility };
+    }
+
     [CreateAssetMenu(fileName = "SessionConfig", menuName = "Scriptable Objects/Session")]
     public sealed class SessionDefaultSettingsConfig :
         ScriptableObject, ISessionDefaultSettingsConfig
@@ -130,6 +141,7 @@ namespace Tanks.Core.Lobbies.Sessions
         [SerializeField] private DefaultMapGeneration _mapGeneration;
         [SerializeField] private DefaultItemSpawn _itemSpawn;
         [SerializeField] private DefaultDangerZone _dangerZone;
+        [SerializeField] private DefaultMinimap _minimap;
 
         public PossibleIntegers DesiredPlayerCount => _desiredPlayerCount;
         public PossibleIntegers MaxScoreToReach => _maxScoreToReach;
@@ -140,5 +152,6 @@ namespace Tanks.Core.Lobbies.Sessions
         public DefaultMapGeneration MapGeneration => _mapGeneration;
         public DefaultItemSpawn ItemSpawn => _itemSpawn;
         public DefaultDangerZone DangerZone => _dangerZone;
+        public DefaultMinimap Minimap => _minimap;
     }
 }

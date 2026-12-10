@@ -1267,6 +1267,70 @@ MonoBehaviour:
     m_Key: menu.lobby.teams.two-teams
     m_Metadata:
       m_Items: []
+  - m_Id: 45000000000000418
+    m_Key: menu.lobby.settings.section.match
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000419
+    m_Key: menu.lobby.settings.section.tank-movement
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000420
+    m_Key: menu.lobby.settings.section.arena
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000421
+    m_Key: menu.lobby.settings.section.danger-zone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000422
+    m_Key: menu.lobby.settings.section.minimap
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000423
+    m_Key: menu.lobby.settings.minimap-projectiles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000424
+    m_Key: menu.lobby.settings.minimap-projectiles.none
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000425
+    m_Key: menu.lobby.settings.minimap-projectiles.allies
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000426
+    m_Key: menu.lobby.settings.minimap-projectiles.all
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000427
+    m_Key: menu.lobby.settings.minimap-items
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000428
+    m_Key: menu.lobby.settings.minimap-items.none
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000429
+    m_Key: menu.lobby.settings.minimap-items.all
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000430
+    m_Key: menu.lobby.settings.minimap-enemies
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000431
+    m_Key: menu.lobby.settings.minimap-enemies.none
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000432
+    m_Key: menu.lobby.settings.minimap-enemies.whenmakingnoise
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000433
+    m_Key: menu.lobby.settings.minimap-enemies.all
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

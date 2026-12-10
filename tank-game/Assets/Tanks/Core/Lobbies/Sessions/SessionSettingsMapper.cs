@@ -65,7 +65,9 @@ namespace Tanks.Core.Lobbies.Sessions
 
                     DamagePerSecond = (uint)dangerZone.DamagePerSecond
                         .CorrectValue(from.DangerZone.DamagePerSecond)
-                }
+                },
+
+                Minimap = ResolveMinimap(from.Minimap, defaultConfig)
             };
         }
 
@@ -106,7 +108,42 @@ namespace Tanks.Core.Lobbies.Sessions
                     StartDelaySeconds = dangerZone.StartDelaySeconds.Default,
                     DurationSeconds = dangerZone.DurationSeconds.Default,
                     DamagePerSecond = dangerZone.DamagePerSecond.Default
-                }
+                },
+
+                Minimap = NormalizeLobbyMinimap(null, defaultConfig)
+            };
+        }
+        public static MinimapSettings ResolveMinimap(
+            MinimapSettingsFromLobby? settings,
+            ISessionDefaultSettingsConfig defaults)
+        {
+            MinimapSettingsFromLobby normalized =
+                NormalizeLobbyMinimap(settings, defaults);
+
+            return new MinimapSettings
+            {
+                ProjectileVisibility = normalized.ProjectileVisibility,
+                ItemVisibility = normalized.ItemVisibility,
+                EnemyVisibility = normalized.EnemyVisibility
+            };
+        }
+
+        public static MinimapSettingsFromLobby NormalizeLobbyMinimap(
+            MinimapSettingsFromLobby? settings,
+            ISessionDefaultSettingsConfig defaults)
+        {
+            DefaultMinimap config = defaults?.Minimap ?? new DefaultMinimap();
+            PossibleEnum<MinimapProjectileVisibility> projectiles =
+                config.ProjectileVisibility;
+
+            return new MinimapSettingsFromLobby
+            {
+                ProjectileVisibility = projectiles.CorrectValue(
+                    settings?.ProjectileVisibility ?? projectiles.Default),
+                ItemVisibility = config.ItemVisibility.CorrectValue(
+                    settings?.ItemVisibility ?? config.ItemVisibility.Default),
+                EnemyVisibility = config.EnemyVisibility.CorrectValue(
+                    settings?.EnemyVisibility ?? config.EnemyVisibility.Default)
             };
         }
     }

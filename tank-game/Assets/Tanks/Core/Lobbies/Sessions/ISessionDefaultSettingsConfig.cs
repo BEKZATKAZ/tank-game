@@ -11,5 +11,6 @@
         DefaultMapGeneration MapGeneration { get; }
         DefaultItemSpawn ItemSpawn { get; }
         DefaultDangerZone DangerZone { get; }
+        DefaultMinimap Minimap { get; }
     }
 }

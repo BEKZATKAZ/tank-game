@@ -43,8 +43,8 @@ namespace Tanks.UI.Gameplay.Minimap
         }
 
         public MinimapMap Map { get; private set; }
-        public IReadOnlyList<(Vector2 Position, Vector2 Aim, bool IsLocal)> Tanks
-            => _tanks;
+        public IReadOnlyList<(
+            Vector2 Position, Vector2 Aim, MinimapAffiliation Affiliation)> Tanks => _tanks;
 
         public IReadOnlyList<(Vector2 Position, float Progress)> Pulses => _pulses;
 
@@ -65,8 +65,8 @@ namespace Tanks.UI.Gameplay.Minimap
         private readonly List<IEntityBehaviour> _expired =
             new List<IEntityBehaviour>();
 
-        private readonly List<(Vector2, Vector2, bool)> _tanks =
-            new List<(Vector2, Vector2, bool)>();
+        private readonly List<(Vector2, Vector2, MinimapAffiliation)> _tanks =
+            new List<(Vector2, Vector2, MinimapAffiliation)>();
 
         private readonly List<(Vector2, float)> _pulses =
             new List<(Vector2, float)>();
@@ -75,11 +75,14 @@ namespace Tanks.UI.Gameplay.Minimap
         private bool _allowUnassignedOpponents;
         private bool _subscribed;
         private double _elapsed;
+        private MinimapSettings _defaultMinimap;
 
         public void Initialize(float pulseDuration, bool allowUnassignedOpponents)
         {
             _pulseDuration = pulseDuration;
             _allowUnassignedOpponents = allowUnassignedOpponents;
+            _defaultMinimap = SessionSettingsMapper.ResolveMinimap(null,
+                _settings.DefaultSettings);
             _subscribed = true;
             _bus.RegisterHandler<TilemapGenerated>(this);
             _bus.RegisterHandler<WeaponUsed>(this);
@@ -137,18 +140,30 @@ namespace Tanks.UI.Gameplay.Minimap
 
             if (Map == null) return;
 
+            ISessionSettings session = _settings.GetSettings();
             bool freeForAll = _allowUnassignedOpponents ||
-                _settings.GetSettings()?.GameMode == GameModeType.Deathmatch;
-
+                session?.GameMode == GameModeType.Deathmatch;
+            MinimapSettings visibility = _allowUnassignedOpponents
+                ? _defaultMinimap : session?.Minimap ?? _defaultMinimap;
             TeamId? localTeam = freeForAll ? null : GetLocalTeam();
 
-            UpdateTanks(localTeam);
-            UpdatePulses(localTeam, freeForAll);
-            UpdateProjectiles(localTeam, freeForAll);
-            UpdatePickups();
+            UpdateTanks(localTeam, freeForAll, visibility.EnemyVisibility);
+            if (visibility.EnemyVisibility == MinimapEnemyVisibility.WhenMakingNoise)
+                UpdatePulses(localTeam, freeForAll);
+            else
+                _shots.Clear();
+
+            if (visibility.ProjectileVisibility != MinimapProjectileVisibility.None)
+            {
+                UpdateProjectiles(localTeam, freeForAll, visibility.ProjectileVisibility);
+            }
+
+            if (visibility.ItemVisibility == MinimapItemVisibility.All)
+                UpdatePickups();
         }
 
-        private void UpdateTanks(TeamId? localTeam)
+        private void UpdateTanks(
+            TeamId? localTeam, bool freeForAll, MinimapEnemyVisibility visibility)
         {
             IEntityBehaviour local = null;
 
@@ -162,14 +177,21 @@ namespace Tanks.UI.Gameplay.Minimap
                     continue;
                 }
 
-                if (localTeam.HasValue && GetTeam(player) == localTeam)
-                    AddTank(player, false);
+                MinimapAffiliation affiliation =
+                    GetAffiliation(localTeam, GetTeam(player), freeForAll);
+
+                if (affiliation == MinimapAffiliation.Teammate ||
+                    (visibility == MinimapEnemyVisibility.All &&
+                        affiliation == MinimapAffiliation.Enemy))
+                {
+                    AddTank(player, affiliation);
+                }
             }
 
-            if (local != null) AddTank(local, true);
+            if (local != null) AddTank(local, MinimapAffiliation.Local);
         }
 
-        private void AddTank(IEntityBehaviour player, bool isLocal)
+        private void AddTank(IEntityBehaviour player, MinimapAffiliation affiliation)
         {
             ITransform transform = player.Transform;
 
@@ -186,7 +208,7 @@ namespace Tanks.UI.Gameplay.Minimap
             Vector2 heading = muzzle is { IsValid: true }
                 ? (Vector2)muzzle.Right : Vector2.zero;
 
-            _tanks.Add((position, new Vector2(heading.x, -heading.y), isLocal));
+            _tanks.Add((position, new Vector2(heading.x, -heading.y), affiliation));
         }
 
         private void UpdatePulses(TeamId? localTeam, bool freeForAll)

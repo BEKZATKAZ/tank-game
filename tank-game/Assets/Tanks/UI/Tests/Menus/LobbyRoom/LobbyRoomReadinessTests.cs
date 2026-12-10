@@ -336,6 +336,27 @@ namespace Tanks.UI.Tests.Menus.LobbyRoom
             Assert.That(ViewModel.Teams.CanEdit.Value, Is.True);
         }
 
+        [Test]
+        public async Task MinimapSelectorsSaveHostChoices()
+        {
+            await ViewModel.Settings.SetValueAsync(
+                LobbySetting.MinimapProjectiles, (int)MinimapProjectileVisibility.Allies);
+            await ViewModel.Settings.SetValueAsync(
+                LobbySetting.MinimapItems, (int)MinimapItemVisibility.None);
+            await ViewModel.Settings.SetValueAsync(
+                LobbySetting.MinimapEnemies, (int)MinimapEnemyVisibility.All);
+
+            await _service.Received(1).UpdateLobbyAsync(Arg.Is<LobbyUpdateRequest>(request =>
+                request.Settings.Value.Minimap.Value.ProjectileVisibility ==
+                    MinimapProjectileVisibility.Allies));
+            await _service.Received(1).UpdateLobbyAsync(Arg.Is<LobbyUpdateRequest>(request =>
+                request.Settings.Value.Minimap.Value.ItemVisibility ==
+                    MinimapItemVisibility.None));
+            await _service.Received(1).UpdateLobbyAsync(Arg.Is<LobbyUpdateRequest>(request =>
+                request.Settings.Value.Minimap.Value.EnemyVisibility ==
+                    MinimapEnemyVisibility.All));
+        }
+
         [TestCase("0")]
         [TestCase("-1")]
         [TestCase("5")]
