@@ -7,6 +7,7 @@ using Tanks.Shared.Messaging;
 using Tanks.Shared.Playground;
 using Tanks.UI.Gameplay.GameStats;
 using Tanks.UI.Gameplay.Pause;
+using Tanks.UI.Menus;
 using UnityEngine;
 using UnityEngine.UIElements;
 using VContainer;
@@ -92,6 +93,8 @@ namespace Tanks.UI.Gameplay.Input
         private void InitializeSpectatorControls(VisualElement root)
         {
             _spectatorControls = root.Q("SpectatorControls");
+            _spectatorControls.AddManipulator(new MenuHighlightManipulator());
+
             _previousTarget = root.Q<Button>("PreviousSpectatorTarget");
             _nextTarget = root.Q<Button>("NextSpectatorTarget");
 

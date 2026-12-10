@@ -1,7 +1,7 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <Style src="project://database/Assets/Tanks/UI/MainStyle.uss?fileID=7433441132597879392&amp;guid=77478ecc0cc878b408414e9bc657328f&amp;type=3#MainStyle"/>
     <Style src="project://database/Assets/Tanks/UI/Menus/Dialogs/Dialog.uss?fileID=7433441132597879392&amp;guid=503c81716a673734aa76c5f5cb54921e&amp;type=3#Dialog"/>
-    <ui:VisualElement name="Root" style="display: flex; opacity: 0;">
+    <ui:VisualElement name="Root" style="display: flex;">
         <ui:VisualElement name="Error" class="dialog">
             <ui:VisualElement name="Fill" class="dialog-fill">
                 <ui:Label name="ErrorHeader" class="dialog-header">

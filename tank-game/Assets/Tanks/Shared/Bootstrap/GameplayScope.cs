@@ -29,7 +29,6 @@ namespace Tanks.Shared.Bootstrap
         [SerializeField]
         private LagCompensationGateway _lagCompensation;
 
-        [Required]
         [SerializeField]
         private GameModeBehaviourService _gameModeService;
 
@@ -38,7 +37,11 @@ namespace Tanks.Shared.Bootstrap
             builder.RegisterComponent(_projectilePool).As<IProjectilePoolService>();
             builder.RegisterComponent(_teamService).As<ITeamBehaviourService>();
             builder.RegisterComponent(_lagCompensation).As<ILagCompensationGateway>();
-            builder.RegisterComponent(_gameModeService).As<IGameModeBehaviourService>();
+
+            if (_gameModeService)
+            {
+                builder.RegisterComponent(_gameModeService).As<IGameModeBehaviourService>();
+            }
 
             builder.Register<IMazeGenerator, DFSGenerator>(Lifetime.Singleton);
             builder.Register<ITilemapGenerator, TilemapGenerator>(Lifetime.Singleton);

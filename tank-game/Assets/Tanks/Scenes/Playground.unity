@@ -6554,6 +6554,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Tanks.UI::Tanks.UI.Gameplay.PlayerStats.PlayerHealthView
   _showOnPlay: 1
+  _tankMaterial: {fileID: -876546973899608171, guid: 30d36fd8c31436746931c48cd0dac5af, type: 3}
 --- !u!114 &1530439018
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6568,7 +6569,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Tanks.UI::Tanks.UI.Gameplay.Minimap.MinimapView
   _showOnPlay: 1
   _allowUnassignedOpponents: 1
-  _tankMaterial: {fileID: -876546973899608171, guid: 30d36fd8c31436746931c48cd0dac5af, type: 3}
 --- !u!114 &1530439008
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -111646,6 +111646,7 @@ MonoBehaviour:
   _lagCompensation: {fileID: 253405767}
   _cameraFollowService: {fileID: 824819784}
   _shakeService: {fileID: 51623415}
+  _zoomService: {fileID: 2040965952}
   _visualService: {fileID: 2109703091}
 --- !u!1 &1697574462
 GameObject:
@@ -111792,6 +111793,7 @@ Transform:
   m_Children:
   - {fileID: 824819785}
   - {fileID: 51623416}
+  - {fileID: 2040965951}
   - {fileID: 2109703090}
   m_Father: {fileID: 208528453}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -112799,6 +112801,50 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Tanks.Client::Tanks.Client.Visuals.VisualService
   _database: {fileID: 11400000, guid: cf6d66b9c89b0c041a5d6225840b6488, type: 2}
+--- !u!1 &2040965950
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2040965951}
+  - component: {fileID: 2040965952}
+  m_Layer: 0
+  m_Name: Camera Zoom
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2040965951
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2040965950}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1788789114}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2040965952
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2040965950}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fbec71be835fc14b919013c4e267b49, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Tanks.Client::Tanks.Client.Rendering.UnityCameraZoomService
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
