@@ -22,6 +22,7 @@ namespace Tanks.Server.AI
 
         private readonly BotProjectileSafety _projectiles;
         private const float MAX_RANGE = 20;
+        private const float CRATE_STOP_DISTANCE = 3;
         private const int SOLID_LAYERS = (1 << 0) | (1 << 3) | (1 << 6);
 
         private readonly List<RaycastHit2D> _hits = new List<RaycastHit2D>();
@@ -105,7 +106,17 @@ namespace Tanks.Server.AI
         public bool TryGetFiringPosition(
             IWeaponHolderBehaviour weapon, Transform aim, out bool retreat)
         {
+            return TryGetFiringPosition(weapon, aim, out retreat, out _);
+        }
+
+        private bool TryGetFiringPosition(
+            IWeaponHolderBehaviour weapon,
+            Transform aim,
+            out bool retreat,
+            out bool visible)
+        {
             retreat = false;
+            visible = false;
             if (weapon?.MuzzlePoint is null || weapon.CurrentWeapon is null ||
                 CanAttack(weapon.Entity, aim) == false) return false;
 
@@ -117,13 +128,22 @@ namespace Tanks.Server.AI
 
             if (hit.collider == false || hit.collider.transform != aim) return false;
 
-            if (weapon.CurrentWeapon.UseAction is not ProjectileLaunchAction launch)
+            visible = true;
+
+            ProjectileLaunchAction launch = weapon.CurrentWeapon.UseAction
+                as ProjectileLaunchAction;
+
+            float radius = launch is null ? 0 : _projectiles.GetBlastRadius(launch.Config);
+
+            if (radius <= 0 && hit.distance > CRATE_STOP_DISTANCE &&
+                aim.TryGetComponent(out ICrateBehaviour _))
             {
-                return true;
+                return false;
             }
 
+            if (launch is null) return true;
+
             float reach = launch.Config.Prefab.Speed * launch.Config.Prefab.LifeTime;
-            float radius = _projectiles.GetBlastRadius(launch.Config);
             if (hit.distance > reach + radius + launch.Config.Prefab.Radius) return false;
 
             retreat = radius > 0 && _projectiles.IsBlastSafe(weapon.Entity, hit.point, radius) == false;
@@ -138,9 +158,11 @@ namespace Tanks.Server.AI
             return true;
         }
 
-        public bool CanFire(IWeaponHolderBehaviour weapon, Transform aim)
+        public bool CanFire(
+            IWeaponHolderBehaviour weapon, Transform aim, out bool visible)
         {
-            if (TryGetFiringPosition(weapon, aim, out bool retreat) == false || retreat)
+            if (TryGetFiringPosition(weapon, aim, out bool retreat, out visible) == false ||
+                retreat)
             {
                 return false;
             }

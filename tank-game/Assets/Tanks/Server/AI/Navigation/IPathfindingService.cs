@@ -13,6 +13,7 @@ namespace Tanks.Server.AI.Navigation
             bool allowPartial = false,
             Rect? allowed = null);
 
-        PathResult FindNearestInArea(float2 from, Rect area, Span<float2> waypoints);
+        PathResult FindNearestInArea(
+            float2 from, Rect area, Span<float2> waypoints, float clearance = 0);
     }
 }

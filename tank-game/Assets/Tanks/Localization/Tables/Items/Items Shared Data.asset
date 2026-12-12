@@ -791,6 +791,18 @@ MonoBehaviour:
     m_Key: item.broken-heart.tagline
     m_Metadata:
       m_Items: []
+  - m_Id: 51880498657271808
+    m_Key: item.mimic.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 51880738386911232
+    m_Key: item.mimic.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 51881523149578240
+    m_Key: item.mimic.tagline
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

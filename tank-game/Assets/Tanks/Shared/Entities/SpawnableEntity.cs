@@ -14,6 +14,7 @@ namespace Tanks.Shared.Entities
         IMessageHandler<TilemapGenerated>
     {
         public IEntityBehaviour SpawnedBy => _entityService?.GetById(_spawnedById.Value);
+        public IEntityBehaviour Entity { get; private set; }
 
         private readonly NetworkVariable<EntityId> _spawnedById = new();
         private IEntityService _entityService;
@@ -45,6 +46,7 @@ namespace Tanks.Shared.Entities
                 scope.Container.InjectGameObject(gameObject);
             }
 
+            Entity = GetComponent<EntityBehaviour>();
             base.OnNetworkSpawn();
         }
     }

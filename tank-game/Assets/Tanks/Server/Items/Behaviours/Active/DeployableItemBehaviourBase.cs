@@ -16,6 +16,8 @@ namespace Tanks.Server.Items.Behaviours.Active
         }
 
         protected SpawnableEntity Instance { get; private set; }
+        protected SpawnableEntity Prefab => Config.ActiveConfig
+            .GetDetails<DeployableItemDetails>().Prefab;
 
         private readonly IEntitySpawner _spawner;
 
@@ -28,10 +30,7 @@ namespace Tanks.Server.Items.Behaviours.Active
         {
             KillSpawned();
 
-            SpawnableEntity prefab = Config.ActiveConfig
-                .GetDetails<DeployableItemDetails>().Prefab;
-
-            Instance = _spawner.Spawn(prefab, Owner.Entity, position);
+            Instance = _spawner.Spawn(Prefab, Owner.Entity, position);
         }
 
         protected float2 GetAdjacentPosition(float distance)

@@ -67,6 +67,7 @@ namespace Tanks.Server.AI
         public void HoldPosition()
         {
             _hasDestination = false;
+            _driving = false;
             _currentRoute = default;
             _repathRemaining = 0;
             _input?.Write(default);
@@ -124,7 +125,6 @@ namespace Tanks.Server.AI
             if (_input is null || _planner is null) return;
             if (_hasDestination == false)
             {
-                _driving = false;
                 _input.Write(default);
                 return;
             }
@@ -136,6 +136,14 @@ namespace Tanks.Server.AI
             ManualDriveInput input = _currentRoute.NodeCount == 0
                 ? default
                 : _motion.GetDriveInput(position, ((float3)transform.right).xy);
+
+            if (_currentRoute.NodeCount > 0 && _currentRoute.ReachedDestination == false &&
+                _needsPath == false && _motion.HasRoute == false)
+            {
+                MarkDestinationUnreachable();
+                HoldPosition();
+                return;
+            }
 
             _driving = input.IsModern && input.TurnInPlace == false;
             _input.Write(input);
@@ -166,8 +174,7 @@ namespace Tanks.Server.AI
             _needsPath = result.NodeCount == 0 || result.HasMoreNodes;
             if (result.NodeCount == 0)
             {
-                _unreachable = _destination;
-                _unreachableUntil = Time.time + MAX_REPATH_INTERVAL;
+                MarkDestinationUnreachable();
                 return;
             }
 
@@ -178,6 +185,12 @@ namespace Tanks.Server.AI
 
             _currentRoute = result;
             _motion.SetPath(position, route);
+        }
+
+        private void MarkDestinationUnreachable()
+        {
+            _unreachable = _destination;
+            _unreachableUntil = Time.time + MAX_REPATH_INTERVAL;
         }
 
         private void ValidateRoute(float2 position)

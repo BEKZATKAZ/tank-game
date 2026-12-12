@@ -207,6 +207,35 @@ namespace Tanks.Server.Tests.Navigation
             Assert.That(_pathfinder.Calls, Is.EqualTo(2));
         }
 
+        [TestCase(false)]
+        [TestCase(true)]
+        public void UnreachableDestination_IsReleasedAtTheEndOfItsRoute(bool exact)
+        {
+            float2 endpoint = new float2(CELL, 0);
+            float2 goal = new float2(CELL * 4, 0);
+            _wall = new GameObject("Wall before the destination");
+            _wall.transform.position = new Vector3(CELL * 2, 0);
+            _wall.AddComponent<BoxCollider2D>();
+            _pathfinder.Route = new[] { float2.zero, endpoint };
+            _pathfinder.Endpoint = endpoint;
+            _pathfinder.ReachedDestination = false;
+
+            Physics2D.SyncTransforms();
+            _agent.SetDestination(goal, approachExactPosition: exact);
+            _tick(STEP);
+            _tick(1);
+
+            Assert.That(_input.Read().Direction.x, Is.Positive);
+            Assert.That(_agent.CanTravelTo(goal), Is.True);
+
+            _object.transform.position = new Vector3(endpoint.x, endpoint.y);
+            _tick(STEP);
+
+            Assert.That(_agent.IsHoldingPosition, Is.True);
+            Assert.That(_agent.CanTravelTo(goal), Is.False);
+            Assert.That(_agent.CanTravelTo(endpoint), Is.True);
+        }
+
         [Test]
         public void FixedStep_WritesTurnInPlaceBeforeDrivingAndClearsInputOnDisable()
         {

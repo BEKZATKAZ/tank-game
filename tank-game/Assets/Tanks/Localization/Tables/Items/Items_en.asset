@@ -848,6 +848,18 @@ MonoBehaviour:
     m_Localized: Active Items
     m_Metadata:
       m_Items: []
+  - m_Id: 51880498657271808
+    m_Localized: Mimic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 51880738386911232
+    m_Localized: Using this item spawns a copy of your tank furthest away from you. It will have your items, your cosmetics, your name. However there will be a slight difference in your copy's name.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 51881523149578240
+    m_Localized: Summon a copy of your tank.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

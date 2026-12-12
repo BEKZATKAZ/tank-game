@@ -25,6 +25,7 @@ namespace Tanks.Server.AI.Navigation
         private int[] _priorities;
         private uint _searchId;
         private Rect? _allowed;
+        private float _clearance;
 
         public PathResult BuildPath(
             float2 from,
@@ -37,9 +38,9 @@ namespace Tanks.Server.AI.Navigation
         }
 
         public PathResult FindNearestInArea(
-            float2 from, Rect area, Span<float2> waypoints)
+            float2 from, Rect area, Span<float2> waypoints, float clearance = 0)
         {
-            return Search(from, area.center, waypoints, true, null, area);
+            return Search(from, area.center, waypoints, true, null, area, clearance);
         }
 
         private PathResult Search(
@@ -48,9 +49,11 @@ namespace Tanks.Server.AI.Navigation
             Span<float2> waypoints,
             bool allowPartial,
             Rect? allowed,
-            Rect? goalArea)
+            Rect? goalArea,
+            float clearance = 0)
         {
             _allowed = allowed;
+            _clearance = clearance;
             int2 resolution = _grid.GridResolution;
             float2 origin = _grid.GridOrigin;
             float2 startCell = math.floor((from - origin) / NODE_SIZE);
@@ -83,8 +86,11 @@ namespace Tanks.Server.AI.Navigation
 
                 int2 cell = new int2(current % resolution.x, current / resolution.x);
 
-                if (current == endIndex ||
-                    (goalArea is Rect area && area.Contains(GridPath.Center(origin, cell))))
+                float2 center = GridPath.Center(origin, cell);
+                bool inGoalArea = goalArea is Rect area && area.Contains(center) &&
+                    (current != startIndex || HasClearance(center));
+
+                if (current == endIndex || inGoalArea)
                 {
                     return GridPath.Write(current, resolution.x, origin, _parents,
                         waypoints, allowPartial);
@@ -99,7 +105,13 @@ namespace Tanks.Server.AI.Navigation
                     bestDistance = distance;
                 }
 
-                VisitNeighbors(current, cell, resolution, end);
+                float2 edgeStart = current == startIndex ? from : center;
+
+                // An agent already against a wall still needs a way to move away.
+                bool sweep = _clearance > 0 &&
+                    (current != startIndex || HasClearance(edgeStart));
+
+                VisitNeighbors(current, cell, resolution, end, edgeStart, sweep);
             }
 
             return goalArea.HasValue ? default : GridPath.Write(
@@ -135,7 +147,13 @@ namespace Tanks.Server.AI.Navigation
             new int2(1, 1), new int2(-1, 1), new int2(1, -1), new int2(-1, -1)
         };
 
-        private void VisitNeighbors(int current, int2 position, int2 resolution, int2? end)
+        private void VisitNeighbors(
+            int current,
+            int2 position,
+            int2 resolution,
+            int2? end,
+            float2 edgeStart,
+            bool sweep)
         {
             foreach (int2 offset in OFFSETS)
             {
@@ -145,6 +163,11 @@ namespace Tanks.Server.AI.Navigation
                 bool diagonal = offset.x != 0 && offset.y != 0;
                 if (diagonal && (IsFree(new int2(next.x, position.y)) == false ||
                     IsFree(new int2(position.x, next.y)) == false)) continue;
+
+                if (_clearance > 0 && CanTraverse(edgeStart, next, sweep) == false)
+                {
+                    continue;
+                }
 
                 int index = next.y * resolution.x + next.x;
                 int cost = _costs[current] + (diagonal ? DIAGONAL_COST : CARDINAL_COST);
@@ -175,8 +198,30 @@ namespace Tanks.Server.AI.Navigation
 
         private bool IsFree(int2 position)
         {
-            return (_allowed is not Rect area || area.Contains(GridPath.Center(_grid.GridOrigin, position))) &&
+            float2 center = GridPath.Center(_grid.GridOrigin, position);
+
+            return (_allowed is not Rect area || area.Contains(center)) &&
                 _grid.GetNodeAt(position).Availability == NodeAvailability.Free;
+        }
+
+        private bool CanTraverse(float2 from, int2 next, bool sweep)
+        {
+            float2 center = GridPath.Center(_grid.GridOrigin, next);
+            float2 offset = center - from;
+            float distance = math.length(offset);
+
+            if (sweep == false || distance == 0) return HasClearance(center);
+
+            RaycastHit2D hit = Physics2D.CircleCast(
+                from, _clearance, offset / distance, distance, layerMask: 1);
+
+            return hit.collider == null;
+        }
+
+        private bool HasClearance(float2 position)
+        {
+            return _clearance <= 0 ||
+                Physics2D.OverlapCircle(position, _clearance, layerMask: 1) == null;
         }
 
         private static int Heuristic(int2 position, int2? end)

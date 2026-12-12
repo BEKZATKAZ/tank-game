@@ -9,11 +9,14 @@ namespace Tanks.Server.Tests.Navigation
     {
         public float2[] Route = Array.Empty<float2>();
         public bool HasMoreNodes;
+        public bool ReachedDestination = true;
+        public float2? Endpoint;
         public int Calls;
         public float2 From;
         public float2 Destination;
 
-        public PathResult FindNearestInArea(float2 from, Rect area, Span<float2> waypoints)
+        public PathResult FindNearestInArea(
+            float2 from, Rect area, Span<float2> waypoints, float clearance = 0)
         {
             return BuildPath(from, area.center, waypoints);
         }
@@ -30,7 +33,8 @@ namespace Tanks.Server.Tests.Navigation
             Destination = destination;
 
             Route.AsSpan().CopyTo(waypoints);
-            return new PathResult(Route.Length, HasMoreNodes);
+            return new PathResult(
+                Route.Length, HasMoreNodes, Endpoint, ReachedDestination);
         }
     }
 }

@@ -688,7 +688,7 @@ MonoBehaviour:
     NamedChildren: []
     IsPlaceholder: 0
   - Name: 'UseWeapon'
-    Story: 'Agent fires [Weapon] at [Target]'
+    Story: 'Agent fires [Weapon] at [Target] after [FireDelaySeconds] seconds'
     RuntimeTypeString: Tanks.Server.AI.Actions.UseWeaponAction, Tanks.Server, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
     RuntimeTypeID:
       m_Value0: 3208338823005495908
@@ -705,6 +705,10 @@ MonoBehaviour:
     - Name: Navigation
       Type:
         m_SerializableType: Tanks.Server.AI.AgentNavigationComponent, Tanks.Server, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+      Tooltip:
+    - Name: FireDelaySeconds
+      Type:
+        m_SerializableType: System.Single, mscorlib, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
       Tooltip:
     NamedChildren: []
     IsPlaceholder: 0
@@ -4978,6 +4982,25 @@ MonoBehaviour:
         - rid: 7000040000000000479
         - rid: 7000040000000000481
         - rid: 7000040000000000483
+        - rid: 7000040000000000485
+    - rid: 7000040000000000484
+      type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name:
+        m_Value: 0.5
+    - rid: 7000040000000000485
+      type: {class: BehaviorGraphNodeModel/FieldModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        FieldName: FireDelaySeconds
+        Type:
+          m_SerializableType: System.Single, mscorlib, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        LocalValue:
+          rid: 7000040000000000484
+        LinkedVariable:
+          rid: -2
     - rid: 7000040000000000320
       type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
       data:
@@ -6276,3 +6299,13 @@ MonoBehaviour:
           rid: 7000040000000000011
         Navigation:
           rid: 7000040000000000019
+        FireDelaySeconds:
+          rid: 7000040000000000486
+    - rid: 7000040000000000486
+      type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name:
+        m_Value: 0.5

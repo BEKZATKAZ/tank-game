@@ -34,7 +34,8 @@ namespace Tanks.Server.Tests.Runtime
             crate.transform.position = new Vector3(position.x, position.y);
             crate.AddComponent<BoxCollider2D>();
             crate.AddComponent<HealthBehaviour>();
-            crate.AddComponent<TeamParticipantBehaviour>();
+            // This stand-in is never network-spawned, but the AI still identifies it.
+            crate.AddComponent<TeamParticipantBehaviour>().enabled = false;
 
             return crate;
         }

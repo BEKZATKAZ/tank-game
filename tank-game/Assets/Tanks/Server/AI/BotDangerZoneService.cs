@@ -60,7 +60,12 @@ namespace Tanks.Server.AI
                 return default;
             }
 
-            return _paths.FindNearestInArea(from, area, waypoints);
+            PathResult escape = _paths.FindNearestInArea(from, area, waypoints, footprint);
+
+            // A tank can fit through a gap narrower than its turning circle.
+            return escape.NodeCount > 0 || footprint <= 0
+                ? escape
+                : _paths.FindNearestInArea(from, area, waypoints);
         }
 
         private Rect? GetArea(float footprint)

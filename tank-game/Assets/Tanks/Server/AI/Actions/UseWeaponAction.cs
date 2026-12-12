@@ -12,7 +12,7 @@ namespace Tanks.Server.AI.Actions
     [Serializable, GeneratePropertyBag]
     [NodeDescription(
         name: "UseWeapon",
-        story: "Agent fires [Weapon] at [Target]",
+        story: "Agent fires [Weapon] at [Target] after [FireDelaySeconds] seconds",
         category: "Action/Combat",
         id: "64625638294f862c4cab58fdc8f52167")]
     public partial class UseWeaponAction : Action
@@ -21,30 +21,21 @@ namespace Tanks.Server.AI.Actions
         [SerializeReference] public BlackboardVariable<Transform> Target;
 
         [SerializeReference] public BlackboardVariable<AgentNavigationComponent> Navigation;
+        [SerializeReference] public BlackboardVariable<float> FireDelaySeconds;
 
         private int? _lastShotId;
-        private float _remainingDelay;
+        private float _reloadDelay;
+        private Transform _visibleTarget;
+        private float? _fireAt;
 
         protected override Status OnStart()
         {
             if (Weapon is null || Weapon.Value == false) return Status.Failure;
 
             float deltaTime = Time.deltaTime * Weapon.Value.GetDeltaMultiplier();
-            _remainingDelay -= deltaTime;
+            _reloadDelay -= deltaTime;
 
-            if (Target is null || Target.Value == false || _remainingDelay > 0)
-            {
-                Weapon.Value.WeaponTick(deltaTime, isHoldingDown: false, id: default);
-                return Status.Success;
-            }
-
-            AgentNavigationComponent navigation = Navigation?.Value;
-            bool isPlayer = Target.Value.GetComponent<ITeamParticipantBehaviour>() != null;
-            bool settled = navigation && navigation.IsHoldingPosition &&
-                math.lengthsq(Weapon.Value.Velocity.Linear) < 0.01f;
-
-            if (navigation && (isPlayer || settled) &&
-                navigation.Combat.CanFire(Weapon.Value, Target.Value))
+            if (IsReadyToFire() && _reloadDelay <= 0)
             {
                 _lastShotId ??= GameObject.GetEntityId().GetHashCode() * 10000;
                 _lastShotId = _lastShotId.Value + 1;
@@ -61,7 +52,7 @@ namespace Tanks.Server.AI.Actions
                 if (weapon.Ammo.Current == 0 && weapon == Weapon.Value.DefaultWeapon)
                 {
                     // Wait for cooldown
-                    _remainingDelay = 2.5f;
+                    _reloadDelay = 2.5f;
                 }
 
                 return Status.Success;
@@ -69,6 +60,34 @@ namespace Tanks.Server.AI.Actions
 
             Weapon.Value.WeaponTick(deltaTime, isHoldingDown: false, id: default);
             return Status.Success;
+        }
+
+        private bool IsReadyToFire()
+        {
+            AgentNavigationComponent navigation = Navigation?.Value;
+            Transform target = Target?.Value;
+            bool visible = false;
+            bool aimed = navigation && target &&
+                navigation.Combat.CanFire(Weapon.Value, target, out visible);
+
+            return UpdateFireDelay(visible ? target : null, aimed, Time.time) &&
+                (target.GetComponent<ITeamParticipantBehaviour>() != null ||
+                 (navigation.IsHoldingPosition &&
+                  math.lengthsq(Weapon.Value.Velocity.Linear) < 0.01f));
+        }
+
+        private bool UpdateFireDelay(Transform visibleTarget, bool aimed, float now)
+        {
+            if (_visibleTarget != visibleTarget)
+            {
+                _visibleTarget = visibleTarget;
+                _fireAt = null;
+            }
+
+            if (visibleTarget == false || aimed == false) return false;
+
+            _fireAt ??= now + Mathf.Max(0, FireDelaySeconds?.Value ?? 0);
+            return now >= _fireAt.Value;
         }
     }
 }

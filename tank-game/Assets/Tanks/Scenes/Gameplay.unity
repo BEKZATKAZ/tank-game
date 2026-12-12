@@ -1049,7 +1049,7 @@ MonoBehaviour:
   m_UseWebSockets: 0
   m_UseEncryption: 0
   m_MaxPacketQueueSize: 256
-  m_MaxPayloadSize: 1024
+  m_MaxPayloadSize: 1280
   m_HeartbeatTimeoutMS: 1000
   m_ConnectTimeoutMS: 1000
   m_MaxConnectAttempts: 30

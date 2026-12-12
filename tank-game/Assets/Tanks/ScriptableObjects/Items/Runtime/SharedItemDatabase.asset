@@ -872,6 +872,15 @@ MonoBehaviour:
     _activeConfig:
       _cooldownSeconds: 0
       _details: {fileID: 0}
+  - _identifier: mimic
+    _tier: 3
+    _playerStats: []
+    _itemStats: []
+    _category: 1
+    _weaponConfig: {fileID: 0}
+    _activeConfig:
+      _cooldownSeconds: 45
+      _details: {fileID: 11400000, guid: a9ef4503dc2dff44199036b9bc737c98, type: 2}
   - _identifier: missing-texture
     _tier: 3
     _playerStats:

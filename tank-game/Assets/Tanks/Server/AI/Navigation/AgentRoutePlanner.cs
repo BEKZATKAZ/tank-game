@@ -68,17 +68,20 @@ namespace Tanks.Server.AI.Navigation
                 IsClear(waypoints[count - 1], destination))
             {
                 waypoints[count++] = destination;
+                result = new PathResult(count, endpoint: destination);
             }
 
             if (exact == false && (result.HasMoreNodes || stalled) &&
                 result.Endpoint is float2 end && IsClear(from, end))
             {
                 waypoints[0] = end;
-                return new PathResult(1, endpoint: end);
+                return new PathResult(
+                    1, endpoint: end, reachedDestination: result.ReachedDestination);
             }
 
             count = Simplify(from, waypoints.Slice(0, count));
-            return new PathResult(count, result.HasMoreNodes, result.Endpoint);
+            return new PathResult(
+                count, result.HasMoreNodes, result.Endpoint, result.ReachedDestination);
         }
 
         public static bool IsClear(float2 from, float2 to)

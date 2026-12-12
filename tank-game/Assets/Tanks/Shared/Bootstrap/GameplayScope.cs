@@ -50,6 +50,9 @@ namespace Tanks.Shared.Bootstrap
             builder.Register<IWeaponFactory, WeaponFactory>(Lifetime.Singleton);
             builder.Register<IEntityService, EntityService>(Lifetime.Singleton);
             builder.Register<DirectionalDriveResolverService>(Lifetime.Singleton);
+
+            builder.RegisterBuildCallback(resolver =>
+                resolver.Resolve<ICurrentTilemapService>());
         }
     }
 }
