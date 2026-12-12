@@ -7,13 +7,19 @@ using UnityEngine;
 
 namespace Tanks.Client.GameModes.DangerZone
 {
-    public sealed class CurrentDangerZoneService : ICurrentDangerZoneService,
-        IMessageHandler<DangerZoneStarted>, IMessageHandler<TilemapGenerated>,
-        IMessageHandler<GameStartedFromClient>, IDisposable
+    public sealed class CurrentDangerZoneService :
+        ICurrentDangerZoneService,
+        IMessageHandler<DangerZoneStarted>,
+        IMessageHandler<TilemapGenerated>,
+        IMessageHandler<GameStartedFromClient>,
+        IDisposable
     {
         public CurrentDangerZoneService(IMessageBus bus)
         {
             _bus = bus;
+            _bus.RegisterHandler<DangerZoneStarted>(this);
+            _bus.RegisterHandler<TilemapGenerated>(this);
+            _bus.RegisterHandler<GameStartedFromClient>(this);
         }
 
         public Rect? SafeArea => _zone?.CurrentState;
@@ -21,11 +27,11 @@ namespace Tanks.Client.GameModes.DangerZone
         private readonly IMessageBus _bus;
         private IDangerZoneBehaviour _zone;
 
-        public void Subscribe()
+        public void Dispose()
         {
-            _bus.RegisterHandler<DangerZoneStarted>(this);
-            _bus.RegisterHandler<TilemapGenerated>(this);
-            _bus.RegisterHandler<GameStartedFromClient>(this);
+            _bus.UnregisterHandler<DangerZoneStarted>(this);
+            _bus.UnregisterHandler<TilemapGenerated>(this);
+            _bus.UnregisterHandler<GameStartedFromClient>(this);
         }
 
         public void Handle(DangerZoneStarted message, IMessageSender sender)
@@ -41,13 +47,6 @@ namespace Tanks.Client.GameModes.DangerZone
         public void Handle(GameStartedFromClient message, IMessageSender sender)
         {
             _zone = null;
-        }
-
-        public void Dispose()
-        {
-            _bus.UnregisterHandler<DangerZoneStarted>(this);
-            _bus.UnregisterHandler<TilemapGenerated>(this);
-            _bus.UnregisterHandler<GameStartedFromClient>(this);
         }
     }
 }

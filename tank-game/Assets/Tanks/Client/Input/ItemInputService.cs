@@ -1,4 +1,6 @@
-﻿namespace Tanks.Client.Input
+﻿using Tanks.Shared.Input;
+
+namespace Tanks.Client.Input
 {
     public sealed class ItemInputService : InputServiceBase<ItemInput>
     {

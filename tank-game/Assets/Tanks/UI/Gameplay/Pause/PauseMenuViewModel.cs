@@ -3,6 +3,7 @@ using System;
 using Tanks.Client.Input;
 using Tanks.Core;
 using Tanks.Core.Common.Scenes;
+using Tanks.Shared.Input;
 using Tanks.UI.Gameplay.Input;
 using Tanks.UI.Menus.Dialogs;
 using Tanks.Utils;

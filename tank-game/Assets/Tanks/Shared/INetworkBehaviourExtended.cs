@@ -20,7 +20,7 @@ namespace Tanks.Shared
         void EmitMessage<T>(T message);
         void RegisterMessageHandler<T>(INetworkMessageHandler<T> handler);
 
-        T GetBehaviour<T>() where T : INetworkBehaviourExtended;
+        T GetBehaviour<T>();
         T Require<T>() where T : INetworkComponent;
     }
 
@@ -79,7 +79,7 @@ namespace Tanks.Shared
             handlers.Add(handler);
         }
 
-        public T GetBehaviour<T>() where T : INetworkBehaviourExtended
+        public T GetBehaviour<T>()
         {
             return this ? GetComponent<T>() : default;
         }

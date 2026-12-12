@@ -1,32 +1,30 @@
-﻿using Tanks.Shared.Generation;
+﻿using NaughtyAttributes;
+using Tanks.Shared.Driving;
+using Tanks.Shared.Entities;
+using Tanks.Shared.GameModes;
+using Tanks.Shared.Generation;
 using Tanks.Shared.Generation.Mazes;
+using Tanks.Shared.Items;
+using Tanks.Shared.Lag;
 using Tanks.Shared.Messaging;
+using Tanks.Shared.Teams;
+using Tanks.Shared.Weapons;
 using Tanks.Shared.Weapons.Projectiles;
 using UnityEngine;
 using VContainer;
 using VContainer.Unity;
-using Tanks.Shared.Weapons;
-using Tanks.Shared.Items;
-using Tanks.Shared.Entities;
-using NaughtyAttributes;
-using Tanks.Shared.Teams;
-using Tanks.Shared.Lag;
-using Tanks.Shared.GameModes;
 
 namespace Tanks.Shared.Bootstrap
 {
     public abstract class GameplayScope : LifetimeScope
     {
-        [Required]
-        [SerializeField]
+        [SerializeField, Required]
         private SharedProjectilePoolService _projectilePool;
 
-        [Required]
-        [SerializeField]
+        [SerializeField, Required]
         private TeamBehaviourService _teamService;
 
-        [Required]
-        [SerializeField]
+        [SerializeField, Required]
         private LagCompensationGateway _lagCompensation;
 
         [SerializeField]
@@ -45,11 +43,13 @@ namespace Tanks.Shared.Bootstrap
 
             builder.Register<IMazeGenerator, DFSGenerator>(Lifetime.Singleton);
             builder.Register<ITilemapGenerator, TilemapGenerator>(Lifetime.Singleton);
+            builder.Register<ICurrentTilemapService, CurrentTilemapService>(Lifetime.Singleton);
 
             builder.Register<IItemDatabase, SharedItemDatabase>(Lifetime.Singleton);
             builder.Register<IMessageBus, MessageBus>(Lifetime.Singleton);
             builder.Register<IWeaponFactory, WeaponFactory>(Lifetime.Singleton);
             builder.Register<IEntityService, EntityService>(Lifetime.Singleton);
+            builder.Register<DirectionalDriveResolverService>(Lifetime.Singleton);
         }
     }
 }

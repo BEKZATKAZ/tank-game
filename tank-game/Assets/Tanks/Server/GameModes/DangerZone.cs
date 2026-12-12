@@ -19,18 +19,22 @@ namespace Tanks.Server.GameModes
             IEntityService entityService,
             IMessageBus bus,
             ISessionSettingsService sessionSettings,
-            IDamageService damageService)
+            IDamageService damageService,
+            DangerZoneBounds bounds = null)
         {
             _entityService = entityService;
             _bus = bus;
             _sessionSettings = sessionSettings;
             _damageService = damageService;
+            _bounds = bounds;
         }
 
         private readonly IEntityService _entityService;
         private readonly IMessageBus _bus;
         private readonly ISessionSettingsService _sessionSettings;
         private readonly IDamageService _damageService;
+
+        private readonly DangerZoneBounds _bounds;
 
         private float2 _currentSize;
         private float2 _maxSize;
@@ -40,6 +44,7 @@ namespace Tanks.Server.GameModes
         public void Handle(TilemapGenerated message, IMessageSender sender)
         {
             _canSimulate = false;
+            _bounds?.Publish(null);
             _maxSize = ((float3)message.Bounds.size).xy;
             _currentSize = _maxSize + 2; // Add a bit of offset
         }
@@ -48,6 +53,7 @@ namespace Tanks.Server.GameModes
         {
             DangerZoneSettings settings = _sessionSettings.GetSettings().DangerZone;
             _canSimulate = true;
+            _bounds?.Publish(null);
 
             _timeUntilStart = settings.StartDelaySeconds + message.StartDelaySeconds;
             Behaviour.SetCurrentState(Rect.MinMaxRect(-10000, -10000, 10000, 10000));
@@ -61,6 +67,7 @@ namespace Tanks.Server.GameModes
 
         protected override void OnDestroy()
         {
+            _bounds?.Publish(null);
             _bus.UnregisterHandler<TilemapGenerated>(this);
             _bus.UnregisterHandler<GameStartedFromServer>(this);
         }
@@ -96,6 +103,7 @@ namespace Tanks.Server.GameModes
 
             Rect rect = Rect.MinMaxRect(min.x, min.y, max.x, max.y);
             Behaviour.SetCurrentState(rect);
+            _bounds?.Publish(rect);
 
             foreach (IEntityBehaviour entity in _entityService.GetAllEntities())
             {

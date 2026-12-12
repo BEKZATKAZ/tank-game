@@ -4,6 +4,7 @@ using Tanks.Client.Input;
 using Tanks.Client.Player;
 using Tanks.Client.Rendering;
 using Tanks.Shared.Driving;
+using Tanks.Shared.Input;
 using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -101,11 +102,8 @@ namespace Tanks.Client.Tests.Player
         {
             Mouse mouse = InputSystem.AddDevice<Mouse>();
             Gamepad gamepad = InputSystem.AddDevice<Gamepad>();
-            var behaviour = Substitute.For<ITankTurretBehaviour>();
-            behaviour.IsLocalPlayer.Returns(true);
-
-            var component = new PlayerTurret(_input, Substitute.For<ICameraMainService>());
-            component.Initialize(behaviour);
+            PlayerTurret component = CreateTurret();
+            ITankTurretBehaviour behaviour = component.Behaviour;
 
             Set(mouse.position, new Vector2(1280, 720));
             Set(gamepad.rightStick, Vector2.left);
@@ -141,11 +139,8 @@ namespace Tanks.Client.Tests.Player
         public void Update_GamepadNearDeadZoneAndReleased_KeepsLastDirection()
         {
             Gamepad gamepad = InputSystem.AddDevice<Gamepad>();
-            var behaviour = Substitute.For<ITankTurretBehaviour>();
-            behaviour.IsLocalPlayer.Returns(true);
-
-            var component = new PlayerTurret(_input, Substitute.For<ICameraMainService>());
-            component.Initialize(behaviour);
+            PlayerTurret component = CreateTurret();
+            ITankTurretBehaviour behaviour = component.Behaviour;
 
             Set(gamepad.rightStick, Vector2.up);
             component.Update(0.01f);
@@ -167,6 +162,27 @@ namespace Tanks.Client.Tests.Player
             component.Update(0.01f);
 
             behaviour.Received(1).Tick(new float2(0, 1), 0.01f);
+        }
+
+        private PlayerTurret CreateTurret()
+        {
+            IInputProviderComponent<TurretInput> provider =
+                Substitute.For<IInputProviderComponent<TurretInput>>();
+            ITankTurretBehaviour behaviour = Substitute.For<ITankTurretBehaviour>();
+            ICameraMainService cameraService = Substitute.For<ICameraMainService>();
+
+            provider.Read().Returns(_ => _input.Read());
+            provider.CurrentScheme.Returns(_ => _input.CurrentScheme);
+
+            behaviour.IsLocalPlayer.Returns(true);
+
+            behaviour.GetBehaviour<IInputProviderComponent<TurretInput>>()
+                .Returns(provider);
+
+            PlayerTurret component = new PlayerTurret(cameraService);
+
+            component.Initialize(behaviour);
+            return component;
         }
     }
 }

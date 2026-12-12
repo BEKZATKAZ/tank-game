@@ -1,45 +1,53 @@
 using NSubstitute;
 using NUnit.Framework;
+using System.Collections.Generic;
 using Tanks.Audio;
 using Tanks.Client.Entities;
-using Tanks.Client.Input;
-using Tanks.Client.Input.Driving;
 using Tanks.Client.Player;
 using Tanks.Client.Rendering;
 using Tanks.Shared.Adapters;
 using Tanks.Shared.Driving;
+using Tanks.Shared.Effects;
 using Tanks.Shared.Entities;
+using Tanks.Shared.Input;
 using Unity.Mathematics;
 
 namespace Tanks.Client.Tests.Player
 {
     public class EngineSoundTests
     {
-        private DriveCommandService _input;
-        private IAudioFactory _audioFactory;
-        private ICameraMainService _cameraService;
+        private IInputProviderComponent<ManualDriveInput> _input;
         private IAudioInstance _mockAudioInstance;
-        private IClientEntityService _clientEntityService;
         private EngineSound _component;
 
         [SetUp]
         public void Setup()
         {
-            _input = new DriveCommandService();
-            _audioFactory = Substitute.For<IAudioFactory>();
-            _cameraService = Substitute.For<ICameraMainService>();
-            _clientEntityService = Substitute.For<IClientEntityService>();
+            _input = Substitute.For<IInputProviderComponent<ManualDriveInput>>();
             _mockAudioInstance = Substitute.For<IAudioInstance>();
+            IAudioFactory audioFactory = Substitute.For<IAudioFactory>();
+            ICameraMainService cameraService = Substitute.For<ICameraMainService>();
+            IClientEntityService entityService = Substitute.For<IClientEntityService>();
+            ITankDriveBehaviour behaviour = Substitute.For<ITankDriveBehaviour>();
+            ITransform transform = Substitute.For<ITransform>();
+            IEntityBehaviour entity = Substitute.For<IEntityBehaviour>();
+            IEffectOwnerBehaviour effectOwner = Substitute.For<IEffectOwnerBehaviour>();
 
-            _component = new EngineSound(
-                _input, _audioFactory, _cameraService, _clientEntityService);
-
-            _audioFactory
-                .CreateInstance(Arg.Any<string>())
+            audioFactory.CreateInstance(Arg.Any<string>())
                 .Returns(_mockAudioInstance);
 
-            _component.Initialize(Substitute.For<ITankDriveBehaviour>());
-            _component.Behaviour.Transform.Returns(Substitute.For<ITransform>());
+            effectOwner.Effects.Returns(new Dictionary<EffectType, EffectEntry>());
+
+            behaviour.Transform.Returns(transform);
+            behaviour.GetBehaviour<IEntityBehaviour>().Returns(entity);
+            behaviour.GetBehaviour<IEffectOwnerBehaviour>().Returns(effectOwner);
+
+            behaviour.GetBehaviour<IInputProviderComponent<ManualDriveInput>>()
+                .Returns(_input);
+
+            _component = new EngineSound(audioFactory, cameraService, entityService);
+
+            _component.Initialize(behaviour);
         }
 
         [TearDown]
@@ -53,18 +61,18 @@ namespace Tanks.Client.Tests.Player
         [TestCase(1)]
         [TestCase(-0.9f)]
         [TestCase(-1)]
-        public void Throttle_LocalPlayer_Accelerates(float throttleInput)
+        public void Throttle_Owner_Accelerates(float throttleInput)
         {
-            _component.Behaviour.IsLocalPlayer.Returns(true);
-            _input.Current = new ManualDriveInput { Throttle = throttleInput };
+            _component.Behaviour.IsOwner.Returns(true);
+            _input.Read().Returns(new ManualDriveInput { Throttle = throttleInput });
+
             _component.Update(1);
 
             _mockAudioInstance
                 .Received(1)
                 .SetParameter(Arg.Any<string>(), math.abs(throttleInput));
 
-            // Reset
-            _input.Current = new ManualDriveInput { Throttle = 0 };
+            _input.Read().Returns(default(ManualDriveInput));
             _mockAudioInstance.ClearReceivedCalls();
 
             _component.Update(1);
@@ -72,9 +80,9 @@ namespace Tanks.Client.Tests.Player
         }
 
         [Test]
-        public void Throttle_OtherPlayer_Accelerates()
+        public void Movement_NonOwner_Accelerates()
         {
-            _component.Behaviour.IsLocalPlayer.Returns(false);
+            _component.Behaviour.IsOwner.Returns(false);
             _component.Transform.WorldPosition.Returns(float2.zero);
 
             _component.Update(1000);
@@ -90,6 +98,7 @@ namespace Tanks.Client.Tests.Player
             _mockAudioInstance.Received(1).SetParameter(Arg.Any<string>(), 1);
             _component.Update(1);
             _mockAudioInstance.Received(1).SetParameter(Arg.Any<string>(), 0);
+            _input.DidNotReceive().Read();
         }
     }
 }

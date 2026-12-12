@@ -1,8 +1,8 @@
 using NSubstitute;
 using NUnit.Framework;
 using Tanks.Audio;
-using Tanks.Client.Input;
 using Tanks.Client.Items;
+using Tanks.Shared.Input;
 using Tanks.Shared.Items.Active;
 using Tanks.Shared.Messaging;
 
@@ -10,23 +10,25 @@ namespace Tanks.Client.Tests.Items
 {
     public sealed class ActiveItemUserTests
     {
-        private IInputService<ItemInput> _input;
-        private IAudioPlayer _audioPlayer;
+        private IInputProviderComponent<ItemInput> _input;
         private IActiveItemOwnerBehaviour _owner;
         private ActiveItemUser _user;
 
         [SetUp]
         public void SetUp()
         {
-            _input = Substitute.For<IInputService<ItemInput>>();
-            _audioPlayer = Substitute.For<IAudioPlayer>();
-
+            _input = Substitute.For<IInputProviderComponent<ItemInput>>();
+            IAudioPlayer audioPlayer = Substitute.For<IAudioPlayer>();
+            IMessageBus bus = Substitute.For<IMessageBus>();
             _owner = Substitute.For<IActiveItemOwnerBehaviour>();
-            _user = new ActiveItemUser(_input, _audioPlayer, Substitute.For<IMessageBus>());
 
             _owner.IsOwner.Returns(true);
             _owner.SlotCount.Returns(4);
-            _user.Initialize(_owner);
+
+            _owner.GetBehaviour<IInputProviderComponent<ItemInput>>()
+                .Returns(_input);
+
+            _user = new ActiveItemUser(audioPlayer, bus);
         }
 
         [Test]
@@ -40,6 +42,7 @@ namespace Tanks.Client.Tests.Items
                 WasUsePressed = true
             });
 
+            _user.Initialize(_owner);
             _user.Update(0);
 
             Received.InOrder(() =>
@@ -60,6 +63,7 @@ namespace Tanks.Client.Tests.Items
             _owner.SelectedItemIndex.Returns(initial);
             _input.Read().Returns(new ItemInput { SelectionIndexOffset = offset });
 
+            _user.Initialize(_owner);
             _user.Update(0);
 
             _owner.Received(1).SelectItem(expected);
@@ -71,7 +75,11 @@ namespace Tanks.Client.Tests.Items
         {
             _owner.IsOwner.Returns(false);
 
+            _user.Initialize(_owner);
             _user.Update(0);
+
+            _owner.DidNotReceive()
+                .GetBehaviour<IInputProviderComponent<ItemInput>>();
 
             _input.DidNotReceive().Read();
         }

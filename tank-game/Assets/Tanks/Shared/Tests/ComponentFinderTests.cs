@@ -16,7 +16,7 @@ namespace Tanks.Shared.Tests
         public bool IsServer { get; }
 
         public T Require<T>() where T : INetworkComponent => default;
-        public T GetBehaviour<T>() where T : INetworkBehaviourExtended => default;
+        public T GetBehaviour<T>() => default;
 
         public void RegisterMessageHandler<T>(INetworkMessageHandler<T> handler) { }
         public void EmitMessage<T>(T message) { }
@@ -32,7 +32,7 @@ namespace Tanks.Shared.Tests
         public bool IsServer { get; }
 
         public T Require<T>() where T : INetworkComponent => default;
-        public T GetBehaviour<T>() where T : INetworkBehaviourExtended => default;
+        public T GetBehaviour<T>() => default;
 
         public void RegisterMessageHandler<T>(INetworkMessageHandler<T> handler) { }
         public void EmitMessage<T>(T message) { }

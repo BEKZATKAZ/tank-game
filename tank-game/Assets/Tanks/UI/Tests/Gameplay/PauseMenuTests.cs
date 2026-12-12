@@ -7,6 +7,7 @@ using Tanks.Client.Input.Bindings;
 using Tanks.Core;
 using Tanks.Core.Common.Scenes;
 using Tanks.Core.Settings;
+using Tanks.Shared.Input;
 using Tanks.UI.Gameplay.Input;
 using Tanks.UI.Gameplay.Pause;
 using Tanks.UI.Menus.Dialogs;

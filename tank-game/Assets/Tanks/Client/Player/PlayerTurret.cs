@@ -1,22 +1,21 @@
 ﻿using System;
-using Tanks.Client.Input;
 using Tanks.Client.Rendering;
 using Tanks.Shared;
 using Tanks.Shared.Driving;
+using Tanks.Shared.Input;
 using Unity.Mathematics;
 
 namespace Tanks.Client.Player
 {
     public sealed class PlayerTurret : NetworkComponent<ITankTurretBehaviour>
     {
-        public PlayerTurret(IInputService<TurretInput> input, ICameraMainService camera)
+        public PlayerTurret(ICameraMainService camera)
         {
-            _input = input;
             _camera = camera;
         }
 
-        private readonly IInputService<TurretInput> _input;
         private readonly ICameraMainService _camera;
+        private IInputProviderComponent<TurretInput> _input;
 
         private float2 _lastDirection;
 
@@ -40,7 +39,8 @@ namespace Tanks.Client.Player
 
         protected override void OnUpdate(float deltaTime)
         {
-            if (_input.IsEnabled == false) return;
+            if (_input is null) return;
+
             TurretInput input = _input.Read();
 
             float2 direction = _input.CurrentScheme switch
@@ -55,7 +55,15 @@ namespace Tanks.Client.Player
 
         protected override void OnInitialize()
         {
-            if (Behaviour.IsLocalPlayer == false) IsEnabled = false;
+            if (Behaviour.IsLocalPlayer == false)
+            {
+                IsEnabled = false;
+                return;
+            }
+
+            _input = Behaviour.GetBehaviour<IInputProviderComponent<TurretInput>>();
+
+            if (_input is null) IsEnabled = false;
         }
     }
 }

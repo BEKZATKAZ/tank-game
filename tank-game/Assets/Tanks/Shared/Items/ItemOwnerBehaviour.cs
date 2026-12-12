@@ -1,3 +1,4 @@
+using Cysharp.Threading.Tasks;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -48,65 +49,21 @@ namespace Tanks.Shared.Items
         [Rpc(SendTo.NotServer, InvokePermission = RpcInvokePermission.Server)]
         private void PickupItemClientRpc(ItemIdentifier id, PickupId pickupId, int slot)
         {
+            if (_database is null) PickupItemFromServer(id, pickupId, slot).Forget();
+            else PickupItem(_database.Get(id), pickupId, slot < 0 ? null : slot);
+        }
+
+        private async UniTaskVoid PickupItemFromServer(
+            ItemIdentifier id, PickupId pickupId, int slot)
+        {
+            // Done in case the RPC method is called before the dependency injection
+            while (_database is null)
+            {
+                await UniTask.Yield();
+                if (this == false) return;
+            }
+
             PickupItem(_database.Get(id), pickupId, slot < 0 ? null : slot);
-        }
-
-        public IEnumerable<ItemBehaviourBase> GetAllBehaviours()
-        {
-            foreach (PickedUpItemEntry entry in _items.Values)
-            {
-                foreach (ItemBehaviourBase behaviour in entry.Behaviours)
-                {
-                    yield return behaviour;
-                }
-            }
-        }
-
-        public int GetInstanceCountOf(in ItemIdentifier id)
-        {
-            return _items.TryGetValue(id, out PickedUpItemEntry item) ? item.InstanceCount : 0;
-        }
-
-        public IEnumerable<ItemBehaviourBase> GetBehavioursOf(ItemIdentifier id)
-        {
-            return _items.TryGetValue(id, out PickedUpItemEntry item)
-                ? item.Behaviours
-                : Enumerable.Empty<ItemBehaviourBase>();
-        }
-
-        public void Handle(HealthChangedFromServer message, IMessageSender sender)
-        {
-            if (message.Target != Entity) return;
-
-            foreach (ItemBehaviourBase behaviour in GetAllBehaviours())
-            {
-                try
-                {
-                    behaviour.OnHealthChanged(
-                        message.From, message.OldState, message.AuthoritativeState);
-                }
-                catch (Exception ex) { Debug.LogException(ex); }
-            }
-        }
-
-        public void Handle(WeaponUsed message, IMessageSender sender)
-        {
-            if (message.Owner.Entity != Entity) return;
-
-            foreach (ItemBehaviourBase behaviour in GetAllBehaviours())
-            {
-                try { behaviour.OnFire(message); }
-                catch (Exception ex) { Debug.LogException(ex); }
-            }
-        }
-
-        public void PickupItem(IItemConfig item, in PickupId pickupId)
-        {
-            int? slot = item.Category is ItemCategory.Active
-                ? GetComponent<Active.ActiveItemOwnerBehaviour>()?.GetPickupSlot()
-                : null;
-
-            PickupItem(item, pickupId, slot);
         }
 
         private void PickupItem(IItemConfig item, in PickupId pickupId, int? slot)
@@ -156,6 +113,64 @@ namespace Tanks.Shared.Items
             foreach (ItemBehaviourBase behaviour in newBehaviours)
             {
                 try { behaviour.OnPickup(); }
+                catch (Exception ex) { Debug.LogException(ex); }
+            }
+        }
+
+        public void PickupItem(IItemConfig item, in PickupId pickupId)
+        {
+            int? slot = item.Category is ItemCategory.Active
+                ? GetComponent<Active.ActiveItemOwnerBehaviour>()?.GetPickupSlot()
+                : null;
+
+            PickupItem(item, pickupId, slot);
+        }
+
+        public IEnumerable<ItemBehaviourBase> GetAllBehaviours()
+        {
+            foreach (PickedUpItemEntry entry in _items.Values)
+            {
+                foreach (ItemBehaviourBase behaviour in entry.Behaviours)
+                {
+                    yield return behaviour;
+                }
+            }
+        }
+
+        public int GetInstanceCountOf(in ItemIdentifier id)
+        {
+            return _items.TryGetValue(id, out PickedUpItemEntry item) ? item.InstanceCount : 0;
+        }
+
+        public IEnumerable<ItemBehaviourBase> GetBehavioursOf(ItemIdentifier id)
+        {
+            return _items.TryGetValue(id, out PickedUpItemEntry item)
+                ? item.Behaviours
+                : Enumerable.Empty<ItemBehaviourBase>();
+        }
+
+        public void Handle(HealthChangedFromServer message, IMessageSender sender)
+        {
+            if (message.Target != Entity) return;
+
+            foreach (ItemBehaviourBase behaviour in GetAllBehaviours())
+            {
+                try
+                {
+                    behaviour.OnHealthChanged(
+                        message.From, message.OldState, message.AuthoritativeState);
+                }
+                catch (Exception ex) { Debug.LogException(ex); }
+            }
+        }
+
+        public void Handle(WeaponUsed message, IMessageSender sender)
+        {
+            if (message.Owner.Entity != Entity) return;
+
+            foreach (ItemBehaviourBase behaviour in GetAllBehaviours())
+            {
+                try { behaviour.OnFire(message); }
                 catch (Exception ex) { Debug.LogException(ex); }
             }
         }

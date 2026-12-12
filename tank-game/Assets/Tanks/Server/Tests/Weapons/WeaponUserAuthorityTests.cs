@@ -36,6 +36,30 @@ namespace Tanks.Server.Tests.Weapons
         }
 
         [Test]
+        public void Tick_GraphControlledAgentSkipsPlayerScheduler()
+        {
+            UnityEngine.GameObject agent = new UnityEngine.GameObject();
+            agent.SetActive(false);
+            try
+            {
+                IWeaponHolderBehaviour holder = Substitute.For<IWeaponHolderBehaviour>();
+                holder.GetBehaviour<AI.AgentGraphInitializer>()
+                    .Returns(agent.AddComponent<AI.AgentGraphInitializer>());
+
+                _component.Destroy();
+                _component = new WeaponUserAuthority();
+                _component.Initialize(holder);
+                _component.Tick(1, 0.1f);
+
+                holder.DidNotReceiveWithAnyArgs().WeaponTick(default, false, default);
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(agent);
+            }
+        }
+
+        [Test]
         public void Handle_IgnoresInputAlreadyProcessed()
         {
             _component.Scheduler.LastProcessedClientTick = 10;

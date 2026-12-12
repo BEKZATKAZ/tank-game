@@ -13,6 +13,7 @@
     "com.unity.2d.tilemap": "1.0.0",
     "com.unity.2d.tilemap.extras": "9.0.1",
     "com.unity.2d.tooling": "4.0.1",
+    "com.unity.behavior": "1.0.17",
     "com.unity.collab-proxy": "2.13.6",
     "com.unity.dedicated-server": "3.0.0",
     "com.unity.ide.rider": "3.0.40",
@@ -26,6 +27,7 @@
     "com.unity.netcode.gameobjects": "2.13.3",
     "com.unity.render-pipelines.universal": "17.6.0",
     "com.unity.services.ccd.management": "2.1.0",
+    "com.unity.services.cloudcode": "2.10.4",
     "com.unity.services.leaderboards": "2.3.4",
     "com.unity.services.multiplayer": "2.3.2",
     "com.unity.splines": "2.9.2",
@@ -64,7 +66,6 @@
     "com.unity.modules.unitywebrequesttexture": "1.0.0",
     "com.unity.modules.unitywebrequestwww": "1.0.0",
     "com.unity.modules.vectorgraphics": "1.0.0",
-    "com.unity.modules.video": "1.0.0",
-    "com.unity.services.cloudcode": "2.10.4"
+    "com.unity.modules.video": "1.0.0"
   }
 }

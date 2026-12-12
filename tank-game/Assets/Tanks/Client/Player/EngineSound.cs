@@ -1,12 +1,12 @@
 using Tanks.Audio;
 using Tanks.Client.Entities;
-using Tanks.Client.Input.Driving;
 using Tanks.Client.Rendering;
 using Tanks.Core.Helpers;
 using Tanks.Shared;
 using Tanks.Shared.Driving;
 using Tanks.Shared.Effects;
 using Tanks.Shared.Entities;
+using Tanks.Shared.Input;
 using Unity.Mathematics;
 
 namespace Tanks.Client.Player
@@ -14,25 +14,24 @@ namespace Tanks.Client.Player
     public sealed class EngineSound : NetworkComponent<ITankDriveBehaviour>
     {
         public EngineSound(
-            DriveCommandService input,
             IAudioFactory audioFactory,
             ICameraMainService cameraService,
             IClientEntityService clientEntityService)
         {
-            _input = input;
             _audioFactory = audioFactory;
             _cameraService = cameraService;
             _clientEntityService = clientEntityService;
             _clientEntityService.Changed += OnPossessedChanged;
         }
 
-        private readonly DriveCommandService _input;
         private readonly IAudioFactory _audioFactory;
         private readonly ICameraMainService _cameraService;
         private readonly IClientEntityService _clientEntityService;
-        private IEffectOwnerBehaviour _effectOwner;
 
+        private IInputProviderComponent<ManualDriveInput> _input;
+        private IEffectOwnerBehaviour _effectOwner;
         private IAudioInstance _instance;
+
         private float2 _lastPosition;
         private PositiveFloatOrZero _intensity;
 
@@ -47,7 +46,9 @@ namespace Tanks.Client.Player
 
         protected override void OnInitialize()
         {
+            _input = Behaviour.GetBehaviour<IInputProviderComponent<ManualDriveInput>>();
             _effectOwner = Behaviour.GetBehaviour<IEffectOwnerBehaviour>();
+
             _instance = _audioFactory.CreateInstance("event:/SFX/Engine/Engine_Default");
             _instance.SetVolume(0.5f);
 
@@ -60,9 +61,9 @@ namespace Tanks.Client.Player
             PositiveFloatOrZero target;
             float speed = 2;
 
-            if (Behaviour.IsLocalPlayer)
+            if (Behaviour.IsOwner)
             {
-                target = math.abs(_input.Current.Throttle);
+                target = math.abs(_input.Read().Throttle);
             }
             else
             {

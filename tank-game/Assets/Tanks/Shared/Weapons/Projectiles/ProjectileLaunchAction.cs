@@ -39,10 +39,7 @@ namespace Tanks.Server.Weapons.Projectiles
                     continue;
                 }
 
-                float t = (value - 0.5f) / Config.ProjectileCount;
-                float spread = Config.SpreadDegrees;
-
-                float offset = math.lerp(-spread, spread, t);
+                float offset = Config.GetSpreadOffset(value);
                 Angle rotation = (owner.ShotDirection ?? _muzzlePoint.WorldRotation) + Angle.FromDegrees(offset);
 
                 projectile.Transform.WorldPosition = _muzzlePoint.WorldPosition;

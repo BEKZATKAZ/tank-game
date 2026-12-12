@@ -1,6 +1,6 @@
-using System.Collections.Generic;
 using NSubstitute;
 using NUnit.Framework;
+using System.Collections.Generic;
 using Tanks.Client.GameModes.DangerZone;
 using Tanks.Client.Items;
 using Tanks.Client.Player;
@@ -48,6 +48,7 @@ namespace Tanks.UI.Tests.Gameplay
             _roster.Clear();
             _activeProjectiles.Clear();
             _grid = new GameObject("Minimap Grid", typeof(Grid));
+
             GameObject walls = new GameObject("Walls", typeof(Tilemap));
             Tilemap tilemap = walls.GetComponent<Tilemap>();
             _wall = ScriptableObject.CreateInstance<Tile>();
@@ -63,9 +64,10 @@ namespace Tanks.UI.Tests.Gameplay
 
             ISpectatorTargetProvider players =
                 Substitute.For<ISpectatorTargetProvider>();
+
             ITeamBehaviourService teams = Substitute.For<ITeamBehaviourService>();
-            _settings =
-                Substitute.For<ISessionSettingsService>();
+            _settings = Substitute.For<ISessionSettingsService>();
+
             IProjectilePoolService pool = Substitute.For<IProjectilePoolService>();
             _pickupSpawner = Substitute.For<IPickupSpawnBehaviour>();
             _itemDatabase = Substitute.For<IClientItemDatabase>();
@@ -74,6 +76,7 @@ namespace Tanks.UI.Tests.Gameplay
             players.GetTargets().Returns(_roster);
             teams.GetAllTeams().Returns(new[] { _localTeam });
             pool.GetActiveProjectiles().Returns(_activeProjectiles);
+
             _settings.GetSettings().Returns((ISessionSettings)null);
             _pickupSpawner.GetActivePickups().Returns(System.Array.Empty<IPickupBehaviour>());
 
@@ -83,7 +86,6 @@ namespace Tanks.UI.Tests.Gameplay
                 _bus, _tilemap, players, teams, _settings, pool, _pickupSpawner,
                 _itemDatabase, Substitute.For<ICurrentDangerZoneService>());
 
-            _tilemap.Subscribe();
             _bus.Publish(_map, null);
         }
 
@@ -92,6 +94,7 @@ namespace Tanks.UI.Tests.Gameplay
         {
             _viewModel.Dispose();
             _tilemap.Dispose();
+
             Object.DestroyImmediate(_grid);
             Object.DestroyImmediate(_wall);
         }
@@ -113,15 +116,16 @@ namespace Tanks.UI.Tests.Gameplay
             Assert.AreEqual(new Rect(0, 0.75f, 0.125f, 0.25f), wall);
             Assert.AreEqual(1, _viewModel.Tanks.Count);
             Assert.AreEqual((new Vector2(0.25f, 0.25f), new Vector2(0, -1),
-                    MinimapAffiliation.Local),
+                MinimapAffiliation.Local),
                 _viewModel.Tanks[0]);
-            Assert.IsEmpty(_viewModel.Pulses);
 
+            Assert.IsEmpty(_viewModel.Pulses);
             teammate.Transform.WorldPosition = new float2(6, 1);
+
             _viewModel.Tick(0);
 
             Assert.AreEqual((new Vector2(0.75f, 0.75f), new Vector2(0, -1),
-                    MinimapAffiliation.Teammate),
+                MinimapAffiliation.Teammate),
                 _viewModel.Tanks[0]);
         }
 
@@ -157,9 +161,10 @@ namespace Tanks.UI.Tests.Gameplay
         public void PlaygroundPulseSnapshotsPositionAndExpiresAfterLatestShot()
         {
             AddTank(new float2(1, 2), null, true);
-            IEntityBehaviour opponent = AddTank(new float2(7, 2), null);
 
+            IEntityBehaviour opponent = AddTank(new float2(7, 2), null);
             _viewModel.Initialize(TEST_PULSE_DURATION, true);
+
             Fire(opponent);
             opponent.Transform.WorldPosition = new float2(4, 1);
             _viewModel.Tick(TEST_PULSE_DURATION / 2);
@@ -173,7 +178,6 @@ namespace Tanks.UI.Tests.Gameplay
             Assert.AreEqual((new Vector2(0.5f, 0.75f), 0.5f), _viewModel.Pulses[0]);
 
             _viewModel.Tick(TEST_PULSE_DURATION / 2);
-
             Assert.IsEmpty(_viewModel.Pulses);
         }
 
@@ -215,10 +219,13 @@ namespace Tanks.UI.Tests.Gameplay
             tank.Transform.Returns(transform);
             tank.GetBehaviour<IWeaponHolderBehaviour>().Returns(weapon);
             tank.GetBehaviour<IHealthBehaviour>().Returns(health);
+
             transform.IsValid.Returns(true);
             transform.WorldPosition = position;
+
             muzzle.IsValid.Returns(true);
             muzzle.Right.Returns(new float2(0, 1));
+
             weapon.Entity.Returns(tank);
             weapon.MuzzlePoint.Returns(muzzle);
 

@@ -1,7 +1,7 @@
 using System;
 using Tanks.Audio;
-using Tanks.Client.Input;
 using Tanks.Shared;
+using Tanks.Shared.Input;
 using Tanks.Shared.Items.Active;
 using Tanks.Shared.Items.Data;
 using Tanks.Shared.Messaging;
@@ -14,17 +14,15 @@ namespace Tanks.Client.Items
         INetworkMessageHandler<ActiveItemDropped>,
         IMessageSender
     {
-        public ActiveItemUser(
-            IInputService<ItemInput> input, IAudioPlayer audioPlayer, IMessageBus bus)
+        public ActiveItemUser(IAudioPlayer audioPlayer, IMessageBus bus)
         {
-            _input = input;
             _audioPlayer = audioPlayer;
             _bus = bus;
         }
 
-        private readonly IInputService<ItemInput> _input;
         private readonly IAudioPlayer _audioPlayer;
         private readonly IMessageBus _bus;
+        private IInputProviderComponent<ItemInput> _input;
 
         private void TryUse()
         {
@@ -67,6 +65,11 @@ namespace Tanks.Client.Items
 
         protected override void OnInitialize()
         {
+            if (Behaviour.IsOwner)
+            {
+                _input = Behaviour.GetBehaviour<IInputProviderComponent<ItemInput>>();
+            }
+
             Behaviour.RegisterMessageHandler<ActiveItemUsed>(this);
             Behaviour.RegisterMessageHandler<ActiveItemDropped>(this);
         }

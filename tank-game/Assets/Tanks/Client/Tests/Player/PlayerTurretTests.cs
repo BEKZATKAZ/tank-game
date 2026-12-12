@@ -1,45 +1,57 @@
 ﻿using NSubstitute;
 using NUnit.Framework;
-using Tanks.Client.Input;
 using Tanks.Client.Player;
 using Tanks.Client.Rendering;
 using Tanks.Shared.Adapters;
 using Tanks.Shared.Driving;
+using Tanks.Shared.Input;
 using Unity.Mathematics;
 
 namespace Tanks.Client.Tests.Player
 {
     public class PlayerTurretTests
     {
-        private IInputService<TurretInput> _input;
-        private ICameraMainService _cameraService;
+        private IInputProviderComponent<TurretInput> _input;
         private ICamera _mainCamera;
         private PlayerTurret _component;
 
         [SetUp]
         public void Setup()
         {
-            _input = Substitute.For<IInputService<TurretInput>>();
-            _input.IsEnabled.Returns(true);
-            _cameraService = Substitute.For<ICameraMainService>();
-
-            _component = new PlayerTurret(_input, _cameraService);
-            _component.Initialize(Substitute.For<ITankTurretBehaviour>());
-            _component.Transform.Returns(Substitute.For<ITransform>());
-
+            _input = Substitute.For<IInputProviderComponent<TurretInput>>();
             _mainCamera = Substitute.For<ICamera>();
-            _cameraService.Get().Returns(_mainCamera);
+            ICameraMainService cameraService = Substitute.For<ICameraMainService>();
+            ITankTurretBehaviour behaviour = Substitute.For<ITankTurretBehaviour>();
+            ITransform transform = Substitute.For<ITransform>();
+
+            cameraService.Get().Returns(_mainCamera);
+            behaviour.IsLocalPlayer.Returns(true);
+            behaviour.Transform.Returns(transform);
+
+            behaviour.GetBehaviour<IInputProviderComponent<TurretInput>>()
+                .Returns(_input);
+
+            _component = new PlayerTurret(cameraService);
+
+            _component.Initialize(behaviour);
         }
 
         [Test]
-        public void Update_InputDisabled_DoesNotRotateTurret()
+        public void Initialize_WithoutInputProvider_DisablesTurret()
         {
-            _input.IsEnabled.Returns(false);
+            ITankTurretBehaviour behaviour = Substitute.For<ITankTurretBehaviour>();
+            ICameraMainService cameraService = Substitute.For<ICameraMainService>();
 
-            _component.Update(0.01f);
+            behaviour.IsLocalPlayer.Returns(true);
 
-            _input.DidNotReceive().Read();
-            _component.Behaviour.DidNotReceiveWithAnyArgs().Tick(default, default);
+            behaviour.GetBehaviour<IInputProviderComponent<TurretInput>>()
+                .Returns((IInputProviderComponent<TurretInput>)null);
+
+            PlayerTurret component = new PlayerTurret(cameraService);
+
+            component.Initialize(behaviour);
+
+            Assert.False(component.IsEnabled);
         }
 
         [TestCase(0.5f, 0)]

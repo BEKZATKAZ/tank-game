@@ -23,6 +23,8 @@ namespace Tanks.Server.Weapons
 
         protected override void OnTick(int tick, float tickDelta)
         {
+            if (Scheduler is null) return;
+
             if (_latestUnprocessedInput.HasValue)
             {
                 WeaponInput input = _latestUnprocessedInput.Value;
@@ -35,11 +37,18 @@ namespace Tanks.Server.Weapons
 
         protected override void OnDestroy()
         {
-            Scheduler.Dispose();
+            Scheduler?.Dispose();
         }
 
         protected override void OnInitialize()
         {
+            // Graph-controlled agents already advance once per Update.
+            if (Behaviour.GetBehaviour<AI.AgentGraphInitializer>())
+            {
+                IsEnabled = false;
+                return;
+            }
+
             Scheduler = new WeaponInputScheduler(
                 shoot: (shot, deltaTime) => Behaviour.WeaponTick(deltaTime, true, shot.Id, shot.Direction),
                 fallback: deltaTime => Behaviour.WeaponTick(deltaTime, false, default));

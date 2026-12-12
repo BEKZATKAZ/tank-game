@@ -19,6 +19,9 @@ namespace Tanks.Shared.Weapons.Projectiles
 
         private IUseAction _action;
 
+        public UseActionConfig Config => _config;
+        public ProjectileModuleCallbackFlags LaunchOn => _launchOn;
+
         public void Setup(ProjectileModuleCallbackFlags flags, IUseActionConfig config)
         {
             _launchOn = flags;

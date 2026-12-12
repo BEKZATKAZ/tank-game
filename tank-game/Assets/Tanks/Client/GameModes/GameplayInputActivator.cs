@@ -4,6 +4,7 @@ using Tanks.Client.Bootstrap;
 using Tanks.Client.Input;
 using Tanks.Shared;
 using Tanks.Shared.GameModes;
+using Tanks.Shared.Input;
 using Tanks.Shared.Messaging;
 
 namespace Tanks.Client.GameModes

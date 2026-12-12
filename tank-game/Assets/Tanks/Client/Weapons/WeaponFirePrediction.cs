@@ -1,6 +1,7 @@
 using Tanks.Client.Input;
 using Tanks.Shared;
 using Tanks.Shared.Adapters;
+using Tanks.Shared.Input;
 using Tanks.Shared.Weapons;
 using Tanks.Utils;
 

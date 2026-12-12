@@ -1,6 +1,7 @@
 using System;
 using Tanks.Client.Input.Bindings;
 using Tanks.Client.Input.Driving;
+using Tanks.Shared.Input;
 using UnityEngine.InputSystem;
 
 namespace Tanks.Client.Input

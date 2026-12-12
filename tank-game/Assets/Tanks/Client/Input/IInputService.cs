@@ -1,11 +1,7 @@
-﻿namespace Tanks.Client.Input
-{
-    public enum InputScheme
-    {
-        KeyboardAndMouse,
-        Gamepad
-    }
+﻿using Tanks.Shared.Input;
 
+namespace Tanks.Client.Input
+{
     public interface IInputService<T> where T : unmanaged
     {
         bool IsEnabled { get; }

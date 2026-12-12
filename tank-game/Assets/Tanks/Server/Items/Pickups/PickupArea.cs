@@ -49,8 +49,7 @@ namespace Tanks.Server.Items.Pickups
         {
             IItemConfig config = _database.Get(itemId);
 
-            if (config.Category is ItemCategory.Active &&
-                CanPickUpActive(owner, itemId) == false) return false;
+            if (CanPickUp(owner, config) == false) return false;
 
             IStatOwnerBehaviour statOwner = owner.GetBehaviour<IStatOwnerBehaviour>();
             owner.PickupItem(config, pickupId);
@@ -61,6 +60,12 @@ namespace Tanks.Server.Items.Pickups
             }
 
             return true;
+        }
+
+        public static bool CanPickUp(IItemOwnerBehaviour owner, IItemConfig config)
+        {
+            return owner is not null && (config.Category != ItemCategory.Active ||
+                CanPickUpActive(owner, config.Identifier));
         }
 
         private static bool CanPickUpActive(

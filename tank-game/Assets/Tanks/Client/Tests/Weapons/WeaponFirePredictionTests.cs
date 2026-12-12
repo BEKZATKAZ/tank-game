@@ -3,6 +3,7 @@ using NUnit.Framework;
 using Tanks.Client.Input;
 using Tanks.Client.Weapons;
 using Tanks.Shared.Adapters;
+using Tanks.Shared.Input;
 using Tanks.Shared.Weapons;
 
 namespace Tanks.Client.Tests.Weapons

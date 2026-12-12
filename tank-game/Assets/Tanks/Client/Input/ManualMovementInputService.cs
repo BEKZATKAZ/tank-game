@@ -3,6 +3,7 @@ using Tanks.Client.Input.Bindings;
 using Tanks.Core.Settings;
 using Tanks.Shared.Entities;
 using Tanks.Shared.Entities.Health;
+using Tanks.Shared.Input;
 using UnityEngine;
 using UnityEngine.InputSystem;
 

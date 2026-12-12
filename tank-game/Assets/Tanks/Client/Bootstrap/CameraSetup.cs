@@ -7,6 +7,7 @@ using Tanks.Shared;
 using Tanks.Shared.Adapters;
 using Tanks.Shared.Bootstrap;
 using Tanks.Shared.Generation;
+using Tanks.Shared.Input;
 using UnityEngine;
 
 namespace Tanks.Client.Bootstrap

@@ -32,6 +32,12 @@ namespace Tanks.Shared.Weapons.Data.Actions
         public ushort ProjectileCount => _projectileCount;
         public float SpreadDegrees => _spreadDegrees;
 
+        public float GetSpreadOffset(int projectileNumber)
+        {
+            float fraction = (projectileNumber - 0.5f) / _projectileCount;
+            return Mathf.Lerp(-_spreadDegrees, _spreadDegrees, fraction);
+        }
+
         public override IUseAction Create(ITransform muzzlePoint)
         {
             IProjectilePoolService pool = LifetimeScope

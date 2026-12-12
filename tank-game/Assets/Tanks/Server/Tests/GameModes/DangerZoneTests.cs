@@ -21,6 +21,7 @@ namespace Tanks.Server.Tests.GameModes
         private ISessionSettingsService _settings;
         private IDamageService _damageService;
         private DangerZone _component;
+        private DangerZoneBounds _bounds;
 
         [SetUp]
         public void Setup()
@@ -37,7 +38,9 @@ namespace Tanks.Server.Tests.GameModes
                 DamagePerSecond = 10
             });
 
-            _component = new DangerZone(_entityService, _bus, _settings, _damageService);
+            _bounds = new DangerZoneBounds();
+            _component = new DangerZone(
+                _entityService, _bus, _settings, _damageService, _bounds);
             _component.Initialize(Substitute.For<IDangerZoneBehaviour>());
         }
 
@@ -45,6 +48,28 @@ namespace Tanks.Server.Tests.GameModes
         public void TearDown()
         {
             _component.Destroy();
+        }
+
+        [Test]
+        public void Bounds_MatchDamageStateAndResetOnMapChange()
+        {
+            TilemapGenerated map = new TilemapGenerated
+            {
+                Bounds = new Bounds(new Vector3(5, 3), new Vector3(10, 6))
+            };
+
+            _component.Handle(map, null);
+            _component.Handle(new GameStartedFromServer(), null);
+            Assert.That(_bounds.IsActive, Is.False);
+
+            _component.Tick(1, _settings.GetSettings().DangerZone.StartDelaySeconds + 1);
+
+            Assert.That(_bounds.IsActive, Is.True);
+            _component.Behaviour.Received(1).SetCurrentState(_bounds.SafeArea.Value);
+
+            _component.Handle(map, null);
+
+            Assert.That(_bounds.IsActive, Is.False);
         }
 
         [Test]

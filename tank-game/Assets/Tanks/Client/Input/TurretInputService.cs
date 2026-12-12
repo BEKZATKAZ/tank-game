@@ -1,16 +1,9 @@
 using Tanks.Client.Input.Bindings;
-using Unity.Mathematics;
+using Tanks.Shared.Input;
 using UnityEngine;
 
 namespace Tanks.Client.Input
 {
-    public struct TurretInput
-    {
-        public float2 LookAtDirection;
-        public float2 PointerPosition;
-        public bool Fire;
-    }
-
     public sealed class TurretInputService : InputServiceBase<TurretInput>
     {
         public TurretInputService(IControlBindingService bindings = null)

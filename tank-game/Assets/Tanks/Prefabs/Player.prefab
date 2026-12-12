@@ -3179,6 +3179,8 @@ GameObject:
   - component: {fileID: 3292918371251932073}
   - component: {fileID: 708933980109114886}
   - component: {fileID: 4548154268584116575}
+  - component: {fileID: 933604208433153121}
+  - component: {fileID: 7786378524162026894}
   m_Layer: 3
   m_Name: Turret
   m_TagString: Untagged
@@ -3262,6 +3264,30 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Tanks.Shared::Tanks.Shared.Player.PlayerTurretBehaviour
   ShowTopMostFoldoutHeaderGroup: 1
+--- !u!114 &933604208433153121
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6365904690334269285}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 964aeb8335cfcc64cbef799da1a9c954, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Tanks.Client::Tanks.Client.Input.PlayerInputProviderComponent
+  _networkObject: {fileID: 224988897999633473}
+--- !u!1652712579 &7786378524162026894
+MultiplayerRolesData:
+  m_ObjectHideFlags: 2
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6365904690334269285}
+  m_GameObjectRolesMask: 3
+  m_ComponentsRolesMasks:
+  - m_Object: {fileID: 933604208433153121}
+    m_RolesMask: 1
 --- !u!1 &7926813336378549571
 GameObject:
   m_ObjectHideFlags: 0
@@ -3575,15 +3601,16 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2254764853037302780}
-  - component: {fileID: 900000000000000001}
   - component: {fileID: 954765486864109878}
   - component: {fileID: 1374316434624295161}
   - component: {fileID: 224988897999633473}
   - component: {fileID: -5868504751458930755}
   - component: {fileID: 4726866452998294922}
+  - component: {fileID: 3255731901152560199}
+  - component: {fileID: 900000000000000001}
+  - component: {fileID: 800330406925637}
   - component: {fileID: 3197157395556612071}
   - component: {fileID: 4951854778658437301}
-  - component: {fileID: 800330406925637}
   - component: {fileID: 7554069972906333062}
   - component: {fileID: 9163817232548363890}
   - component: {fileID: 7538523708768715558}
@@ -3624,23 +3651,6 @@ Transform:
   - {fileID: 360473143490545650}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &900000000000000001
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7983979346145053049}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 035004f38a92576fbe4857e53f7743a9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Tanks.Client::Tanks.Client.Player.CosmeticApplier
-  _bodySprite: {fileID: 998581430350831358}
-  _turretSprite: {fileID: 6982754619946961884}
-  _database: {fileID: 11400000, guid: 944a76525fd732d469a9b64ff6e8082e, type: 2}
-  _defaultBody: {fileID: 11400000, guid: eeda3558e2693ea4e960e2ae2d5b85a2, type: 2}
-  _defaultTurret: {fileID: 11400000, guid: b38527120af100c45af3a5b8fb00606a, type: 2}
 --- !u!61 &954765486864109878
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -3804,6 +3814,54 @@ MonoBehaviour:
   UseRigidBodyForMotion: 0
   AutoUpdateKinematicState: 1
   AutoSetKinematicOnDespawn: 1
+--- !u!114 &3255731901152560199
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7983979346145053049}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 964aeb8335cfcc64cbef799da1a9c954, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Tanks.Client::Tanks.Client.Input.PlayerInputProviderComponent
+  _networkObject: {fileID: 224988897999633473}
+--- !u!114 &900000000000000001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7983979346145053049}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 035004f38a92576fbe4857e53f7743a9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Tanks.Client::Tanks.Client.Player.CosmeticApplier
+  _bodySprite: {fileID: 998581430350831358}
+  _turretSprite: {fileID: 6982754619946961884}
+  _database: {fileID: 11400000, guid: 944a76525fd732d469a9b64ff6e8082e, type: 2}
+  _defaultBody: {fileID: 11400000, guid: eeda3558e2693ea4e960e2ae2d5b85a2, type: 2}
+  _defaultTurret: {fileID: 11400000, guid: b38527120af100c45af3a5b8fb00606a, type: 2}
+--- !u!114 &800330406925637
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7983979346145053049}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a175f31a2b87f6419230ed5336d9d02, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Tanks.Client::Tanks.Client.Entities.EntityVisuals
+  _config: {fileID: 11400000, guid: c9bfeada551588147aea6ab7dec70e5a, type: 2}
+  _customHitParticle: {fileID: 0}
+  _customDestroyParticle: {fileID: 0}
+  _bodySprites:
+  - {fileID: 998581430350831358}
+  - {fileID: 6982754619946961884}
 --- !u!114 &3197157395556612071
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3833,24 +3891,6 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   _initialHealth: 100
   _despawnOnZeroHealth: 1
---- !u!114 &800330406925637
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7983979346145053049}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6a175f31a2b87f6419230ed5336d9d02, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Tanks.Client::Tanks.Client.Entities.EntityVisuals
-  _config: {fileID: 11400000, guid: c9bfeada551588147aea6ab7dec70e5a, type: 2}
-  _customHitParticle: {fileID: 0}
-  _customDestroyParticle: {fileID: 0}
-  _bodySprites:
-  - {fileID: 998581430350831358}
-  - {fileID: 6982754619946961884}
 --- !u!114 &7554069972906333062
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3988,6 +4028,10 @@ MultiplayerRolesData:
   m_GameObjectRolesMask: 3
   m_ComponentsRolesMasks:
   - m_Object: {fileID: 800330406925637}
+    m_RolesMask: 1
+  - m_Object: {fileID: 3255731901152560199}
+    m_RolesMask: 1
+  - m_Object: {fileID: 900000000000000001}
     m_RolesMask: 1
 --- !u!1 &8209453605761370274
 GameObject:

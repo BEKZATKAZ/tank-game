@@ -1,4 +1,6 @@
 using NaughtyAttributes;
+using Tanks.Server.AI;
+using Tanks.Server.AI.Navigation;
 using Tanks.Server.Debriefing;
 using Tanks.Server.Entities;
 using Tanks.Server.GameModes;
@@ -55,6 +57,20 @@ namespace Tanks.Server.Bootstrap
             builder.Register<ServerLobbyTeams>(Lifetime.Singleton);
             builder.Register<ILagCompensationService, LagCompensationService>(Lifetime.Singleton);
             builder.Register<IDamageService, AuthoritativeDamageService>(Lifetime.Singleton);
+            builder.Register<INavigationGridService, NavigationGridService>(
+                Lifetime.Singleton);
+
+            builder.Register<DangerZoneBounds>(Lifetime.Singleton);
+            builder.Register<AgentRoutePlanner>(Lifetime.Singleton);
+            builder.Register<IBotDangerZoneService, BotDangerZoneService>(
+                Lifetime.Singleton);
+
+            builder.Register<IPathfindingService, AStarPathfindingService>(
+                Lifetime.Singleton);
+
+            builder.RegisterBuildCallback(resolver =>
+                resolver.Resolve<INavigationGridService>());
+
             builder.Register<ICrateGenerator, CrateGenerator>(Lifetime.Singleton);
             builder.Register<IEntitySpawner, EntitySpawner>(Lifetime.Singleton);
             builder.Register<IServerGameModeService, ServerGameModeService>(

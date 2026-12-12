@@ -7,7 +7,6 @@ using Tanks.Client.GameModes;
 using Tanks.Client.GameModes.DangerZone;
 using Tanks.Client.Input;
 using Tanks.Client.Input.Bindings;
-using Tanks.Client.Input.Driving;
 using Tanks.Client.Items;
 using Tanks.Client.Player;
 using Tanks.Client.Rendering;
@@ -18,6 +17,7 @@ using Tanks.Localization;
 using Tanks.Shared.Bootstrap;
 using Tanks.Shared.Entities.Health;
 using Tanks.Shared.Generation;
+using Tanks.Shared.Input;
 using Tanks.Shared.Items.Pickups;
 using Unity.Multiplayer;
 using UnityEngine;
@@ -44,8 +44,6 @@ namespace Tanks.Client.Bootstrap
             RegisterPickupSpawner(builder);
 
             builder.Register<IControlBindingService, ControlBindingService>(Lifetime.Singleton);
-            builder.Register<DirectionalDriveResolverService>(Lifetime.Singleton);
-            builder.Register<DriveCommandService>(Lifetime.Singleton);
 
             builder.RegisterAudio(Lifetime.Singleton);
             builder.Register<ClientConnectionRecoveryService>(Lifetime.Singleton);
@@ -70,16 +68,7 @@ namespace Tanks.Client.Bootstrap
             builder.Register<ISpectatorTargetProvider, SpectatorTargetProvider>(Lifetime.Singleton);
 
             builder.Register<IClientItemDatabase, ClientItemDatabase>(Lifetime.Singleton);
-            builder.Register<CurrentTilemapService>(Lifetime.Singleton)
-                .AsSelf()
-                .As<ICurrentTilemapService>();
-            builder.RegisterBuildCallback(resolver =>
-                resolver.Resolve<CurrentTilemapService>().Subscribe());
-            builder.Register<CurrentDangerZoneService>(Lifetime.Singleton)
-                .AsSelf()
-                .As<ICurrentDangerZoneService>();
-            builder.RegisterBuildCallback(resolver =>
-                resolver.Resolve<CurrentDangerZoneService>().Subscribe());
+            builder.Register<ICurrentDangerZoneService, CurrentDangerZoneService>(Lifetime.Singleton);
 
             builder.Register<IHitstopService, HitstopService>(Lifetime.Singleton);
             builder.Register<IStressService, StressService>(Lifetime.Singleton);
