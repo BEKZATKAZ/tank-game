@@ -22,7 +22,9 @@ namespace Tanks.Server.AI.Actions
 
         [SerializeReference] public BlackboardVariable<AgentNavigationComponent> Navigation;
         [SerializeReference] public BlackboardVariable<float> FireDelaySeconds;
+        [SerializeReference] public BlackboardVariable<bool> RequireAim = new(true);
 
+        private BotCombat _stationaryCombat;
         private int? _lastShotId;
         private float _reloadDelay;
         private Transform _visibleTarget;
@@ -35,7 +37,7 @@ namespace Tanks.Server.AI.Actions
             float deltaTime = Time.deltaTime * Weapon.Value.GetDeltaMultiplier();
             _reloadDelay -= deltaTime;
 
-            if (IsReadyToFire() && _reloadDelay <= 0)
+            if (IsReadyToFire(Weapon.Value) && _reloadDelay <= 0)
             {
                 _lastShotId ??= GameObject.GetEntityId().GetHashCode() * 10000;
                 _lastShotId = _lastShotId.Value + 1;
@@ -62,18 +64,24 @@ namespace Tanks.Server.AI.Actions
             return Status.Success;
         }
 
-        private bool IsReadyToFire()
+        private bool IsReadyToFire(IWeaponHolderBehaviour weapon)
         {
             AgentNavigationComponent navigation = Navigation?.Value;
             Transform target = Target?.Value;
+
+            BotCombat combat = navigation
+                ? navigation.Combat
+                : (_stationaryCombat ??= new BotCombat());
+
             bool visible = false;
-            bool aimed = navigation && target &&
-                navigation.Combat.CanFire(Weapon.Value, target, out visible);
+            bool aimed = target &&
+                combat.CanFire(weapon, target, out visible, RequireAim?.Value ?? true);
 
             return UpdateFireDelay(visible ? target : null, aimed, Time.time) &&
-                (target.GetComponent<ITeamParticipantBehaviour>() != null ||
+                (navigation == false ||
+                 target.GetComponent<ITeamParticipantBehaviour>() != null ||
                  (navigation.IsHoldingPosition &&
-                  math.lengthsq(Weapon.Value.Velocity.Linear) < 0.01f));
+                  math.lengthsq(weapon.Velocity.Linear) < 0.01f));
         }
 
         private bool UpdateFireDelay(Transform visibleTarget, bool aimed, float now)

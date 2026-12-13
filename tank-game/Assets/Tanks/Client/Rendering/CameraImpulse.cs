@@ -9,7 +9,7 @@ namespace Tanks.Client.Rendering
     {
         public CameraImpulse(
             float2 position,
-            PositiveFloat amplitude,
+            PositiveFloatOrZero amplitude,
             PositiveFloat frequency,
             PositiveFloat radius,
             PositiveFloat duration)

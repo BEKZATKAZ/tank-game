@@ -1,0 +1,929 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-591989561634163215
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2dd922ae02c94c87a66e46a10a7319b9, type: 3}
+  m_Name: FaithfulTurret Blackboard
+  m_EditorClassIdentifier: Unity.Behavior.Authoring::Unity.Behavior.BehaviorBlackboardAuthoringAsset
+  AssetID:
+    m_Value0: 4944857191508056549
+    m_Value1: 11224209176501139704
+  m_Variables:
+  - rid: 7000036680006107136
+  - rid: 7000036680006107184
+  - rid: 7000036680006107304
+  - rid: 7000036680006107160
+  - rid: 7000036680006107199
+  m_VersionTimestamp: 639327557692514597
+  m_CommandBuffer:
+    m_Commands: []
+  m_RuntimeBlackboardAsset: {fileID: 61401186549150828}
+  references:
+    version: 2
+    RefIds:
+    - rid: 7000036680006107136
+      type: {class: 'TypedVariableModel`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        ID:
+          m_Value0: 1
+          m_Value1: 0
+        Name: Self
+        IsExposed: 1
+        m_IsShared: 0
+        m_Value: {fileID: 0}
+    - rid: 7000036680006107160
+      type: {class: 'TypedVariableModel`1[[Tanks.Shared.Weapons.WeaponHolderBehaviour, Tanks.Shared]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        ID:
+          m_Value0: 14482636962007683481
+          m_Value1: 9222148878446996882
+        Name: WeaponHolder
+        IsExposed: 1
+        m_IsShared: 0
+        m_Value: {fileID: 0}
+    - rid: 7000036680006107184
+      type: {class: 'TypedVariableModel`1[[Tanks.Shared.Entities.EntityBehaviour, Tanks.Shared]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        ID:
+          m_Value0: 7775859292231035358
+          m_Value1: 11226449268899252754
+        Name: EntitySelf
+        IsExposed: 1
+        m_IsShared: 0
+        m_Value: {fileID: 0}
+    - rid: 7000036680006107199
+      type: {class: 'TypedVariableModel`1[[UnityEngine.Transform, UnityEngine.CoreModule]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        ID:
+          m_Value0: 6413936233142857566
+          m_Value1: 9146933303145987954
+        Name: Target
+        IsExposed: 0
+        m_IsShared: 0
+        m_Value: {fileID: 0}
+    - rid: 7000036680006107304
+      type: {class: 'TypedVariableModel`1[[Tanks.Server.AI.AgentTurretComponent, Tanks.Server]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        ID:
+          m_Value0: 3202814484306717237
+          m_Value1: 8926862913710682725
+        Name: Turret
+        IsExposed: 1
+        m_IsShared: 0
+        m_Value: {fileID: 0}
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bad8f2220607dac4db5082ff333fafb8, type: 3}
+  m_Name: FaithfulTurret
+  m_EditorClassIdentifier: Unity.Behavior.Authoring::Unity.Behavior.BehaviorAuthoringGraph
+  Blackboard: {fileID: -591989561634163215}
+  m_Description: 
+  m_Nodes:
+  - rid: 7000036680006107137
+  - rid: 7000036680006107145
+  - rid: 7000036680006107172
+  - rid: 7000036680006107240
+  m_VersionTimestamp: 639327815393624477
+  m_SerializedVersion: 3
+  m_DebugInfo: {fileID: 2728497995756765475}
+  m_RuntimeGraph: {fileID: 869841218158373164}
+  AssetID:
+    m_Value0: 4944857191508056549
+    m_Value1: 11224209176501139704
+  Story:
+    Story: 
+    StoryVariableNames: []
+    Variables: []
+  m_NodeModelsInfo:
+  - Name: On Start
+    Story: 
+    RuntimeTypeString: Unity.Behavior.Start, Unity.Behavior, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    RuntimeTypeID:
+      m_Value0: 3335272451348827663
+      m_Value1: 11549843281177505721
+    Variables: []
+    NamedChildren: []
+    IsPlaceholder: 0
+  - Name: UseWeapon
+    Story: Agent fires [Weapon] at [Target] after [FireDelaySeconds] seconds
+    RuntimeTypeString: Tanks.Server.AI.Actions.UseWeaponAction, Tanks.Server, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    RuntimeTypeID:
+      m_Value0: 3208338823005495908
+      m_Value1: 7431491103730740044
+    Variables:
+    - Name: Weapon
+      Type:
+        m_SerializableType: Tanks.Shared.Weapons.WeaponHolderBehaviour, Tanks.Shared, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+      Tooltip: 
+    - Name: Target
+      Type:
+        m_SerializableType: UnityEngine.Transform, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+      Tooltip: 
+    - Name: Navigation
+      Type:
+        m_SerializableType: Tanks.Server.AI.AgentNavigationComponent, Tanks.Server, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+      Tooltip: 
+    - Name: FireDelaySeconds
+      Type:
+        m_SerializableType: System.Single, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+      Tooltip: 
+    NamedChildren: []
+    IsPlaceholder: 0
+  - Name: Look For Player
+    Story: '[Agent] searches for [Target] within [Range] using [RayCount] rays'
+    RuntimeTypeString: Tanks.Server.AI.Actions.LookForPlayerAction, Tanks.Server, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    RuntimeTypeID:
+      m_Value0: 16439599183084416571
+      m_Value1: 12887817444992460480
+    Variables:
+    - Name: Agent
+      Type:
+        m_SerializableType: Tanks.Shared.Entities.EntityBehaviour, Tanks.Shared, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+      Tooltip: 
+    - Name: Navigation
+      Type:
+        m_SerializableType: Tanks.Server.AI.AgentNavigationComponent, Tanks.Server, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+      Tooltip: 
+    - Name: Target
+      Type:
+        m_SerializableType: UnityEngine.Transform, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+      Tooltip: 
+    - Name: OutsideAim
+      Type:
+        m_SerializableType: UnityEngine.Transform, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+      Tooltip: 
+    - Name: Range
+      Type:
+        m_SerializableType: System.Single, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+      Tooltip: 
+    - Name: RayCount
+      Type:
+        m_SerializableType: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+      Tooltip: 
+    NamedChildren: []
+    IsPlaceholder: 0
+  - Name: TurnTurret
+    Story: '[Turret] turns towards [Target]'
+    RuntimeTypeString: Tanks.Server.AI.Actions.TurnTurretAction, Tanks.Server, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    RuntimeTypeID:
+      m_Value0: 1600609951134871005
+      m_Value1: 11648210812711922721
+    Variables:
+    - Name: Turret
+      Type:
+        m_SerializableType: Tanks.Server.AI.AgentTurretComponent, Tanks.Server, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+      Tooltip: 
+    - Name: Target
+      Type:
+        m_SerializableType: UnityEngine.Transform, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+      Tooltip: 
+    NamedChildren: []
+    IsPlaceholder: 0
+  m_Blackboards: []
+  m_MainBlackboardAuthoringAsset: {fileID: -591989561634163215}
+  m_CommandBuffer:
+    m_Commands: []
+  m_SubgraphsInfo: []
+  m_BlackboardMissingManagedRef: 0
+  m_GraphMissingManagedRef: 0
+  m_HasMissingTypeInManagedRef: 0
+  m_EnumDependencyCache:
+    Entries: []
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 7000036680006107137
+      type: {class: StartNodeModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        Position: {x: 0, y: 0}
+        ID:
+          m_Value0: 9156665734027615073
+          m_Value1: 8502930382847009708
+        Parents: []
+        PortModels:
+        - rid: 7000036680006107138
+        NodeType:
+          m_SerializableType: Unity.Behavior.Start, Unity.Behavior, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        NodeTypeID:
+          m_Value0: 3335272451348827663
+          m_Value1: 11549843281177505721
+        m_FieldValues: []
+        Repeat: 1
+        AllowMultipleRepeatsPerTick: 0
+    - rid: 7000036680006107138
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        m_Name: OutputPort
+        m_PortDataFlowType: 1
+        m_IsFloating: 0
+        m_NodeModel:
+          rid: 7000036680006107137
+        m_Connections:
+        - rid: 7000036680006107173
+    - rid: 7000036680006107145
+      type: {class: ActionNodeModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        Position: {x: -0.39997095, y: 386.55887}
+        ID:
+          m_Value0: 16247362832516639129
+          m_Value1: 9476511919564056984
+        Parents: []
+        PortModels:
+        - rid: 7000036680006107146
+        - rid: 7000036680006107147
+        NodeType:
+          m_SerializableType: Tanks.Server.AI.Actions.UseWeaponAction, Tanks.Server, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        NodeTypeID:
+          m_Value0: 3208338823005495908
+          m_Value1: 7431491103730740044
+        m_FieldValues:
+        - rid: 7000036680006107148
+        - rid: 7000036680006107149
+        - rid: 7000036680006107150
+        - rid: 7000036680006107151
+    - rid: 7000036680006107146
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        m_Name: InputPort
+        m_PortDataFlowType: 0
+        m_IsFloating: 0
+        m_NodeModel:
+          rid: 7000036680006107145
+        m_Connections:
+        - rid: 7000036680006107242
+    - rid: 7000036680006107147
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        m_Name: OutputPort
+        m_PortDataFlowType: 1
+        m_IsFloating: 0
+        m_NodeModel:
+          rid: 7000036680006107145
+        m_Connections: []
+    - rid: 7000036680006107148
+      type: {class: BehaviorGraphNodeModel/FieldModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        FieldName: Weapon
+        Type:
+          m_SerializableType: Tanks.Shared.Weapons.WeaponHolderBehaviour, Tanks.Shared, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        LocalValue:
+          rid: 7000036680006107152
+        LinkedVariable:
+          rid: 7000036680006107168
+    - rid: 7000036680006107149
+      type: {class: BehaviorGraphNodeModel/FieldModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        FieldName: Target
+        Type:
+          m_SerializableType: UnityEngine.Transform, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        LocalValue:
+          rid: 7000036680006107153
+        LinkedVariable:
+          rid: 7000036680006107216
+    - rid: 7000036680006107150
+      type: {class: BehaviorGraphNodeModel/FieldModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        FieldName: Navigation
+        Type:
+          m_SerializableType: Tanks.Server.AI.AgentNavigationComponent, Tanks.Server, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        LocalValue:
+          rid: 7000036680006107154
+        LinkedVariable:
+          rid: -2
+    - rid: 7000036680006107151
+      type: {class: BehaviorGraphNodeModel/FieldModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        FieldName: FireDelaySeconds
+        Type:
+          m_SerializableType: System.Single, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+        LocalValue:
+          rid: 7000036680006107155
+        LinkedVariable:
+          rid: -2
+    - rid: 7000036680006107152
+      type: {class: 'BlackboardVariable`1[[Tanks.Shared.Weapons.WeaponHolderBehaviour, Tanks.Shared]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: {fileID: 0}
+    - rid: 7000036680006107153
+      type: {class: 'BlackboardVariable`1[[UnityEngine.Transform, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: {fileID: 0}
+    - rid: 7000036680006107154
+      type: {class: 'BlackboardVariable`1[[Tanks.Server.AI.AgentNavigationComponent, Tanks.Server]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: {fileID: 0}
+    - rid: 7000036680006107155
+      type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: 0.3
+    - rid: 7000036680006107168
+      type: {class: 'TypedVariableModel`1[[Tanks.Shared.Weapons.WeaponHolderBehaviour, Tanks.Shared]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        ID:
+          m_Value0: 14482636962007683481
+          m_Value1: 9222148878446996882
+        Name: WeaponHolder
+        IsExposed: 1
+        m_IsShared: 0
+        m_Value: {fileID: 0}
+    - rid: 7000036680006107172
+      type: {class: ActionNodeModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        Position: {x: -0.39990783, y: 133.24428}
+        ID:
+          m_Value0: 8179284236454638579
+          m_Value1: 17753787588470000027
+        Parents: []
+        PortModels:
+        - rid: 7000036680006107173
+        - rid: 7000036680006107174
+        NodeType:
+          m_SerializableType: Tanks.Server.AI.Actions.LookForPlayerAction, Tanks.Server, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        NodeTypeID:
+          m_Value0: 16439599183084416571
+          m_Value1: 12887817444992460480
+        m_FieldValues:
+        - rid: 7000036680006107175
+        - rid: 7000036680006107176
+        - rid: 7000036680006107177
+        - rid: 7000036680006107178
+        - rid: 7000036680006107401
+        - rid: 7000036680006107404
+    - rid: 7000036680006107173
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        m_Name: InputPort
+        m_PortDataFlowType: 0
+        m_IsFloating: 0
+        m_NodeModel:
+          rid: 7000036680006107172
+        m_Connections:
+        - rid: 7000036680006107138
+    - rid: 7000036680006107174
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        m_Name: OutputPort
+        m_PortDataFlowType: 1
+        m_IsFloating: 0
+        m_NodeModel:
+          rid: 7000036680006107172
+        m_Connections:
+        - rid: 7000036680006107241
+    - rid: 7000036680006107175
+      type: {class: BehaviorGraphNodeModel/FieldModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        FieldName: Agent
+        Type:
+          m_SerializableType: Tanks.Shared.Entities.EntityBehaviour, Tanks.Shared, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        LocalValue:
+          rid: 7000036680006107179
+        LinkedVariable:
+          rid: 7000036680006107194
+    - rid: 7000036680006107176
+      type: {class: BehaviorGraphNodeModel/FieldModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        FieldName: Navigation
+        Type:
+          m_SerializableType: Tanks.Server.AI.AgentNavigationComponent, Tanks.Server, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        LocalValue:
+          rid: 7000036680006107180
+        LinkedVariable:
+          rid: -2
+    - rid: 7000036680006107177
+      type: {class: BehaviorGraphNodeModel/FieldModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        FieldName: Target
+        Type:
+          m_SerializableType: UnityEngine.Transform, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        LocalValue:
+          rid: 7000036680006107181
+        LinkedVariable:
+          rid: 7000036680006107216
+    - rid: 7000036680006107178
+      type: {class: BehaviorGraphNodeModel/FieldModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        FieldName: OutsideAim
+        Type:
+          m_SerializableType: UnityEngine.Transform, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        LocalValue:
+          rid: 7000036680006107182
+        LinkedVariable:
+          rid: -2
+    - rid: 7000036680006107179
+      type: {class: 'BlackboardVariable`1[[Tanks.Shared.Entities.EntityBehaviour, Tanks.Shared]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: {fileID: 0}
+    - rid: 7000036680006107180
+      type: {class: 'BlackboardVariable`1[[Tanks.Server.AI.AgentNavigationComponent, Tanks.Server]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: {fileID: 0}
+    - rid: 7000036680006107181
+      type: {class: 'BlackboardVariable`1[[UnityEngine.Transform, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: {fileID: 0}
+    - rid: 7000036680006107182
+      type: {class: 'BlackboardVariable`1[[UnityEngine.Transform, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: {fileID: 0}
+    - rid: 7000036680006107194
+      type: {class: 'TypedVariableModel`1[[Tanks.Shared.Entities.EntityBehaviour, Tanks.Shared]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        ID:
+          m_Value0: 7775859292231035358
+          m_Value1: 11226449268899252754
+        Name: EntitySelf
+        IsExposed: 1
+        m_IsShared: 0
+        m_Value: {fileID: 0}
+    - rid: 7000036680006107216
+      type: {class: 'TypedVariableModel`1[[UnityEngine.Transform, UnityEngine.CoreModule]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        ID:
+          m_Value0: 6413936233142857566
+          m_Value1: 9146933303145987954
+        Name: Target
+        IsExposed: 0
+        m_IsShared: 0
+        m_Value: {fileID: 0}
+    - rid: 7000036680006107240
+      type: {class: ActionNodeModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        Position: {x: -0.88537973, y: 254.24478}
+        ID:
+          m_Value0: 17767028319085406233
+          m_Value1: 18412992289988560387
+        Parents: []
+        PortModels:
+        - rid: 7000036680006107241
+        - rid: 7000036680006107242
+        NodeType:
+          m_SerializableType: Tanks.Server.AI.Actions.TurnTurretAction, Tanks.Server, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        NodeTypeID:
+          m_Value0: 1600609951134871005
+          m_Value1: 11648210812711922721
+        m_FieldValues:
+        - rid: 7000036680006107243
+        - rid: 7000036680006107244
+    - rid: 7000036680006107241
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        m_Name: InputPort
+        m_PortDataFlowType: 0
+        m_IsFloating: 0
+        m_NodeModel:
+          rid: 7000036680006107240
+        m_Connections:
+        - rid: 7000036680006107174
+    - rid: 7000036680006107242
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        m_Name: OutputPort
+        m_PortDataFlowType: 1
+        m_IsFloating: 0
+        m_NodeModel:
+          rid: 7000036680006107240
+        m_Connections:
+        - rid: 7000036680006107146
+    - rid: 7000036680006107243
+      type: {class: BehaviorGraphNodeModel/FieldModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        FieldName: Turret
+        Type:
+          m_SerializableType: Tanks.Server.AI.AgentTurretComponent, Tanks.Server, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        LocalValue:
+          rid: 7000036680006107245
+        LinkedVariable:
+          rid: 7000036680006107328
+    - rid: 7000036680006107244
+      type: {class: BehaviorGraphNodeModel/FieldModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        FieldName: Target
+        Type:
+          m_SerializableType: UnityEngine.Transform, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        LocalValue:
+          rid: 7000036680006107246
+        LinkedVariable:
+          rid: 7000036680006107216
+    - rid: 7000036680006107245
+      type: {class: 'BlackboardVariable`1[[Tanks.Server.AI.AgentTurretComponent, Tanks.Server]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: {fileID: 0}
+    - rid: 7000036680006107246
+      type: {class: 'BlackboardVariable`1[[UnityEngine.Transform, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: {fileID: 0}
+    - rid: 7000036680006107328
+      type: {class: 'TypedVariableModel`1[[Tanks.Server.AI.AgentTurretComponent, Tanks.Server]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        ID:
+          m_Value0: 3202814484306717237
+          m_Value1: 8926862913710682725
+        Name: Turret
+        IsExposed: 1
+        m_IsShared: 0
+        m_Value: {fileID: 0}
+    - rid: 7000036680006107400
+      type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: 10
+    - rid: 7000036680006107401
+      type: {class: BehaviorGraphNodeModel/FieldModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        FieldName: Range
+        Type:
+          m_SerializableType: System.Single, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+        LocalValue:
+          rid: 7000036680006107400
+        LinkedVariable:
+          rid: -2
+    - rid: 7000036680006107403
+      type: {class: 'BlackboardVariable`1[[System.Int32, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: 40
+    - rid: 7000036680006107404
+      type: {class: BehaviorGraphNodeModel/FieldModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        FieldName: RayCount
+        Type:
+          m_SerializableType: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+        LocalValue:
+          rid: 7000036680006107403
+        LinkedVariable:
+          rid: -2
+--- !u!114 &61401186549150828
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c02bb70996b49eba31d0c206e28da24, type: 3}
+  m_Name: FaithfulTurret Blackboard
+  m_EditorClassIdentifier: Unity.Behavior::Unity.Behavior.RuntimeBlackboardAsset
+  VersionTimestamp: 639327557692514597
+  AssetID:
+    m_Value0: 0
+    m_Value1: 0
+  m_Blackboard:
+    m_Variables:
+    - rid: 7000036680006107139
+    - rid: 7000036680006107185
+    - rid: 7000036680006107305
+    - rid: 7000036680006107161
+    - rid: 7000036680006107200
+  m_SharedBlackboardVariableGuids: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 7000036680006107139
+      type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 1
+          m_Value1: 0
+        Name: Self
+        m_Value: {fileID: 0}
+    - rid: 7000036680006107161
+      type: {class: 'BlackboardVariable`1[[Tanks.Shared.Weapons.WeaponHolderBehaviour, Tanks.Shared]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 14482636962007683481
+          m_Value1: 9222148878446996882
+        Name: WeaponHolder
+        m_Value: {fileID: 0}
+    - rid: 7000036680006107185
+      type: {class: 'BlackboardVariable`1[[Tanks.Shared.Entities.EntityBehaviour, Tanks.Shared]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 7775859292231035358
+          m_Value1: 11226449268899252754
+        Name: EntitySelf
+        m_Value: {fileID: 0}
+    - rid: 7000036680006107200
+      type: {class: 'BlackboardVariable`1[[UnityEngine.Transform, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 6413936233142857566
+          m_Value1: 9146933303145987954
+        Name: Target
+        m_Value: {fileID: 0}
+    - rid: 7000036680006107305
+      type: {class: 'BlackboardVariable`1[[Tanks.Server.AI.AgentTurretComponent, Tanks.Server]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 3202814484306717237
+          m_Value1: 8926862913710682725
+        Name: Turret
+        m_Value: {fileID: 0}
+--- !u!114 &869841218158373164
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: db920e62f70f420bb33c771449926fa4, type: 3}
+  m_Name: FaithfulTurret
+  m_EditorClassIdentifier: Unity.Behavior::Unity.Behavior.BehaviorGraph
+  Graphs:
+  - rid: 7000036680006107140
+  m_DebugInfo: {fileID: 2728497995756765475}
+  m_WasCompileWithPlaceholderNode: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 7000036680006107140
+      type: {class: BehaviorGraphModule, ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        AuthoringAssetID:
+          m_Value0: 4944857191508056549
+          m_Value1: 11224209176501139704
+        m_DebugInfo: {fileID: 2728497995756765475}
+        BlackboardReference:
+          rid: 7000036680006107141
+        BlackboardGroupReferences: []
+        Root:
+          rid: 7000036680378351838
+        m_VersionTimestamp: 639327815393624477
+    - rid: 7000036680006107141
+      type: {class: BlackboardReference, ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        m_Blackboard:
+          rid: 7000036680006107143
+        m_Source: {fileID: 61401186549150828}
+    - rid: 7000036680006107143
+      type: {class: Blackboard, ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        m_Variables:
+        - rid: 7000036680378351840
+        - rid: 7000036680378351841
+        - rid: 7000036680378351842
+        - rid: 7000036680378351843
+        - rid: 7000036680378351844
+    - rid: 7000036680378351838
+      type: {class: Start, ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        ID:
+          m_Value0: 9156665734027615073
+          m_Value1: 8502930382847009708
+        Graph:
+          rid: 7000036680006107140
+        m_Parent:
+          rid: -2
+        m_Child:
+          rid: 7000036680378351839
+        Repeat: 1
+        AllowMultipleRepeatsPerTick: 0
+    - rid: 7000036680378351839
+      type: {class: SequenceComposite, ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        ID:
+          m_Value0: 8179284236454638579
+          m_Value1: 17753787588470000027
+        Graph:
+          rid: 7000036680006107140
+        m_Parent:
+          rid: 7000036680378351838
+        m_Children:
+        - rid: 7000036680378351845
+        - rid: 7000036680378351846
+        m_RegisteredObservers: []
+    - rid: 7000036680378351840
+      type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 1
+          m_Value1: 0
+        Name: Self
+        m_Value: {fileID: 0}
+    - rid: 7000036680378351841
+      type: {class: 'BlackboardVariable`1[[Tanks.Shared.Entities.EntityBehaviour, Tanks.Shared]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 7775859292231035358
+          m_Value1: 11226449268899252754
+        Name: EntitySelf
+        m_Value: {fileID: 0}
+    - rid: 7000036680378351842
+      type: {class: 'BlackboardVariable`1[[Tanks.Server.AI.AgentTurretComponent, Tanks.Server]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 3202814484306717237
+          m_Value1: 8926862913710682725
+        Name: Turret
+        m_Value: {fileID: 0}
+    - rid: 7000036680378351843
+      type: {class: 'BlackboardVariable`1[[Tanks.Shared.Weapons.WeaponHolderBehaviour, Tanks.Shared]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 14482636962007683481
+          m_Value1: 9222148878446996882
+        Name: WeaponHolder
+        m_Value: {fileID: 0}
+    - rid: 7000036680378351844
+      type: {class: 'BlackboardVariable`1[[UnityEngine.Transform, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 6413936233142857566
+          m_Value1: 9146933303145987954
+        Name: Target
+        m_Value: {fileID: 0}
+    - rid: 7000036680378351845
+      type: {class: LookForPlayerAction, ns: Tanks.Server.AI.Actions, asm: Tanks.Server}
+      data:
+        ID:
+          m_Value0: 8179284236454638579
+          m_Value1: 17753787588470000027
+        Graph:
+          rid: 7000036680006107140
+        m_Parent:
+          rid: 7000036680378351839
+        Agent:
+          rid: 7000036680378351841
+        Navigation:
+          rid: 7000036680378351847
+        Target:
+          rid: 7000036680378351844
+        OutsideAim:
+          rid: 7000036680378351848
+        Range:
+          rid: 7000036680378351849
+        RayCount:
+          rid: 7000036680378351850
+    - rid: 7000036680378351846
+      type: {class: SequenceComposite, ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        ID:
+          m_Value0: 17767028319085406233
+          m_Value1: 18412992289988560387
+        Graph:
+          rid: 7000036680006107140
+        m_Parent:
+          rid: 7000036680378351839
+        m_Children:
+        - rid: 7000036680378351851
+        - rid: 7000036680378351852
+        m_RegisteredObservers: []
+    - rid: 7000036680378351847
+      type: {class: 'BlackboardVariable`1[[Tanks.Server.AI.AgentNavigationComponent, Tanks.Server]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: {fileID: 0}
+    - rid: 7000036680378351848
+      type: {class: 'BlackboardVariable`1[[UnityEngine.Transform, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: {fileID: 0}
+    - rid: 7000036680378351849
+      type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: 10
+    - rid: 7000036680378351850
+      type: {class: 'BlackboardVariable`1[[System.Int32, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: 40
+    - rid: 7000036680378351851
+      type: {class: TurnTurretAction, ns: Tanks.Server.AI.Actions, asm: Tanks.Server}
+      data:
+        ID:
+          m_Value0: 17767028319085406233
+          m_Value1: 18412992289988560387
+        Graph:
+          rid: 7000036680006107140
+        m_Parent:
+          rid: 7000036680378351846
+        Turret:
+          rid: 7000036680378351842
+        Target:
+          rid: 7000036680378351844
+    - rid: 7000036680378351852
+      type: {class: UseWeaponAction, ns: Tanks.Server.AI.Actions, asm: Tanks.Server}
+      data:
+        ID:
+          m_Value0: 16247362832516639129
+          m_Value1: 9476511919564056984
+        Graph:
+          rid: 7000036680006107140
+        m_Parent:
+          rid: 7000036680378351846
+        Weapon:
+          rid: 7000036680378351843
+        Target:
+          rid: 7000036680378351844
+        Navigation:
+          rid: 7000036680378351853
+        FireDelaySeconds:
+          rid: 7000036680378351854
+    - rid: 7000036680378351853
+      type: {class: 'BlackboardVariable`1[[Tanks.Server.AI.AgentNavigationComponent, Tanks.Server]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: {fileID: 0}
+    - rid: 7000036680378351854
+      type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: 0.3
+--- !u!114 &2728497995756765475
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b27bb6d9a2c8d540a10dff10acc543e, type: 3}
+  m_Name: FaithfulTurret Debug Info
+  m_EditorClassIdentifier: Unity.Behavior::Unity.Behavior.BehaviorGraphDebugInfo
+  m_CodeBreakPointsList: []

@@ -10,12 +10,14 @@ namespace Tanks.Server.AI.Actions
     [Serializable, GeneratePropertyBag]
     [NodeDescription(
         name: "TurnTurretRandomly",
-        story: "[Turret] turns in a random direction",
+        story: "[Turret] turns in a random direction within [FromSeconds] to [ToSeconds] seconds",
         category: "Action/Navigation",
         id: "464f5aaf1164147adbbbc444866de1b5")]
     public partial class TurnTurretRandomlyAction : Action
     {
         [SerializeReference] public BlackboardVariable<AgentTurretComponent> Turret;
+        [SerializeReference] public BlackboardVariable<float> FromSeconds;
+        [SerializeReference] public BlackboardVariable<float> ToSeconds;
 
         private float _nextTurn;
 
@@ -24,7 +26,10 @@ namespace Tanks.Server.AI.Actions
             if (Turret is null || Turret.Value == false) return Status.Failure;
             if (Time.time < _nextTurn) return Status.Success;
 
-            _nextTurn = Time.time + UnityEngine.Random.Range(1.5f, 3);
+            float from = FromSeconds?.Value ?? 0;
+            float to = ToSeconds?.Value ?? 0;
+
+            _nextTurn = Time.time + UnityEngine.Random.Range(from, to);
             float angle = UnityEngine.Random.Range(0, math.PI2);
             math.sincos(angle, out float x, out float y);
 

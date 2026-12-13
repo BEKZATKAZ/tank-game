@@ -93,12 +93,30 @@ namespace Tanks.Server.AI
                 return false;
             }
 
+            if (agent.GetBehaviour<ITeamParticipantBehaviour>() is null &&
+                agent.GetBehaviour<SpawnableEntity>() is SpawnableEntity spawnable &&
+                spawnable.SpawnedBy is null)
+            {
+                return false;
+            }
+
             return IsTeammate(agent, health.Entity) == false;
         }
 
         public static bool IsTeammate(IEntityBehaviour agent, IEntityBehaviour other)
         {
-            Team team = agent.GetBehaviour<ITeamParticipantBehaviour>()?.BelongsTo;
+            ITeamParticipantBehaviour participant =
+                agent.GetBehaviour<ITeamParticipantBehaviour>();
+
+            if (participant is null)
+            {
+                IEntityBehaviour spawner = agent.GetBehaviour<SpawnableEntity>()?.SpawnedBy;
+                if (spawner is not null && spawner == other) return true;
+
+                participant = spawner?.GetBehaviour<ITeamParticipantBehaviour>();
+            }
+
+            Team team = participant?.BelongsTo;
             return team != null && team ==
                 other.GetBehaviour<ITeamParticipantBehaviour>()?.BelongsTo;
         }
@@ -159,7 +177,10 @@ namespace Tanks.Server.AI
         }
 
         public bool CanFire(
-            IWeaponHolderBehaviour weapon, Transform aim, out bool visible)
+            IWeaponHolderBehaviour weapon,
+            Transform aim,
+            out bool visible,
+            bool requireAim = true)
         {
             if (TryGetFiringPosition(weapon, aim, out bool retreat, out visible) == false ||
                 retreat)
@@ -171,12 +192,23 @@ namespace Tanks.Server.AI
             float2 forward = weapon.MuzzlePoint.Right;
             Transform self = weapon.Entity.GetBehaviour<Transform>();
             RaycastHit2D hit = Cast(origin, forward, MAX_RANGE, self);
-            if (hit.collider == false || hit.collider.transform != aim) return false;
+            if (requireAim && (hit.collider == false || hit.collider.transform != aim))
+            {
+                return false;
+            }
+
+            if (hit.collider && hit.collider.TryGetComponent(out IHealthBehaviour health) &&
+                health.Entity is IEntityBehaviour other && IsTeammate(weapon.Entity, other))
+            {
+                return false;
+            }
 
             if (weapon.CurrentWeapon.UseAction is ProjectileLaunchAction launch)
             {
-                return _projectiles.CheckLaunch(launch.Config, weapon.Entity, aim, origin, forward,
-                    out _);
+                bool hitsTarget = _projectiles.CheckLaunch(
+                    launch.Config, weapon.Entity, aim, origin, forward, out bool unsafeShot);
+
+                return unsafeShot == false && (requireAim == false || hitsTarget);
             }
 
             return true;

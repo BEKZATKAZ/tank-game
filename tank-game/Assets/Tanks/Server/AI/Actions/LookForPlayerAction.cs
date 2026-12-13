@@ -12,7 +12,7 @@ namespace Tanks.Server.AI.Actions
     [Serializable, GeneratePropertyBag]
     [NodeDescription(
         name: "Look For Player",
-        story: "[Agent] searches for visible enemy [Target]",
+        story: "[Agent] searches for [Target] within [Range] using [RayCount] rays",
         category: "Action/Bot",
         id: "3b6e8c355b3025e4c0a6db02afb9dab2")]
     public sealed partial class LookForPlayerAction : Action
@@ -22,25 +22,47 @@ namespace Tanks.Server.AI.Actions
         [SerializeReference] public BlackboardVariable<Transform> Target;
         [SerializeReference] public BlackboardVariable<Transform> OutsideAim;
 
-        protected override Status OnStart()
+        [SerializeReference]
+        public BlackboardVariable<float> Range =
+            new BlackboardVariable<float> { Value = DEFAULT_RANGE };
+
+        [SerializeReference]
+        public BlackboardVariable<int> RayCount =
+            new BlackboardVariable<int> { Value = DEFAULT_RAY_COUNT };
+
+        private const float DEFAULT_RANGE = 20;
+        private const int DEFAULT_RAY_COUNT = 25;
+
+        protected override Status OnStart() => FindPlayer(GameObject);
+
+        private Status FindPlayer(GameObject agentObject)
         {
+            float range = Range?.Value ?? DEFAULT_RANGE;
+            int rayCount = RayCount?.Value ?? DEFAULT_RAY_COUNT;
+
+            if (range <= 0 || rayCount <= 0)
+            {
+                OutsideAim.Value = null;
+                return Status.Failure;
+            }
+
             AgentNavigationComponent navigation = Navigation?.Value;
             Transform outsideAim = null;
-            int agentLayer = GameObject.layer;
+            int agentLayer = agentObject.layer;
 
             try
             {
                 float2 origin = Agent.Value.Transform.WorldPosition;
 
-                GameObject.layer = 2; // Ignore raycast
+                agentObject.layer = 2; // Ignore raycast
 
-                for (int i = 0; i < 25; i++)
+                for (int i = 0; i < rayCount; i++)
                 {
-                    float angle = i / 25f * math.PI2;
+                    float angle = (float)i / rayCount * math.PI2;
                     math.sincos(angle, out float x, out float y);
 
                     float2 direction = math.normalizesafe(new float2(x, y));
-                    RaycastHit2D hit = Physics2D.Raycast(origin, direction, distance: 20);
+                    RaycastHit2D hit = Physics2D.Raycast(origin, direction, distance: range);
 
                     if (hit == false) continue;
 
@@ -65,7 +87,7 @@ namespace Tanks.Server.AI.Actions
             }
             finally
             {
-                GameObject.layer = agentLayer;
+                agentObject.layer = agentLayer;
             }
 
             OutsideAim.Value = outsideAim;

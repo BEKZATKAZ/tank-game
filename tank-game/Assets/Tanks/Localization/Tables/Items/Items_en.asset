@@ -860,6 +860,30 @@ MonoBehaviour:
     m_Localized: Summon a copy of your tank.
     m_Metadata:
       m_Items: []
+  - m_Id: 52208088714616832
+    m_Localized: Faithful Turret
+    m_Metadata:
+      m_Items: []
+  - m_Id: 52208625572945920
+    m_Localized: Using this item spawns a turret next to you. It shoots at enemy players within its range.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 52209284200308736
+    m_Localized: Make yourself a friend.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 52294609811578880
+    m_Localized: Malfunctioning Turret
+    m_Metadata:
+      m_Items: []
+  - m_Id: 52294835066675200
+    m_Localized: Using this item spawns a turret next to you. Instead of shooting at enemy players, the turret spins and shoots everything as soon as it senses an enemy player.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 52295431941300224
+    m_Localized: This item should not have existed but it's cool.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

@@ -846,6 +846,30 @@ MonoBehaviour:
     m_Localized: Invoquez une copie de votre char.
     m_Metadata:
       m_Items: []
+  - m_Id: 52208088714616832
+    m_Localized: Tourelle fidèle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 52208625572945920
+    m_Localized: "Déploie une tourelle à côté de vous. Elle tire sur les joueurs ennemis à sa portée."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 52209284200308736
+    m_Localized: Faites-vous un ami.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 52294609811578880
+    m_Localized: Tourelle détraquée
+    m_Metadata:
+      m_Items: []
+  - m_Id: 52294835066675200
+    m_Localized: "Déploie une tourelle à côté de vous. Dès qu’elle détecte un joueur ennemi, elle se met à tourner et tire dans tous les sens."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 52295431941300224
+    m_Localized: "Cet objet n’aurait jamais dû exister, mais il est cool."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

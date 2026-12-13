@@ -390,7 +390,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: -1
+  m_SortingOrder: -2
   m_MaskInteraction: 0
   m_Sprite: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -1083,7 +1083,7 @@ MonoBehaviour:
     PlayerPrefab: {fileID: 0}
     Prefabs:
       NetworkPrefabsLists:
-      - {fileID: 11400000, guid: 76ccad57eba4fe0409db4779cf7b8aa0, type: 2}
+      - {fileID: 11400000, guid: c1a62b8f47021954a9b8e2945cadf21b, type: 2}
     TickRate: 40
     ClientConnectionBufferTimeout: 30
     ConnectionApproval: 1

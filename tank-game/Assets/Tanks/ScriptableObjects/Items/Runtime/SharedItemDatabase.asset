@@ -75,6 +75,15 @@ MonoBehaviour:
     _activeConfig:
       _cooldownSeconds: 0
       _details: {fileID: 0}
+  - _identifier: malfunctioning-turret
+    _tier: 2
+    _playerStats: []
+    _itemStats: []
+    _category: 1
+    _weaponConfig: {fileID: 0}
+    _activeConfig:
+      _cooldownSeconds: 45
+      _details: {fileID: 11400000, guid: 198b0ebc0c95c1e41ba02ab55db6281b, type: 2}
   - _identifier: no-honor
     _tier: 2
     _playerStats: []
@@ -349,6 +358,15 @@ MonoBehaviour:
     _activeConfig:
       _cooldownSeconds: 25
       _details: {fileID: 11400000, guid: 4e942328c4fa42c48ebf87bf4306a1d0, type: 2}
+  - _identifier: faithful-turret
+    _tier: 1
+    _playerStats: []
+    _itemStats: []
+    _category: 1
+    _weaponConfig: {fileID: 0}
+    _activeConfig:
+      _cooldownSeconds: 35
+      _details: {fileID: 11400000, guid: 7be6036cd558644448b669a2d51101b3, type: 2}
   - _identifier: flattering-flower
     _tier: 1
     _playerStats: []
