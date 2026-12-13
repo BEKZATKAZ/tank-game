@@ -884,6 +884,30 @@ MonoBehaviour:
     m_Localized: This item should not have existed but it's cool.
     m_Metadata:
       m_Items: []
+  - m_Id: 52357790080737280
+    m_Localized: Machine Gun 2.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 52357945496477696
+    m_Localized: This weapon fires in bursts, and has an infinite supply of ammo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 52358390512132096
+    m_Localized: Best for farming crates.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 52358692502020096
+    m_Localized: Unhinged Boomerang
+    m_Metadata:
+      m_Items: []
+  - m_Id: 52358837318754304
+    m_Localized: This weapon launches a crazy boomerang that explodes on any impact.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 52359884158312448
+    m_Localized: Explosive boomerangs, just what we wanted.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

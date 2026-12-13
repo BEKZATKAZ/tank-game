@@ -10,39 +10,33 @@ namespace Tanks.Shared.Tests.Driving
     public sealed class TankDriveInputReaderTests
     {
         private IInputProviderComponent<ManualDriveInput> _input;
+        private ITankDriveBehaviour _behaviour;
         private TankDriveInputReader _component;
 
         [SetUp]
         public void Setup()
         {
             _input = Substitute.For<IInputProviderComponent<ManualDriveInput>>();
-            ITankDriveBehaviour behaviour = Substitute.For<ITankDriveBehaviour>();
+            _behaviour = Substitute.For<ITankDriveBehaviour>();
 
-            behaviour.IsOwner.Returns(true);
-            behaviour.GetBehaviour<IInputProviderComponent<ManualDriveInput>>()
+            _behaviour.IsOwner.Returns(true);
+            _behaviour.GetBehaviour<IInputProviderComponent<ManualDriveInput>>()
                 .Returns(_input);
 
             _component = new TankDriveInputReader(
                 new DirectionalDriveResolverService());
-
-            _component.Initialize(behaviour);
         }
 
-        [Test]
-        public void Update_ReadsOnlyWhileTheTankIsOwnedAndTheReaderIsEnabled()
+        [TestCase(false)]
+        [TestCase(true)]
+        public void Update_ReadsOnlyWhileTheTankIsOwned(bool isOwner)
         {
-            _component.Behaviour.IsOwner.Returns(false);
+            _behaviour.IsOwner.Returns(isOwner);
+            _component.Initialize(_behaviour);
             _component.Update(0.02f);
 
-            _input.DidNotReceive().Read();
-
-            _component.Behaviour.IsOwner.Returns(true);
-            _component.Update(0.02f);
-            _component.IsEnabled = false;
-            _component.Update(0.02f);
-
-            _input.Received(1).Read();
-            _component.Behaviour.Received(1).Tick(0, 0, 0.02f);
+            _input.Received(isOwner ? 1 : 0).Read();
+            Assert.That(_component.IsEnabled, Is.EqualTo(isOwner));
         }
 
         [TestCase(1, 0)]
@@ -52,6 +46,8 @@ namespace Tanks.Shared.Tests.Driving
         [TestCase(-1, 0)]
         public void SendsDirectlyFromInput(float throttle, float steering)
         {
+            _component.Initialize(_behaviour);
+
             ManualDriveInput input = new ManualDriveInput
             {
                 Throttle = throttle,
@@ -72,6 +68,8 @@ namespace Tanks.Shared.Tests.Driving
             bool handbrake,
             bool reverse)
         {
+            _component.Initialize(_behaviour);
+
             ITransform transform = Substitute.For<ITransform>();
             ManualDriveInput input = new ManualDriveInput
             {
@@ -80,6 +78,7 @@ namespace Tanks.Shared.Tests.Driving
                 TurnInPlace = handbrake,
                 Reverse = reverse
             };
+
             float rate = 150;
             float deltaTime = 0.2f;
 

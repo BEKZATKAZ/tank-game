@@ -53,7 +53,9 @@ namespace Tanks.Client.Weapons.Projectiles
         {
             LaunchCallbacks callbacks = new LaunchCallbacks { OnRicochet = OnRicochetPartial };
 
-            Behaviour.ElapsedSeconds = message.ServerElapsed;
+            int ticksSinceSnapshot = math.max(0, _currentTick - message.ServerTick);
+            Behaviour.ElapsedSeconds =
+                message.ServerElapsed + ticksSinceSnapshot * _currentTickDelta;
             _ricochetedCount = message.ServerRicochetedCount;
 
             _reconciliation.TryReconcile(
@@ -85,10 +87,11 @@ namespace Tanks.Client.Weapons.Projectiles
             (_currentTick, _currentTickDelta) = (tick, tickDelta);
             _reconciliation.Tick(tick, SimulatedTransform);
 
-            Behaviour.ElapsedSeconds += tickDelta;
+            float nextAge = Behaviour.ElapsedSeconds + tickDelta;
 
-            if (Behaviour.ElapsedSeconds >= Behaviour.LifeTime)
+            if (nextAge >= Behaviour.LifeTime)
             {
+                Behaviour.ElapsedSeconds = nextAge;
                 Done();
                 return;
             }
@@ -98,6 +101,8 @@ namespace Tanks.Client.Weapons.Projectiles
                 OnRicochet = OnRicochetFull,
                 OnDamageableHit = OnDamageableHit
             }, SimulatedTransform, tickDelta);
+
+            Behaviour.ElapsedSeconds = nextAge;
         }
 
         protected override void OnUpdate(float deltaTime)

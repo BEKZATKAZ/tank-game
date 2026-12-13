@@ -72,7 +72,9 @@ namespace Tanks.Client.Weapons.Projectiles
             // Replay simulation
             for (int i = snapshot.ServerTick; i < _currentTick; i++)
             {
-                _projectile.Simulate(launchCallbacks, predictedTransform, tickDelta);
+                float age = snapshot.ServerElapsed + (i - snapshot.ServerTick) * tickDelta;
+
+                _projectile.Simulate(launchCallbacks, predictedTransform, tickDelta, age);
             }
 
             float2 predictedPosition = predictedTransform.WorldPosition;

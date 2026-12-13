@@ -52,17 +52,24 @@ namespace Tanks.Shared.Weapons.Projectiles
         public void Simulate(
             LaunchCallbacks callbacks, ITransform transform, float distance)
         {
+            if (distance == 0) return;
+
+            float sign = math.sign(distance);
+            float2 direction = transform.Right * sign;
+            distance = math.abs(distance);
+
             // Default + Entity + Deployed Entity
             int mask = (1 << 0) | (1 << 3) | (1 << 6);
 
             float2 position = transform.WorldPosition;
             float radius = math.cmax(math.abs(transform.WorldScale)) * _radius;
 
-            RaycastHit2D hit = Physics2D.Raycast(position, transform.Right, radius + distance, mask);
+            RaycastHit2D hit = Physics2D.Raycast(
+                position, direction, radius + distance, mask);
 
             if (hit.collider == false)
             {
-                transform.WorldPosition += transform.Right * distance;
+                transform.WorldPosition += direction * distance;
                 return;
             }
 
@@ -78,14 +85,14 @@ namespace Tanks.Shared.Weapons.Projectiles
 
             // Move to the collision point
             float travel = math.max(0, hit.distance - radius);
-            result += transform.Right * travel;
+            result += direction * travel;
 
             float2 reflected = math.reflect(transform.Right, normal);
             transform.WorldRotation = Angle.FromRadians(math.atan2(reflected.y, reflected.x));
             result += normal * 0.001f; // Push slightly away from the wall
 
             float remaining = math.max(0, distance - travel);
-            result += transform.Right * remaining;
+            result += transform.Right * sign * remaining;
 
             transform.WorldPosition = result;
             callbacks.OnRicochet?.Invoke(hit.point, normal);

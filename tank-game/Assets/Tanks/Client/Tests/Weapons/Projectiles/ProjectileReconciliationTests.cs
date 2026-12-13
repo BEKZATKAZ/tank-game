@@ -73,5 +73,34 @@ namespace Tanks.Client.Tests.Weapons.Projectiles
             Assert.AreEqual(expectedErrorX, math.abs(error.x), delta: 0.05f,
                 "Reconciliation occured, but no error is out");
         }
+
+        [Test]
+        public void Reconcile_ReplaysFromSnapshotAgeWithoutChangingLiveAge()
+        {
+            const int serverTick = 95;
+            const float tickDelta = 0.05f;
+            const float serverAge = 0.5f;
+            const float liveAge = 1;
+            _projectile.ElapsedSeconds = liveAge;
+            _reconciliation.Tick(serverTick + 2, _predictedTransform);
+            ProjectileSnapshotFromServer snapshot = new ProjectileSnapshotFromServer
+            {
+                ServerPosition = new float2(1, 0),
+                ServerTick = serverTick,
+                ServerElapsed = serverAge
+            };
+
+            bool reconciled = _reconciliation.TryReconcile(
+                _predictedTransform, snapshot, default, tickDelta, out _);
+
+            Assert.That(reconciled, Is.True);
+            Received.InOrder(() =>
+            {
+                _projectile.Simulate(default, _predictedTransform, tickDelta, serverAge);
+                _projectile.Simulate(
+                    default, _predictedTransform, tickDelta, serverAge + tickDelta);
+            });
+            Assert.That(_projectile.ElapsedSeconds, Is.EqualTo(liveAge));
+        }
     }
 }

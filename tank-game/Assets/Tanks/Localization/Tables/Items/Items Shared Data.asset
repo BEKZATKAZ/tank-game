@@ -827,6 +827,30 @@ MonoBehaviour:
     m_Key: item.malfunctioning-turret.tagline
     m_Metadata:
       m_Items: []
+  - m_Id: 52357790080737280
+    m_Key: item.weapon_machine-gun-2p0.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 52357945496477696
+    m_Key: item.weapon_machine-gun-2p0.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 52358390512132096
+    m_Key: item.weapon_machine-gun-2p0.tagline
+    m_Metadata:
+      m_Items: []
+  - m_Id: 52358692502020096
+    m_Key: item.weapon_unhinged-boomerang.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 52358837318754304
+    m_Key: item.weapon_unhinged-boomerang.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 52359884158312448
+    m_Key: item.weapon_unhinged-boomerang.tagline
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c742d9f4a68265847ac09ae9fce56d7a, type: 3}
   m_Name: DefaultSessionSettings
   m_EditorClassIdentifier: Tanks.Core::Tanks.Core.Lobbies.Sessions.SessionDefaultSettingsConfig
-  _defaultGameMode: 0
+  _defaultGameMode: 1
   _desiredPlayerCount:
     Values: 0100000002000000030000000400000005000000060000000700000008000000i
-    Default: 2
+    Default: 1
   _maxScoreToReach:
     Values: 020000000400000006000000080000000a0000000c0000000e000000100000001200000014000000i
     Default: 6

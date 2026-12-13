@@ -129,15 +129,18 @@ namespace Tanks.Shared.Weapons
         {
             if (deltaTime <= 0) return false;
 
-            bool blocked = Entity.GetBehaviour<IEffectOwnerBehaviour>()?.Effects
+            bool blocked = Entity
+                .GetBehaviour<IEffectOwnerBehaviour>()?.Effects
                 .ContainsKey(EffectType.Noclip) ?? false;
+
             bool used = _currentWeapon.Tick(this, isHoldingDown && blocked == false, deltaTime, id);
 
             // Unless we want 2 ticks on our current weapon
             if (_defaultWeapon == _currentWeapon) return used;
 
             // Switch to default if all ammo is consumed
-            if (_currentWeapon.Ammo.CanConsume() == false)
+            if (_currentWeapon.Ammo.CanConsume() == false &&
+                _currentWeapon.Ammo is not RegeneratingAmmo)
             {
                 SwitchToDefault();
                 return used;

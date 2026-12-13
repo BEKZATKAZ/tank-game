@@ -847,11 +847,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 52208088714616832
-    m_Localized: Tourelle fidèle
+    m_Localized: "Tourelle fid\xE8le"
     m_Metadata:
       m_Items: []
   - m_Id: 52208625572945920
-    m_Localized: "Déploie une tourelle à côté de vous. Elle tire sur les joueurs ennemis à sa portée."
+    m_Localized: "D\xE9ploie une tourelle \xE0 c\xF4t\xE9 de vous. Elle tire sur les joueurs ennemis \xE0 sa port\xE9e."
     m_Metadata:
       m_Items: []
   - m_Id: 52209284200308736
@@ -859,15 +859,19 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 52294609811578880
-    m_Localized: Tourelle détraquée
+    m_Localized: "Tourelle d\xE9traqu\xE9e"
     m_Metadata:
       m_Items: []
   - m_Id: 52294835066675200
-    m_Localized: "Déploie une tourelle à côté de vous. Dès qu’elle détecte un joueur ennemi, elle se met à tourner et tire dans tous les sens."
+    m_Localized: "D\xE9ploie une tourelle \xE0 c\xF4t\xE9 de vous. D\xE8s qu\u2019elle d\xE9tecte un joueur ennemi, elle se met \xE0 tourner et tire dans tous les sens."
     m_Metadata:
       m_Items: []
   - m_Id: 52295431941300224
-    m_Localized: "Cet objet n’aurait jamais dû exister, mais il est cool."
+    m_Localized: "Cet objet n\u2019aurait jamais d\xFB exister, mais il est cool."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 52357790080737280
+    m_Localized: Mitrailleuse 2.0
     m_Metadata:
       m_Items: []
   references:

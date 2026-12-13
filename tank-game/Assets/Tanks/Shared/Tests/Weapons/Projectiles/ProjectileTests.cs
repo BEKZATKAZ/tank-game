@@ -1,5 +1,6 @@
 using NUnit.Framework;
 using System.Collections.Generic;
+using System.Reflection;
 using Tanks.Shared.Adapters;
 using Tanks.Shared.Entities.Health;
 using Tanks.Shared.Tests.Adapters;
@@ -225,6 +226,68 @@ namespace Tanks.Shared.Tests.Weapons.Projectiles
                 Assert.AreEqual(expected, _projectileTransform.WorldPosition);
                 currentPosition = _projectileTransform.WorldPosition;
             }
+        }
+
+        [TestCase(1)]
+        [TestCase(0.5f)]
+        [TestCase(0)]
+        [TestCase(-1)]
+        public void Simulate_SamplesNormalizedAgeAndPreservesFacing(float multiplier)
+        {
+            GameObject instance = new GameObject("speed-curve-projectile");
+            _objects.Add(instance);
+            ProjectileBehaviour projectile = instance.AddComponent<ProjectileBehaviour>();
+            const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
+            typeof(ProjectileBehaviour).GetMethod("Awake", flags).Invoke(projectile, null);
+
+            if (multiplier != 1)
+            {
+                AnimationCurve curve = new AnimationCurve(
+                    new Keyframe(0, 1), new Keyframe(0.5f, multiplier), new Keyframe(1, 1));
+
+                typeof(ProjectileBehaviour).GetField("_speedMultiplier", flags)
+                    .SetValue(projectile, curve);
+            }
+
+            const float deltaTime = 0.1f;
+            projectile.ElapsedSeconds = projectile.LifeTime * 0.5f;
+            float2 facing = _projectileTransform.Right;
+            float2 expected = _initialProjectilePosition +
+                facing * (projectile.Speed * multiplier * deltaTime);
+
+            projectile.Simulate(default, _projectileTransform, deltaTime);
+
+            Assert.That(_projectileTransform.WorldPosition, Is.EqualTo(expected));
+            Assert.That(_projectileTransform.Right, Is.EqualTo(facing));
+        }
+
+        [Test]
+        public void Simulate_ReverseRicochet_ReflectsFacingAndRemainingTravel()
+        {
+            float2 facing = _projectileTransform.Right;
+            CreateCollider(_initialProjectilePosition - facing, new float2(1, 5));
+            CreateCollider(_initialProjectilePosition + facing * 0.6f, new float2(1, 5));
+            Physics2D.SyncTransforms();
+
+            int ricochets = 0;
+            LaunchCallbacks callbacks = new LaunchCallbacks
+            {
+                OnRicochet = (_, _) => ricochets++
+            };
+
+            _mover.Simulate(callbacks, _projectileTransform, 0);
+            Assert.That(_projectileTransform.WorldPosition,
+                Is.EqualTo(_initialProjectilePosition));
+            Assert.That(ricochets, Is.Zero);
+
+            _mover.Simulate(callbacks, _projectileTransform, -2);
+
+            Assert.That(ricochets, Is.EqualTo(1));
+            Assert.That(math.dot(_projectileTransform.Right, facing), Is.LessThan(0));
+            float2 displacement = _projectileTransform.WorldPosition -
+                _initialProjectilePosition;
+
+            Assert.That(math.dot(displacement, facing), Is.GreaterThan(0));
         }
 
         [Test]

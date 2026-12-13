@@ -1,5 +1,4 @@
-﻿using NSubstitute;
-using System.Runtime.InteropServices;
+﻿using System.Runtime.InteropServices;
 using Tanks.Shared.Adapters;
 using Tanks.Shared.Entities.Health;
 using Tanks.Shared.Messaging;
@@ -54,7 +53,11 @@ namespace Tanks.Shared.Weapons.Projectiles
         void Launch(IWeaponHolderBehaviour owner, in ProjectileId id);
         void Reconcile(ProjectileSnapshotFromServer snapshot);
         IHealthBehaviour ResolveLaunch(ITransform transform);
-        void Simulate(LaunchCallbacks callbacks, ITransform transform, float deltaTime);
+        void Simulate(
+            LaunchCallbacks callbacks,
+            ITransform transform,
+            float deltaTime,
+            float? elapsedSeconds = null);
 
         void OnRicochet(float2 hitPoint, float2 surfaceNormal);
         void OnDamageableHit(IHealthBehaviour damageable);
@@ -64,6 +67,7 @@ namespace Tanks.Shared.Weapons.Projectiles
     public class ProjectileBehaviour :
         NetworkBehaviourExtended, IProjectileBehaviour, IMessageSender
     {
+        [SerializeField] private AnimationCurve _speedMultiplier = AnimationCurve.Constant(0, 1, 1);
         [SerializeField] private float _radius = 0.5f;
         [SerializeField] private byte _speed = 15;
         [SerializeField] private byte _lifeTime = 10;
@@ -115,9 +119,19 @@ namespace Tanks.Shared.Weapons.Projectiles
             return _mover.ResolveLaunch(transform);
         }
 
-        public void Simulate(LaunchCallbacks callbacks, ITransform transform, float deltaTime)
+        public void Simulate(
+            LaunchCallbacks callbacks,
+            ITransform transform,
+            float deltaTime,
+            float? elapsedSeconds = null)
         {
-            _mover.Simulate(callbacks, transform, _speed * deltaTime);
+            float age = elapsedSeconds ?? ElapsedSeconds;
+            float progress = LifeTime > 0 ? math.saturate(age / LifeTime) : 1;
+            float multiplier = _speedMultiplier != null && _speedMultiplier.length > 0
+                ? _speedMultiplier.Evaluate(progress)
+                : 1;
+
+            _mover.Simulate(callbacks, transform, _speed * multiplier * deltaTime);
         }
 
         protected override void OnDisable()

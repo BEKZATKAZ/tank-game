@@ -193,12 +193,30 @@ MonoBehaviour:
     _activeConfig:
       _cooldownSeconds: 0
       _details: {fileID: 0}
+  - _identifier: weapon_machine-gun-2p0
+    _tier: 2
+    _playerStats: []
+    _itemStats: []
+    _category: 2
+    _weaponConfig: {fileID: 11400000, guid: da54b42f0d7a3d4429fa7c94b3046d7d, type: 2}
+    _activeConfig:
+      _cooldownSeconds: 0
+      _details: {fileID: 0}
   - _identifier: weapon_twin-barrel
     _tier: 2
     _playerStats: []
     _itemStats: []
     _category: 2
     _weaponConfig: {fileID: 11400000, guid: 9cb5c126155e6834cb5599c128fa24a5, type: 2}
+    _activeConfig:
+      _cooldownSeconds: 0
+      _details: {fileID: 0}
+  - _identifier: weapon_unhinged-boomerang
+    _tier: 2
+    _playerStats: []
+    _itemStats: []
+    _category: 2
+    _weaponConfig: {fileID: 11400000, guid: 10e0b2ee3c84cd34fb123283a2ac08d1, type: 2}
     _activeConfig:
       _cooldownSeconds: 0
       _details: {fileID: 0}

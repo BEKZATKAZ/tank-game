@@ -44,7 +44,7 @@ namespace Tanks.Shared.Weapons.Data
         private float _regenerationDelay = 2;
 
         [ShowIf("_type", AmmoType.Regenerating)]
-        [Range(1, 10)]
+        [Range(0.1f, 10)]
         [SerializeField]
         private float _regenerationDuration = 5;
 
