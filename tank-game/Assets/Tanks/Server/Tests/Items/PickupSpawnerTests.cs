@@ -65,6 +65,12 @@ namespace Tanks.Server.Tests.Items
             _component.Initialize(_behaviour);
         }
 
+        [TearDown]
+        public void TearDown()
+        {
+            _component.Destroy();
+        }
+
         [Test]
         public void Spawn_DoesNothing_BeforeGameStarted()
         {

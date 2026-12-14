@@ -17,8 +17,7 @@ namespace Tanks.Server.Items.Pickups
     public sealed class PickupSpawner :
         NetworkComponent<IPickupSpawnBehaviour>,
         IMessageHandler<TilemapGenerated>,
-        IMessageHandler<GameStartedFromServer>,
-        System.IDisposable
+        IMessageHandler<GameStartedFromServer>
     {
         private const int MaxPlacementAttempts = 100;
 
@@ -49,11 +48,6 @@ namespace Tanks.Server.Items.Pickups
 
         private float _elapsed;
         private bool _isGameStarted;
-
-        public void Dispose()
-        {
-            _occupiedCells.Dispose();
-        }
 
         public void ReleaseCell(float2 worldPosition)
         {
@@ -99,6 +93,7 @@ namespace Tanks.Server.Items.Pickups
 
         protected override void OnDestroy()
         {
+            _occupiedCells.Dispose();
             _bus.UnregisterHandler<TilemapGenerated>(this);
             _bus.UnregisterHandler<GameStartedFromServer>(this);
         }
