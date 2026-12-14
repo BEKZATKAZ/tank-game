@@ -36,8 +36,8 @@ namespace Tanks.UI.Menus.Settings.Appliers
 
         private void ApplyMusicVolume(int volume)
         {
-            // -70% otherwise it's too loud
-            _mixer.SetMusicVolume(volume * 0.3f * 0.01f);
+            // -60% otherwise it's too loud
+            _mixer.SetMusicVolume(volume * 0.4f * 0.01f);
         }
 
         private void ApplySFXVolume(int volume)
