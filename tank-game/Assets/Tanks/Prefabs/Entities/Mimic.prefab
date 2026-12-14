@@ -3942,7 +3942,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Tanks.Shared::Tanks.Shared.Health.HealthBehaviour
   ShowTopMostFoldoutHeaderGroup: 1
-  _initialHealth: 50
+  _initialHealth: 100
   _despawnOnZeroHealth: 1
 --- !u!114 &7554069972906333062
 MonoBehaviour:
