@@ -170,6 +170,7 @@ MonoBehaviour:
   - event:/Music/Music4
   - event:/Music/Music5
   - event:/Music/Music6
+  - event:/Music/Music7
 --- !u!1 &23867537
 GameObject:
   m_ObjectHideFlags: 0
