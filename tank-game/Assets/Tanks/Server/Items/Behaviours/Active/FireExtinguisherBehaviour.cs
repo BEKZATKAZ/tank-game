@@ -8,7 +8,7 @@ namespace Tanks.Server.Items.Behaviours.Active
     {
         public override void OnPickup()
         {
-            Owner.GetBehaviour<IEffectOwnerBehaviour>().SetImmune(EffectType.Burning, true);
+            Owner.GetBehaviour<IEffectOwnerBehaviour>()?.SetImmune(EffectType.Burning, true);
         }
 
         public override void OnDestroy()

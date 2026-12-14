@@ -38,10 +38,7 @@ namespace Tanks.Server.Items.Behaviours.Active
             float2 position = Owner.Transform.WorldPosition;
             float2 right = Owner.Transform.Right;
 
-            Vector2 origin = new Vector2(position.x, position.y);
-            Vector2 direction = new Vector2(right.x, right.y);
-
-            if (Physics2D.Raycast(origin, direction, distance, 1).collider)
+            if (Physics2D.Raycast(position, right, distance, 1))
             {
                 return position - right * distance;
             }

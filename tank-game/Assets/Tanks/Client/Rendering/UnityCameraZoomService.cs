@@ -1,3 +1,4 @@
+using Tanks.Core.Lobbies.Sessions;
 using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
@@ -10,7 +11,8 @@ namespace Tanks.Client.Rendering
         private ICameraMainService _mainService;
         private PixelPerfectCamera _camera;
         private int2 _initialResolution;
-        private int _zoomOutSteps;
+        private bool _startsWide;
+        private bool _pickupZoomToggled;
         private bool _pending;
 
         [Inject]
@@ -19,12 +21,16 @@ namespace Tanks.Client.Rendering
             _mainService = mainService;
         }
 
-        public void ZoomIn() => ChangeZoom(-1);
-        public void ZoomOut() => ChangeZoom(1);
-
-        private void ChangeZoom(int steps)
+        public void SetStartingMode(CameraMode mode)
         {
-            _zoomOutSteps += steps;
+            _startsWide = mode == CameraMode.Wide;
+            _pending = true;
+            ApplyZoom();
+        }
+
+        public void ToggleZoom()
+        {
+            _pickupZoomToggled = _pickupZoomToggled == false;
             _pending = true;
             ApplyZoom();
         }
@@ -48,7 +54,7 @@ namespace Tanks.Client.Rendering
                     _camera.refResolutionX, _camera.refResolutionY);
             }
 
-            float scale = math.clamp(math.pow(2, _zoomOutSteps), 0.5f, 2);
+            float scale = _startsWide != _pickupZoomToggled ? 2 : 1;
 
             _camera.refResolutionX = Mathf.CeilToInt(_initialResolution.x * scale);
             _camera.refResolutionY = Mathf.CeilToInt(_initialResolution.y * scale);

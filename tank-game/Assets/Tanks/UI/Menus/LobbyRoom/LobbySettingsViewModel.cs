@@ -106,6 +106,9 @@ namespace Tanks.UI.Menus.LobbyRoom
                     case LobbySetting.BackwardsMovementSpeed:
                         settings.Stats.BackwardsMovementSpeed = _defaults.Stats.BackwardsMovementSpeed.Values[index];
                         break;
+                    case LobbySetting.CameraMode:
+                        settings.Stats.CameraMode = (CameraMode)index;
+                        break;
                     case LobbySetting.MapSize:
                         settings.MapGeneration.Size = (MapSize)index;
                         break;

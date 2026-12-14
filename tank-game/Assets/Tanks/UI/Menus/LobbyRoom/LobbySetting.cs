@@ -15,6 +15,7 @@ namespace Tanks.UI.Menus.LobbyRoom
         DangerZoneDamage,
         MinimapProjectiles,
         MinimapItems,
-        MinimapEnemies
+        MinimapEnemies,
+        CameraMode
     }
 }

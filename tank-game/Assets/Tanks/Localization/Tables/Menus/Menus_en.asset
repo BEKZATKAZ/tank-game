@@ -1283,7 +1283,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 45000000000000419
-    m_Localized: Tank Movement
+    m_Localized: Player
     m_Metadata:
       m_Items: []
   - m_Id: 45000000000000420
@@ -1340,6 +1340,18 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 45000000000000433
     m_Localized: All
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000434
+    m_Localized: Camera
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000435
+    m_Localized: Classic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000436
+    m_Localized: Wide
     m_Metadata:
       m_Items: []
   references:

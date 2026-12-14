@@ -20,10 +20,14 @@ MonoBehaviour:
     value:
       Value: 15
       Type: 1
+  - key: duration
+    value:
+      Value: 3
+      Type: 2
   _category: 1
   _weaponConfig: {fileID: 0}
   _activeConfig:
-    _cooldownSeconds: 0
+    _cooldownSeconds: 5
     _details: {fileID: 0}
   _iconMaterial: {fileID: -876546973899608171, guid: 9680fbb573735774aaa7e0c722f9aad3, type: 3}
   _icon: {fileID: 21300000, guid: 7bac4a013a2f55546a362c1c130dec17, type: 3}

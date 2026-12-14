@@ -1,4 +1,4 @@
-﻿using Tanks.Core.Lobbies.Sessions.DTOs;
+using Tanks.Core.Lobbies.Sessions.DTOs;
 
 namespace Tanks.Core.Lobbies.Sessions
 {
@@ -36,7 +36,9 @@ namespace Tanks.Core.Lobbies.Sessions
                         .CorrectValue(from.Stats.ForwardMovementSpeed),
 
                     BackwardsMovementSpeed = stats.BackwardsMovementSpeed
-                        .CorrectValue(from.Stats.BackwardsMovementSpeed)
+                        .CorrectValue(from.Stats.BackwardsMovementSpeed),
+
+                    CameraMode = stats.CameraMode.CorrectValue(from.Stats.CameraMode)
                 },
 
                 MapGeneration = new MapGenerationSettings
@@ -89,7 +91,8 @@ namespace Tanks.Core.Lobbies.Sessions
                 Stats = new PlayerStatSettingsFromLobby
                 {
                     ForwardMovementSpeed = stats.ForwardMovementSpeed.Default,
-                    BackwardsMovementSpeed = stats.BackwardsMovementSpeed.Default
+                    BackwardsMovementSpeed = stats.BackwardsMovementSpeed.Default,
+                    CameraMode = stats.CameraMode.Default
                 },
 
                 MapGeneration = new MapGenerationSettingsFromLobby

@@ -1,7 +1,6 @@
 ﻿using NSubstitute;
 using NSubstitute.ReceivedExtensions;
 using NUnit.Framework;
-using System.Collections.Generic;
 using Tanks.Server.Items.Behaviours.HealthBased;
 using Tanks.Shared.Entities.Health;
 using Tanks.Shared.Items;
@@ -21,8 +20,10 @@ namespace Tanks.Server.Tests.Items.Behaviours
             AddItemStat("damage", new ItemStat { Value = 15, Type = ItemStatType.Percent });
         }
 
-        protected override BloodlustBehaviour CreateBehaviour() =>
-            new BloodlustBehaviour(_damageService);
+        protected override BloodlustBehaviour CreateBehaviour()
+        {
+            return new BloodlustBehaviour(_damageService);
+        }
 
         public override void Setup()
         {

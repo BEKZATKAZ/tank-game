@@ -773,10 +773,14 @@ MonoBehaviour:
       value:
         Value: 15
         Type: 1
+    - key: duration
+      value:
+        Value: 3
+        Type: 2
     _category: 1
     _weaponConfig: {fileID: 0}
     _activeConfig:
-      _cooldownSeconds: 0
+      _cooldownSeconds: 5
       _details: {fileID: 0}
   - _identifier: sports-ball
     _tier: 0
@@ -937,27 +941,19 @@ MonoBehaviour:
     - key: 1
       value:
         Duration: -1
-        Value: 2
-        ValueType: 0
-    - key: 3
-      value:
-        Duration: -1
-        Value: -4
-        ValueType: 0
+        Value: -50
+        ValueType: 1
     - key: 4
       value:
         Duration: -1
         Value: 100
         ValueType: 1
-    _itemStats:
-    - key: damage
+    - key: 0
       value:
-        Value: 4
-        Type: 0
-    - key: decrease
-      value:
-        Value: 90
-        Type: 1
+        Duration: -1
+        Value: 100
+        ValueType: 1
+    _itemStats: []
     _category: 0
     _weaponConfig: {fileID: 0}
     _activeConfig:

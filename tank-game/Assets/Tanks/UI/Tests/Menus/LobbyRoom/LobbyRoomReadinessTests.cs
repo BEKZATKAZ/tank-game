@@ -2,6 +2,7 @@ using Cysharp.Threading.Tasks;
 using NSubstitute;
 using NUnit.Framework;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using Tanks.Core;
 using Tanks.Core.Common;
@@ -305,6 +306,28 @@ namespace Tanks.UI.Tests.Menus.LobbyRoom
 
             Assert.That(ViewModel.CanReady.Value, Is.False);
             _prepare.DidNotReceive().PrepareAsync();
+        }
+
+        [Test]
+        public async Task CameraMode_OffersClassicAndWideAndSavesWide()
+        {
+            LobbySettingOption camera = ViewModel.Settings.Settings.Value
+                .Single(option => option.Type == LobbySetting.CameraMode);
+
+            Assert.That(camera.Label, Is.EqualTo("menu.lobby.settings.camera"));
+            Assert.That(camera.Choices, Is.EqualTo(new[]
+            {
+                "menu.lobby.settings.camera.classic",
+                "menu.lobby.settings.camera.wide"
+            }));
+            Assert.That(camera.SelectedIndex, Is.EqualTo((int)CameraMode.Classic));
+
+            await ViewModel.Settings.SetValueAsync(
+                LobbySetting.CameraMode, (int)CameraMode.Wide);
+
+            await _service.Received(1).UpdateLobbyAsync(Arg.Is<LobbyUpdateRequest>(
+                request => request.Settings.HasValue &&
+                    request.Settings.Value.Stats.CameraMode == CameraMode.Wide));
         }
 
         [Test]

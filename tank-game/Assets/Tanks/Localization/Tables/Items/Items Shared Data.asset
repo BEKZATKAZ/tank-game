@@ -387,10 +387,6 @@ MonoBehaviour:
     m_Key: item.negative-speed-limit.name
     m_Metadata:
       m_Items: []
-  - m_Id: 35493227946008579
-    m_Key: item.negative-speed-limit.description
-    m_Metadata:
-      m_Items: []
   - m_Id: 35493227946008580
     m_Key: item.negative-speed-limit.tagline
     m_Metadata:

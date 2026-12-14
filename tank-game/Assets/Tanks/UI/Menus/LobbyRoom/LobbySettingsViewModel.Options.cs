@@ -53,6 +53,7 @@ namespace Tanks.UI.Menus.LobbyRoom
                     _defaults.Stats.ForwardMovementSpeed, settings.Stats.ForwardMovementSpeed),
                 Numeric(LobbySetting.BackwardsMovementSpeed, "backwards-movement-speed",
                     _defaults.Stats.BackwardsMovementSpeed, settings.Stats.BackwardsMovementSpeed),
+                EnumOption(LobbySetting.CameraMode, "camera", settings.Stats.CameraMode),
                 EnumOption(LobbySetting.MapSize, "map-size", settings.MapGeneration.Size),
                 EnumOption(LobbySetting.MapThickness, "wall-thickness", settings.MapGeneration.Thickness),
                 EnumOption(LobbySetting.ItemSpawnRate, "item-spawn-rate", settings.ItemSpawn.Rate),
@@ -73,7 +74,7 @@ namespace Tanks.UI.Menus.LobbyRoom
                 string section = option.Type switch
                 {
                     LobbySetting.GameMode => "match",
-                    LobbySetting.ForwardMovementSpeed => "tank-movement",
+                    LobbySetting.ForwardMovementSpeed => "player-stats",
                     LobbySetting.MapSize => "arena",
                     LobbySetting.DangerZoneDelay => "danger-zone",
                     LobbySetting.MinimapProjectiles => "minimap",

@@ -2,7 +2,7 @@ using Tanks.Shared.Driving;
 using Tanks.Shared.Items.Behaviours;
 using UnityEngine;
 
-namespace Tanks.Client.Items
+namespace Tanks.Client.Items.OnPickup
 {
     [ItemBehaviour("touch-grass")]
     public sealed class TouchGrassBehaviour : ItemBehaviourBase

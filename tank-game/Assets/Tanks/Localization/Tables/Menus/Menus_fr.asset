@@ -1283,11 +1283,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 45000000000000419
-    m_Localized: Déplacement du char
+    m_Localized: Joueur
     m_Metadata:
       m_Items: []
   - m_Id: 45000000000000420
-    m_Localized: Arène
+    m_Localized: "Ar\xE8ne"
     m_Metadata:
       m_Items: []
   - m_Id: 45000000000000421
@@ -1307,7 +1307,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 45000000000000425
-    m_Localized: Alliés
+    m_Localized: "Alli\xE9s"
     m_Metadata:
       m_Items: []
   - m_Id: 45000000000000426
@@ -1340,6 +1340,18 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 45000000000000433
     m_Localized: Tous
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000434
+    m_Localized: "Cam\xE9ra"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000435
+    m_Localized: Classique
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000436
+    m_Localized: Large
     m_Metadata:
       m_Items: []
   references:

@@ -18,28 +18,24 @@ MonoBehaviour:
   - key: 1
     value:
       Duration: -1
-      Value: 2
-      ValueType: 0
-  - key: 3
-    value:
-      Duration: -1
-      Value: -4
-      ValueType: 0
+      Value: -50
+      ValueType: 1
   - key: 4
     value:
       Duration: -1
       Value: 100
       ValueType: 1
-  _itemStats:
-  - key: damage
+  - key: 0
     value:
-      Value: 4
-      Type: 0
-  - key: decrease
-    value:
-      Value: 90
-      Type: 1
-  _onPickUpActions: []
+      Duration: -1
+      Value: 100
+      ValueType: 1
+  _itemStats: []
+  _category: 0
+  _weaponConfig: {fileID: 0}
+  _activeConfig:
+    _cooldownSeconds: 0
+    _details: {fileID: 0}
   _iconMaterial: {fileID: -876546973899608171, guid: 9680fbb573735774aaa7e0c722f9aad3, type: 3}
   _icon: {fileID: 21300000, guid: 3a0d29789b50df844911321bb0fb832f, type: 3}
   _accentColor: {r: 1, g: 0.25471687, b: 0.9955319, a: 1}

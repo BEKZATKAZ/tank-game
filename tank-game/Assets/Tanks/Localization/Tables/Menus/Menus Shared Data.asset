@@ -1272,7 +1272,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 45000000000000419
-    m_Key: menu.lobby.settings.section.tank-movement
+    m_Key: menu.lobby.settings.section.player-stats
     m_Metadata:
       m_Items: []
   - m_Id: 45000000000000420
@@ -1329,6 +1329,18 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 45000000000000433
     m_Key: menu.lobby.settings.minimap-enemies.all
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000434
+    m_Key: menu.lobby.settings.camera
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000435
+    m_Key: menu.lobby.settings.camera.classic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45000000000000436
+    m_Key: menu.lobby.settings.camera.wide
     m_Metadata:
       m_Items: []
   m_Metadata:

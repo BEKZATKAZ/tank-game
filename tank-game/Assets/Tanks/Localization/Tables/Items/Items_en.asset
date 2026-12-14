@@ -37,7 +37,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 37000000000000037
-    m_Localized: Doubles your camera's view.
+    m_Localized: Toggles the type of your camera between Classic and Wide.
     m_Metadata:
       m_Items: []
   - m_Id: 37000000000000058
@@ -125,7 +125,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 37000000000000013
-    m_Localized: While holding this item you gain {amount} speed.
+    m_Localized: Using this item increased your speed by {amount} for {duration}.
     m_Metadata:
       m_Items:
       - rid: 937747718553469026
@@ -636,13 +636,8 @@ MonoBehaviour:
     m_Localized: Negative Speed Limit
     m_Metadata:
       m_Items: []
-  - m_Id: 35493227946008579
-    m_Localized: Take {damage} damage whenever you drive forward, but self damage is reduced by {decrease}.
-    m_Metadata:
-      m_Items:
-      - rid: 937747718553469026
   - m_Id: 35493227946008580
-    m_Localized: Backwards tech - Best tech.
+    m_Localized: Halve your speed and double your rate of fire and damage.
     m_Metadata:
       m_Items: []
   - m_Id: 35508022451593216
@@ -932,7 +927,6 @@ MonoBehaviour:
         - id: 35299638754369539
         - id: 35315045817081857
         - id: 35493227946008576
-        - id: 35493227946008579
         - id: 35511987289415680
         - id: 26441382044852224
         - id: 36000000000000001

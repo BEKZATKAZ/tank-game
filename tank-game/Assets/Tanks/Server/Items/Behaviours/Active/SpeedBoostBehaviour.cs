@@ -8,23 +8,24 @@ namespace Tanks.Server.Items.Behaviours.Active
     {
         private StatId? _boost;
 
-        public override void OnPickup()
+        public override void OnActiveUse()
         {
-            StatOwnerBehaviour stats = Owner.GetBehaviour<StatOwnerBehaviour>();
+            IStatOwnerBehaviour stats = Owner.GetBehaviour<IStatOwnerBehaviour>();
 
-            _boost = stats.AddHeldStat(
-                StatType.Speed, StatValueType.Percent, Config.GetStat("amount").Value);
+            _boost = stats.AddStat(
+                StatType.Speed,
+                StatValueType.Percent,
+                Config.GetStat("amount").Value,
+                Config.GetStat("duration").Value);
         }
 
         public override void OnDestroy()
         {
-            StatOwnerBehaviour stats = Owner.GetBehaviour<StatOwnerBehaviour>();
+            IStatOwnerBehaviour stats = Owner.GetBehaviour<IStatOwnerBehaviour>();
 
-            if (stats && _boost is StatId id) stats.RemoveStat(id);
+            if (stats != null && _boost is StatId id) stats.RemoveStat(id);
 
             _boost = null;
         }
-
-        public override void OnActiveUse() { }
     }
 }

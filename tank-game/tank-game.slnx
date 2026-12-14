@@ -1,9 +1,9 @@
 ﻿<Solution>
   <Project Path="Tanks.UI.csproj" />
-  <Project Path="Tanks.Client.csproj" />
   <Project Path="Tanks.Server.Tests.csproj" />
   <Project Path="Tanks.Server.csproj" />
   <Project Path="CFXREditor.csproj" />
+  <Project Path="Tanks.Client.csproj" />
   <Project Path="Tanks.UI.Tests.csproj" />
   <Project Path="Tanks.Infrastructure.csproj" />
   <Project Path="Tanks.Shared.csproj" />

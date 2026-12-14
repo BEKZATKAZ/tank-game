@@ -1,4 +1,4 @@
-﻿using NSubstitute;
+using NSubstitute;
 using NUnit.Framework;
 using Tanks.Core.Lobbies.Sessions;
 using Tanks.Core.Lobbies.Sessions.DTOs;
@@ -114,6 +114,7 @@ namespace Tanks.Core.Tests.Lobbies.Sessions
             Assert.AreEqual(100, result.SelfDamagePercent);
             Assert.AreEqual(12, result.Stats.ForwardMovementSpeed);
             Assert.AreEqual(11, result.Stats.BackwardsMovementSpeed);
+            Assert.That(result.Stats.CameraMode, Is.EqualTo(_config.Stats.CameraMode.Default));
             Assert.AreEqual(MapSize.Small, result.MapGeneration.Size);
             Assert.AreEqual(MapThickness.Thin, result.MapGeneration.Thickness);
             Assert.AreEqual(ItemSpawnRate.Slow, result.ItemSpawn.Rate);
@@ -163,6 +164,19 @@ namespace Tanks.Core.Tests.Lobbies.Sessions
             var result = SessionSettingsMapper.FromDefaultToLobby(_config);
 
             Assert.That(result.SelfDamagePercent, Is.EqualTo(200));
+        }
+
+        [TestCase(CameraMode.Classic, CameraMode.Classic)]
+        [TestCase(CameraMode.Wide, CameraMode.Wide)]
+        [TestCase((CameraMode)(-1), CameraMode.Classic)]
+        public void FromLobby_ResolvesCameraMode(CameraMode requested, CameraMode expected)
+        {
+            SessionSettingsFromLobby lobby = CreateLobby();
+            lobby.Stats.CameraMode = requested;
+
+            SessionSettings settings = SessionSettingsMapper.FromLobby(lobby, _config);
+
+            Assert.That(settings.Stats.CameraMode, Is.EqualTo(expected));
         }
 
         [TestCase(GameModeType.Deathmatch)]

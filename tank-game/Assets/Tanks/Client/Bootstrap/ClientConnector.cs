@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using Tanks.Client.Connection;
 using Tanks.Client.Items;
+using Tanks.Client.Rendering;
 using Tanks.Core;
 using Tanks.Core.Common.Processes;
 using Tanks.Core.Common.Scenes;
@@ -28,6 +29,7 @@ namespace Tanks.Client.Bootstrap
         [Inject] private readonly ILocalPlayerService _player;
         [Inject] private readonly ILobbyService _lobbyService;
         [Inject] private readonly ISessionSettingsService _settings;
+        [Inject] private readonly ICameraZoomService _zoom;
         [Inject] private readonly IClientCommunicationService _client;
         [Inject] private readonly ISceneLoader _sceneLoader;
         [Inject] private readonly IItemDatabase _sharedItemDatabase;
@@ -128,6 +130,10 @@ namespace Tanks.Client.Bootstrap
 
             await setup;
 
+            CameraMode cameraMode = _settings.GetSettings()?.Stats.CameraMode ??
+                CameraMode.Classic;
+
+            _zoom.SetStartingMode(cameraMode);
             _sceneLoader.Progress = 0.7f;
 
             string json = JsonConvert.SerializeObject(new ClientConnectionPayload

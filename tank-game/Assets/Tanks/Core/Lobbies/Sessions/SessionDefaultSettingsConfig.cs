@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using Unity.Mathematics;
 using Unity.Scripting.LifecycleManagement;
@@ -90,6 +90,7 @@ namespace Tanks.Core.Lobbies.Sessions
     [Serializable]
     public class DefaultPlayerStats
     {
+        public PossibleEnum<CameraMode> CameraMode;
         public PossibleIntegers ForwardMovementSpeed = new(8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20);
         public PossibleIntegers BackwardsMovementSpeed = new(8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20);
     }

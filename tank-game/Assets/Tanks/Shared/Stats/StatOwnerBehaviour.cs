@@ -12,8 +12,6 @@ namespace Tanks.Shared.Stats
         public int CurrentTick => _lastTick;
         public float TickDelta => _tickDelta;
 
-        public bool IsHeldStat(StatId id) => _heldStats.Contains(id);
-
         public IEnumerable<(StatType Type, StatId Id, AppliedStat Entry)> GetAppliedStats()
         {
             foreach ((StatType type, Dictionary<StatId, AppliedStat> stats) in _applied)
@@ -26,7 +24,6 @@ namespace Tanks.Shared.Stats
         }
 
         private readonly Dictionary<StatType, Dictionary<StatId, AppliedStat>> _applied = new();
-        private readonly HashSet<StatId> _heldStats = new HashSet<StatId>();
         private int _lastTick;
         private float _tickDelta;
 
@@ -99,17 +96,8 @@ namespace Tanks.Shared.Stats
             return id;
         }
 
-        public StatId AddHeldStat(StatType type, StatValueType valueType, float value)
-        {
-            StatId id = AddStat(type, valueType, value);
-            _heldStats.Add(id);
-            return id;
-        }
-
         public void RemoveStat(StatId id)
         {
-            _heldStats.Remove(id);
-
             foreach (var stats in _applied)
             {
                 if (stats.Value.Remove(id) == false) continue;

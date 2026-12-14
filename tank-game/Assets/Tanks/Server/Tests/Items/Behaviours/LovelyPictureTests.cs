@@ -39,13 +39,15 @@ namespace Tanks.Server.Tests.Items.Behaviours
                 StatId timed = stats.AddStat(StatType.Speed, StatValueType.Flat, 1,
                     duration);
 
+                StatId permanent = stats.AddStat(StatType.Speed, StatValueType.Flat, 1);
                 EffectId effect = effects.AddEffect(EffectType.Healing, duration);
 
                 stats.OnTick(pickupTick, 1);
                 effects.OnTick(pickupTick, 1);
                 Behaviour.OnPickup();
 
-                StatId held = stats.AddHeldStat(StatType.Speed, StatValueType.Flat, 1);
+                stats.RemoveStat(permanent);
+
                 StatId later = stats.AddStat(StatType.Speed, StatValueType.Flat, 1);
 
                 stats.OnTick(duration, 1);
@@ -58,7 +60,7 @@ namespace Tanks.Server.Tests.Items.Behaviours
 
                 health.Received(canHeal ? 1 : 0).SetState(pickedUp);
                 Assert.That(stats.HasStat(later), Is.False);
-                Assert.That(stats.HasStat(held), Is.True);
+                Assert.That(stats.HasStat(permanent), Is.True);
                 Assert.That(stats.HasStat(timed), Is.True);
                 Assert.That(timers, Has.Count.EqualTo(1));
                 Assert.That(timers[0].RemainingSeconds, Is.EqualTo(duration - pickupTick));

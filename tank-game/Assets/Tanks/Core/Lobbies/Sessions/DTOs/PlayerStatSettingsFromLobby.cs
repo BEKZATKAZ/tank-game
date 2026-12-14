@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 
 namespace Tanks.Core.Lobbies.Sessions.DTOs
 {
@@ -7,5 +7,6 @@ namespace Tanks.Core.Lobbies.Sessions.DTOs
     {
         public int ForwardMovementSpeed;
         public int BackwardsMovementSpeed;
+        public CameraMode CameraMode;
     }
 }

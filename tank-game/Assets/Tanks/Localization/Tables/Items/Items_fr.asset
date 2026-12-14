@@ -378,13 +378,8 @@ MonoBehaviour:
     m_Localized: "Limite de vitesse n\xE9gative"
     m_Metadata:
       m_Items: []
-  - m_Id: 35493227946008579
-    m_Localized: "Vous subissez {damage} d\xE9g\xE2ts chaque fois que vous avancez, mais les d\xE9g\xE2ts que vous vous infligez sont r\xE9duits de {decrease}."
-    m_Metadata:
-      m_Items:
-      - rid: 5824281740147687477
   - m_Id: 35493227946008580
-    m_Localized: "La marche arri\xE8re, la meilleure technique."
+    m_Localized: Réduit votre vitesse de moitié et double votre cadence de tir et vos dégâts.
     m_Metadata:
       m_Items: []
   - m_Id: 35508022451593216
@@ -664,7 +659,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 37000000000000013
-    m_Localized: Tant que vous avez cet objet, vous gagnez {amount} en vitesse.
+    m_Localized: Utiliser cet objet augmente votre vitesse de {amount} pendant {duration}.
     m_Metadata:
       m_Items:
       - rid: 5824281740147687477
@@ -814,7 +809,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 37000000000000037
-    m_Localized: "Double le champ de vision de votre cam\xE9ra."
+    m_Localized: "Alterne entre les modes Classique et Large de votre cam\xE9ra."
     m_Metadata:
       m_Items: []
   - m_Id: 37000000000000058
@@ -898,7 +893,6 @@ MonoBehaviour:
         - id: 35299638754369539
         - id: 35315045817081857
         - id: 35493227946008576
-        - id: 35493227946008579
         - id: 35511987289415680
         - id: 26441382044852224
         - id: 36000000000000028

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using UnityEngine;
 
 namespace Tanks.Core.Lobbies.Sessions
@@ -21,6 +21,12 @@ namespace Tanks.Core.Lobbies.Sessions
     {
         Teams,
         Deathmatch
+    }
+
+    public enum CameraMode
+    {
+        Classic,
+        Wide
     }
 
     public enum MinimapProjectileVisibility
@@ -48,6 +54,7 @@ namespace Tanks.Core.Lobbies.Sessions
     {
         public int ForwardMovementSpeed;
         public int BackwardsMovementSpeed;
+        public CameraMode CameraMode;
     }
 
     [Serializable]

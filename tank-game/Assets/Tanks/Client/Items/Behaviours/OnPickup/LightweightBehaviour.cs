@@ -1,7 +1,7 @@
 using Tanks.Shared.Driving;
 using Tanks.Shared.Items.Behaviours;
 
-namespace Tanks.Client.Items
+namespace Tanks.Client.Items.OnPickup
 {
     [ItemBehaviour("lightweight")]
     public sealed class LightweightBehaviour : ActiveItemBehaviourBase

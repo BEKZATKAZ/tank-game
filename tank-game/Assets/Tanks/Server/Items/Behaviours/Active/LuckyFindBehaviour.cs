@@ -28,11 +28,7 @@ namespace Tanks.Server.Items.Behaviours.Active
 
             if (items.Length == 0) return;
 
-            Vector2 origin = new Vector2(position.x, position.y);
-            Vector2 direction = new Vector2(offset.x, offset.y);
-
-            if (Physics2D.Raycast(origin, direction, direction.magnitude, 1).collider
-                == false)
+            if (Physics2D.Raycast(position, offset, math.length(offset), 1))
             {
                 position += offset;
             }
