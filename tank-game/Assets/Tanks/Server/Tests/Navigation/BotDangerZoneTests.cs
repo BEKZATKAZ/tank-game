@@ -4,11 +4,9 @@ using System;
 using Tanks.Server.AI;
 using Tanks.Server.AI.Navigation;
 using Tanks.Server.GameModes;
-using Tanks.Shared.Entities;
 using Tanks.Shared.Generation;
 using Tanks.Shared.Messaging;
 using Unity.Mathematics;
-using UnityEditor;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
@@ -38,11 +36,11 @@ namespace Tanks.Server.Tests.Navigation
         {
             float2 start = Center(1, 1);
             float2 target = Center(2, 1);
+
             float footprint = CELL * 0.25f;
             float2[] route = { target };
 
             Assert.That(_service.IsRouteSafe(start, route, footprint), Is.True);
-
             _bounds.Publish(new Rect(0, 0, target.x + footprint * 0.5f, CELL * 3));
 
             Assert.That(_service.IsPositionSafe(start, footprint), Is.True);
@@ -57,6 +55,7 @@ namespace Tanks.Server.Tests.Navigation
         public void ConstrainedRoute_RejectsDetourOutsideSafeStrip()
         {
             _grid.GetNodeAt(new int2(1, 1)).Returns(new BakedNode(NodeAvailability.Blocking));
+
             float2[] route = new float2[12];
             float2 start = Center(0, 1);
             float2 target = Center(2, 1);
@@ -74,6 +73,7 @@ namespace Tanks.Server.Tests.Navigation
         {
             _grid.GetNodeAt(new int2(2, 1)).Returns(new BakedNode(NodeAvailability.Blocking));
             _bounds.Publish(new Rect(CELL * 2, 0, CELL * 2, CELL * 3));
+
             float2 start = Center(1, 1);
             float2[] route = new float2[12];
 
@@ -91,29 +91,24 @@ namespace Tanks.Server.Tests.Navigation
         {
             Vector2 origin = new Vector2(300, 300);
             Vector2 mapSize = new Vector2(9, 8) * CELL;
+
             float wallX = origin.x + CELL * 3;
             float wallTop = origin.y + (closeDetour ? mapSize.y : CELL * 5);
+
             Rect safeArea = new Rect(
                 origin.x + CELL * 5, origin.y, CELL * 4, mapSize.y);
 
-            GameObject mimic = AssetDatabase.LoadAssetAtPath<GameObject>(
-                "Assets/Tanks/Prefabs/Mimic.prefab");
-
-            float2 hullSize = mimic.GetComponent<EntityBehaviour>().Size;
-            float footprint = math.length(hullSize / 2);
-            float hullWidth = math.cmin(hullSize);
-            float opening = closeDetour
-                ? math.lerp(hullWidth, footprint * 2, 0.5f)
-                : math.lerp(CELL, hullWidth, 0.5f);
-
+            float footprint = CELL * 0.75f;
+            float opening = (CELL + footprint * 2) * 0.5f;
             float gapPadding = (opening - CELL) * 0.5f;
+
             float2 start = (float2)origin + Center(1, 2);
             float2[] shortRoute = new float2[9 * 8];
             float2[] escapeRoute = new float2[shortRoute.Length];
+
             using NavigationGridService grid = new NavigationGridService(new MessageBus());
             AStarPathfindingService paths = new AStarPathfindingService(grid);
-            BotDangerZoneService zone =
-                new BotDangerZoneService(_bounds, new AgentRoutePlanner(paths), paths);
+            BotDangerZoneService zone = new(_bounds, new AgentRoutePlanner(paths), paths);
 
             GameObject lower = CreateWall(wallX, origin.y, CELL * 2 - gapPadding);
             float upperWallBottom = origin.y + CELL * 3 + gapPadding;
@@ -122,10 +117,12 @@ namespace Tanks.Server.Tests.Navigation
             try
             {
                 Physics2D.SyncTransforms();
+
                 grid.Handle(new TilemapGenerated
                 {
                     Bounds = new Bounds(origin + mapSize / 2, mapSize)
                 }, null);
+
                 _bounds.Publish(safeArea);
                 float wallCenter = wallX + CELL * 0.5f;
 
@@ -135,19 +132,27 @@ namespace Tanks.Server.Tests.Navigation
                 PathResult escape = zone.TryBuildEscapeRoute(
                     start, escapeRoute, footprint);
 
-                Assert.That(grid.GetNodeAt(new int2(3, 2)).Availability,
-                    Is.EqualTo(NodeAvailability.Free));
+                BakedNode openingNode = grid.GetNodeAt(new int2(3, 2));
+
+                Assert.That(openingNode.Availability, Is.EqualTo(NodeAvailability.Free));
                 Assert.That(shortPath.ReachedDestination, Is.True);
-                Assert.That(Array.Exists(shortRoute,
-                    point => point.x == wallCenter && point.y < wallTop), Is.True,
-                    string.Join(", ", shortRoute.AsSpan(0, shortPath.NodeCount).ToArray()));
                 Assert.That(escape.ReachedDestination, Is.True);
-                Assert.That(Array.Exists(escapeRoute,
-                    point => point.x == wallCenter && point.y > wallTop),
-                    Is.EqualTo(closeDetour == false));
-                Assert.That(Array.Exists(escapeRoute,
-                    point => point.x == wallCenter && point.y < wallTop),
-                    Is.EqualTo(closeDetour));
+
+                bool crossesOpening(float2 point) => point.x == wallCenter && point.y < wallTop;
+
+                bool shortPathUsesOpening = Array.FindIndex(
+                    shortRoute, 0, shortPath.NodeCount, crossesOpening) >= 0;
+
+                bool escapeUsesOpening = Array.FindIndex(
+                    escapeRoute, 0, escape.NodeCount, crossesOpening) >= 0;
+
+                bool escapeUsesDetour = Array.FindIndex(
+                    escapeRoute, 0, escape.NodeCount,
+                    point => point.x == wallCenter && point.y > wallTop) >= 0;
+
+                Assert.That(shortPathUsesOpening, Is.True);
+                Assert.That(escapeUsesOpening, Is.EqualTo(closeDetour));
+                Assert.That(escapeUsesDetour, Is.EqualTo(closeDetour == false));
             }
             finally
             {
@@ -174,6 +179,7 @@ namespace Tanks.Server.Tests.Navigation
 
             wall.transform.position = new Vector2(x + CELL * 0.5f, y + height * 0.5f);
             wall.AddComponent<BoxCollider2D>().size = new Vector2(CELL, height);
+
             return wall;
         }
 

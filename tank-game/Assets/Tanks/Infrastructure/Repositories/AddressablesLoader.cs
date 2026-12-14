@@ -49,11 +49,19 @@ namespace Tanks.Infrastructure.Repositories
         {
             try
             {
-                return await handle.Task;
+                T result = await handle.Task;
+
+                // Addressables reports load failures on the handle, not its task.
+                if (handle.Status == AsyncOperationStatus.Failed)
+                {
+                    throw handle.OperationException;
+                }
+
+                return result;
             }
             catch
             {
-                Addressables.Release(handle);
+                if (handle.IsValid()) Addressables.Release(handle);
                 throw;
             }
         }

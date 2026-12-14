@@ -57,15 +57,19 @@ namespace Tanks.Server.Tests.Items
         {
             ItemIdentifier id = new ItemIdentifier("incoming");
             PickupId pickupId = new PickupId(2);
+
             IItemConfig incoming = Substitute.For<IItemConfig>();
             IItemConfig held = Substitute.For<IItemConfig>();
+
             IActiveItemOwnerBehaviour active =
                 Substitute.For<IActiveItemOwnerBehaviour>();
+
             ActiveItemEntry occupied = new ActiveItemEntry();
             ActiveItemEntry otherSlot = new ActiveItemEntry();
             PlayerStat stat = new PlayerStat { Value = 5 };
 
             incoming.Category.Returns(ItemCategory.Active);
+            incoming.Identifier.Returns(id);
 
             incoming.PlayerStats.Returns(new Dictionary<StatType, PlayerStat>
             {
