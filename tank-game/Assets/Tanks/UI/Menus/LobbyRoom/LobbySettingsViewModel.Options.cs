@@ -74,7 +74,7 @@ namespace Tanks.UI.Menus.LobbyRoom
                 string section = option.Type switch
                 {
                     LobbySetting.GameMode => "match",
-                    LobbySetting.ForwardMovementSpeed => "player-stats",
+                    LobbySetting.ForwardMovementSpeed => "player",
                     LobbySetting.MapSize => "arena",
                     LobbySetting.DangerZoneDelay => "danger-zone",
                     LobbySetting.MinimapProjectiles => "minimap",

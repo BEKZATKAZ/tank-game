@@ -38,6 +38,28 @@ namespace Tanks.Client.Tests.Runtime
             Object.DestroyImmediate(_gameObject);
         }
 
+        [TestCase(true, true)]
+        [TestCase(true, false)]
+        [TestCase(false, true)]
+        public void SetFollowTarget_CentersAxesWhereViewportExceedsMap(
+            bool exceedsWidth, bool exceedsHeight)
+        {
+            Vector3 center = new Vector3(10, 20, 0);
+            Vector3 size = new Vector3(exceedsWidth ? 8 : 16, exceedsHeight ? 8 : 16, 0);
+            float2 target = new float2(center.x + 1, center.y + 1);
+            float2 expected = new float2(
+                exceedsWidth ? center.x : target.x,
+                exceedsHeight ? center.y : target.y);
+
+            _camera.OrthographicSize.Returns(5);
+            _target.WorldPosition.Returns(target);
+
+            _service.SetBounds(new Bounds(center, size));
+            _service.SetFollowTarget(_target, true);
+
+            _camera.BodyTransform.Received().WorldPosition = expected;
+        }
+
         [UnityTest]
         public IEnumerator LateUpdate_WithoutTarget_FollowsDefault()
         {

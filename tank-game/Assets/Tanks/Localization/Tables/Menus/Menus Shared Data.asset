@@ -1272,7 +1272,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 45000000000000419
-    m_Key: menu.lobby.settings.section.player-stats
+    m_Key: menu.lobby.settings.section.player
     m_Metadata:
       m_Items: []
   - m_Id: 45000000000000420

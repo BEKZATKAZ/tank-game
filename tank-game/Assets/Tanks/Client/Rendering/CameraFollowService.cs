@@ -1,4 +1,4 @@
-﻿using Tanks.Shared.Adapters;
+using Tanks.Shared.Adapters;
 using Unity.Mathematics;
 using UnityEngine;
 using VContainer;
@@ -58,8 +58,8 @@ namespace Tanks.Client.Rendering
             float maxY = _mapBounds.max.y - halfHeight;
 
             return new float2(
-                math.clamp(target.x, minX, maxX),
-                math.clamp(target.y, minY, maxY));
+                minX > maxX ? _mapBounds.center.x : math.clamp(target.x, minX, maxX),
+                minY > maxY ? _mapBounds.center.y : math.clamp(target.y, minY, maxY));
         }
 
         private void UpdateTargetPosition(float deltaTime)

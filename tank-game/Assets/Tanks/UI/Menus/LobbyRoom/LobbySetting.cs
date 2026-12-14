@@ -5,17 +5,21 @@ namespace Tanks.UI.Menus.LobbyRoom
         GameMode,
         MaxScore,
         SelfDamagePercent,
+
         ForwardMovementSpeed,
         BackwardsMovementSpeed,
+        CameraMode,
+
         MapSize,
         MapThickness,
         ItemSpawnRate,
+
         DangerZoneDelay,
         DangerZoneDuration,
         DangerZoneDamage,
+
         MinimapProjectiles,
         MinimapItems,
-        MinimapEnemies,
-        CameraMode
+        MinimapEnemies
     }
 }
