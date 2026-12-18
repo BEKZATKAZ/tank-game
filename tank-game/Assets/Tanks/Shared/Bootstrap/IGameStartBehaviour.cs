@@ -43,6 +43,7 @@ namespace Tanks.Shared.Bootstrap
         void EndGameEveryoneRpc(TeamId winningTeamId);
         void SendLeaderboardResult(ulong clientId, LeaderboardMatchResult result);
         void SendDebriefing(ulong clientId, string matchId, string json);
+        void DisconnectClient(ulong clientId);
         void AcknowledgeDebriefingServerRpc(string matchId, RpcParams rpcParams = default);
         void StartGameEveryoneRpc(GameStartedFromServer message);
 

@@ -78,7 +78,71 @@ namespace Tanks.Server.Tests.Debriefing
 
             behaviour.DidNotReceive().SendDebriefing(
                 Arg.Any<ulong>(), Arg.Any<string>(), Arg.Any<string>());
+            behaviour.DidNotReceive().DisconnectClient(Arg.Any<ulong>());
 
+            component.Destroy();
+        }
+
+        [TestCase(true)]
+        [TestCase(false)]
+        public void CompletedMatch_DisconnectsAfterAcknowledgmentOrTimeout(
+            bool acknowledges)
+        {
+            const ulong CLIENT_ID = 1;
+            const string PLAYER_ID = "player";
+            const string MATCH_ID = "match";
+
+            ITeamBehaviourService teams = Substitute.For<ITeamBehaviourService>();
+            IMessageBus bus = Substitute.For<IMessageBus>();
+            IGameStartBehaviour behaviour = Substitute.For<IGameStartBehaviour>();
+            IMatchDebriefingSubmissionService submission =
+                Substitute.For<IMatchDebriefingSubmissionService>();
+
+            ConnectedClientService clients = new ConnectedClientService();
+            Team team = new Team(new TeamId(1));
+            DebriefingTestClockService clock = new DebriefingTestClockService();
+            MatchDebriefingSettings settings = new MatchDebriefingSettings();
+            DebriefingPlayerResult[] results =
+            {
+                new DebriefingPlayerResult { PlayerId = PLAYER_ID }
+            };
+
+            clients.AddClient(CLIENT_ID, new ClientData("Player", playerId: PLAYER_ID));
+            team.AddPlayer(CLIENT_ID, "Player");
+            teams.GetAllTeams().Returns(new[] { team });
+
+            submission.SubmitAsync(
+                    MATCH_ID, Arg.Any<PlayerDebriefingPayload[]>(), Arg.Any<float>())
+                .Returns(results);
+
+            MatchDebriefingResults component = new MatchDebriefingResults(
+                bus, teams, clients, submission, clock, settings);
+
+            component.Initialize(behaviour);
+            component.Handle(new GameStartedFromServer(), null);
+            component.Handle(new EndGameFromServer { MatchId = MATCH_ID }, null);
+
+            behaviour.Received(1).SendDebriefing(
+                CLIENT_ID, MATCH_ID, Arg.Any<string>());
+
+            behaviour.DidNotReceive().DisconnectClient(CLIENT_ID);
+
+            if (acknowledges)
+            {
+                component.Handle(new DebriefingAcknowledged
+                {
+                    MatchId = MATCH_ID,
+                    ClientId = CLIENT_ID
+                });
+            }
+
+            float elapsed = acknowledges
+                ? settings.AcknowledgmentTimeoutSeconds / 2
+                : settings.AcknowledgmentTimeoutSeconds;
+
+            clock.Advance(elapsed);
+
+            behaviour.Received(1).DisconnectClient(CLIENT_ID);
             component.Destroy();
         }
     }

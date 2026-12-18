@@ -67,10 +67,14 @@ namespace Tanks.Server.Debriefing
             if (_started) return;
             _started = true;
 
+            HashSet<ulong> connected = _clients.GetConnectedClientIds().ToHashSet();
+
             foreach (Team team in _teams.GetAllTeams())
             {
                 foreach (PlayerState player in team.Players)
                 {
+                    if (connected.Contains(player.PlayerId) == false) continue;
+
                     ClientData client = _clients.GetClientData(player.PlayerId);
 
                     if (client.IsDirectSceneTest) continue;
@@ -110,12 +114,30 @@ namespace Tanks.Server.Debriefing
                 DebriefingPlayerResult[] results = await _submission.SubmitAsync(
                     _matchId, players, _settings.SubmissionTimeoutSeconds);
 
+                if (IsEnabled == false) return;
+
                 DeliverResults(results);
                 await WaitForAcknowledgmentsAsync();
             }
             catch (Exception exception)
             {
                 Debug.LogException(exception);
+            }
+            finally
+            {
+                if (IsEnabled) DisconnectParticipants();
+            }
+        }
+
+        private void DisconnectParticipants()
+        {
+            HashSet<ulong> connected = _clients.GetConnectedClientIds().ToHashSet();
+
+            foreach (MatchDebriefingParticipant entry in _roster)
+            {
+                ulong clientId = entry.Player.PlayerId;
+
+                if (connected.Contains(clientId)) Behaviour.DisconnectClient(clientId);
             }
         }
 

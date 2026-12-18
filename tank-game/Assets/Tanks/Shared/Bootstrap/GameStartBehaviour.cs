@@ -113,6 +113,14 @@ namespace Tanks.Shared.Bootstrap
             DebriefingClientRpc(matchId, json, RpcTarget.Single(clientId, RpcTargetUse.Temp));
         }
 
+        public void DisconnectClient(ulong clientId)
+        {
+            if (IsServer && NetworkManager.ConnectedClients.ContainsKey(clientId))
+            {
+                NetworkManager.DisconnectClient(clientId);
+            }
+        }
+
         [Rpc(SendTo.SpecifiedInParams, InvokePermission = RpcInvokePermission.Server)]
         private void DebriefingClientRpc(
             string matchId,
