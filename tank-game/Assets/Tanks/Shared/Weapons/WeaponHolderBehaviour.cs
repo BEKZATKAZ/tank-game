@@ -11,7 +11,6 @@ using Unity.Mathematics;
 using Unity.Netcode;
 using UnityEngine;
 using VContainer;
-using static Codice.Client.Common.Connection.AskCredentialsToUser;
 
 namespace Tanks.Shared.Weapons
 {
