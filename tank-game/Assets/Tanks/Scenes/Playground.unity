@@ -7229,6 +7229,7 @@ MonoBehaviour:
   _teamService: {fileID: 1421461476}
   _lagCompensation: {fileID: 253405767}
   _gameModeService: {fileID: 0}
+  _filterSceneInjectionByRole: 1
   _pickupSpawner: {fileID: 2081260894}
   _crateSpawner: {fileID: 210262175}
   _debriefing:
@@ -121984,6 +121985,7 @@ MonoBehaviour:
   _teamService: {fileID: 1421461476}
   _lagCompensation: {fileID: 253405767}
   _gameModeService: {fileID: 0}
+  _filterSceneInjectionByRole: 1
   _cameraFollowService: {fileID: 824819784}
   _shakeService: {fileID: 51623415}
   _zoomService: {fileID: 2040965952}

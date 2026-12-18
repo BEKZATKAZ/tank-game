@@ -19,24 +19,24 @@ namespace Tanks.Server.Bootstrap
 {
     public sealed class ServerGameplayScope : GameplayScope
     {
-        [Required]
-        [SerializeField]
-        private PickupSpawnBehaviour _pickupSpawner;
-
-        [Required]
-        [SerializeField]
-        private CrateSpawner _crateSpawner;
-
+        [SerializeField, Required] private PickupSpawnBehaviour _pickupSpawner;
+        [SerializeField, Required] private CrateSpawner _crateSpawner;
         [SerializeField] private MatchDebriefingSettings _debriefing = new();
 
-        protected override void Configure(IContainerBuilder builder)
+        protected override void Awake()
         {
 #if UNITY_EDITOR
             MultiplayerRoleFlags role = MultiplayerRolesManager.ActiveMultiplayerRoleMask;
             if (role is MultiplayerRoleFlags.Client) return;
 #endif
 
+            base.Awake();
+        }
+
+        protected override void Configure(IContainerBuilder builder)
+        {
             base.Configure(builder);
+            RegisterRoleFilteredInjection(builder, "Tanks.Client");
 
             builder.RegisterInstance(_debriefing);
             builder.Register<IMatchDebriefingSubmissionService,
@@ -57,24 +57,18 @@ namespace Tanks.Server.Bootstrap
             builder.Register<ServerLobbyTeams>(Lifetime.Singleton);
             builder.Register<ILagCompensationService, LagCompensationService>(Lifetime.Singleton);
             builder.Register<IDamageService, AuthoritativeDamageService>(Lifetime.Singleton);
-            builder.Register<INavigationGridService, NavigationGridService>(
-                Lifetime.Singleton);
+            builder.Register<INavigationGridService, NavigationGridService>(Lifetime.Singleton);
 
             builder.Register<DangerZoneBounds>(Lifetime.Singleton);
             builder.Register<AgentRoutePlanner>(Lifetime.Singleton);
-            builder.Register<IBotDangerZoneService, BotDangerZoneService>(
-                Lifetime.Singleton);
 
-            builder.Register<IPathfindingService, AStarPathfindingService>(
-                Lifetime.Singleton);
-
-            builder.RegisterBuildCallback(resolver =>
-                resolver.Resolve<INavigationGridService>());
+            builder.Register<IBotDangerZoneService, BotDangerZoneService>(Lifetime.Singleton);
+            builder.Register<IPathfindingService, AStarPathfindingService>(Lifetime.Singleton);
+            builder.RegisterBuildCallback(resolver => resolver.Resolve<INavigationGridService>());
 
             builder.Register<ICrateGenerator, CrateGenerator>(Lifetime.Singleton);
             builder.Register<IEntitySpawner, EntitySpawner>(Lifetime.Singleton);
-            builder.Register<IServerGameModeService, ServerGameModeService>(
-                Lifetime.Scoped);
+            builder.Register<IServerGameModeService, ServerGameModeService>(Lifetime.Scoped);
         }
     }
 }

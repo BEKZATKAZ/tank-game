@@ -17,8 +17,7 @@ namespace Tanks.Server.Tests.Navigation
     {
         private const float STEP = 0.02f;
         private const int CELL = NavigationGridService.NODE_SIZE;
-        private const BindingFlags PRIVATE_INSTANCE =
-            BindingFlags.Instance | BindingFlags.NonPublic;
+        private const BindingFlags PRIVATE_INSTANCE = BindingFlags.Instance | BindingFlags.NonPublic;
 
         private GameObject _object;
         private GameObject _wall;
@@ -97,6 +96,7 @@ namespace Tanks.Server.Tests.Navigation
 
             _agent.SetDestination(goal);
             _tick(STEP);
+
             _agent.HoldPosition();
             _tick(STEP);
 

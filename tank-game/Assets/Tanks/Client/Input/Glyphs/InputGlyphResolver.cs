@@ -12,6 +12,8 @@ namespace Tanks.Client.Input.Glyphs
             { "leftButton", "mouse_left" },
             { "rightButton", "mouse_right" },
             { "middleButton", "mouse_scroll" },
+            { "scroll/up", "mouse_scroll_up" },
+            { "scroll/down", "mouse_scroll_down" },
             { "upArrow", "keyboard_arrow_up" },
             { "downArrow", "keyboard_arrow_down" },
             { "leftArrow", "keyboard_arrow_left" },

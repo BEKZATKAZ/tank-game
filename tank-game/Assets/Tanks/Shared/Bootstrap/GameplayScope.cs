@@ -1,4 +1,5 @@
 ﻿using NaughtyAttributes;
+using System.Collections.Generic;
 using Tanks.Shared.Driving;
 using Tanks.Shared.Entities;
 using Tanks.Shared.GameModes;
@@ -29,6 +30,50 @@ namespace Tanks.Shared.Bootstrap
 
         [SerializeField]
         private GameModeBehaviourService _gameModeService;
+
+        [SerializeField] private bool _filterSceneInjectionByRole;
+
+        private List<GameObject> _roleFilteredRoots;
+
+        protected List<GameObject> SceneInjectionRoots =>
+            _roleFilteredRoots ?? autoInjectGameObjects;
+
+        protected void RegisterRoleFilteredInjection(
+            IContainerBuilder builder,
+            string excludedAssembly)
+        {
+            if (_filterSceneInjectionByRole == false || SceneInjectionRoots == null)
+                return;
+
+            _roleFilteredRoots = SceneInjectionRoots;
+            autoInjectGameObjects = null;
+
+            builder.RegisterBuildCallback(resolver =>
+            {
+                foreach (GameObject root in _roleFilteredRoots)
+                {
+                    if (root) InjectRoleComponents(resolver, root, excludedAssembly);
+                }
+            });
+        }
+
+        private static void InjectRoleComponents(
+            IObjectResolver resolver,
+            GameObject root,
+            string excludedAssembly)
+        {
+            MonoBehaviour[] components =
+                root.GetComponentsInChildren<MonoBehaviour>(true);
+
+            foreach (MonoBehaviour component in components)
+            {
+                if (component == false) continue;
+
+                string assembly = component.GetType().Assembly.GetName().Name;
+
+                if (assembly != excludedAssembly) resolver.Inject(component);
+            }
+        }
 
         protected override void Configure(IContainerBuilder builder)
         {

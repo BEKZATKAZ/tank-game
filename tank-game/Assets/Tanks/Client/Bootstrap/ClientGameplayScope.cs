@@ -16,7 +16,6 @@ using Tanks.Client.Weapons;
 using Tanks.Localization;
 using Tanks.Shared.Bootstrap;
 using Tanks.Shared.Entities.Health;
-using Tanks.Shared.Generation;
 using Tanks.Shared.Input;
 using Tanks.Shared.Items.Pickups;
 using Unity.Multiplayer;
@@ -33,19 +32,26 @@ namespace Tanks.Client.Bootstrap
         [SerializeField, Required] private UnityCameraZoomService _zoomService;
         [SerializeField, Required] private UnityVisualService _visualService;
 
-        protected override void Configure(IContainerBuilder builder)
+        protected override void Awake()
         {
 #if UNITY_EDITOR
             MultiplayerRoleFlags role = MultiplayerRolesManager.ActiveMultiplayerRoleMask;
             if (role is not MultiplayerRoleFlags.Client) return;
 #endif
 
+            base.Awake();
+        }
+
+        protected override void Configure(IContainerBuilder builder)
+        {
             base.Configure(builder);
+
+            RegisterRoleFilteredInjection(builder, "Tanks.Server");
             RegisterPickupSpawner(builder);
 
             builder.Register<IControlBindingService, ControlBindingService>(Lifetime.Singleton);
-
             builder.RegisterAudio(Lifetime.Singleton);
+
             builder.Register<ClientConnectionRecoveryService>(Lifetime.Singleton);
             builder.Register<ClientLocalhostService>(Lifetime.Singleton);
             builder.RegisterLocalization(Lifetime.Singleton);
@@ -83,9 +89,9 @@ namespace Tanks.Client.Bootstrap
 
         private void RegisterPickupSpawner(IContainerBuilder builder)
         {
-            if (autoInjectGameObjects == null) return;
+            if (SceneInjectionRoots == null) return;
 
-            foreach (GameObject target in autoInjectGameObjects)
+            foreach (GameObject target in SceneInjectionRoots)
             {
                 if (target == false ||
                     target.TryGetComponent(out PickupSpawnBehaviour spawner) == false)
