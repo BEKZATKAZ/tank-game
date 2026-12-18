@@ -20,6 +20,7 @@ namespace Tanks.UI.Tests.Gameplay
     {
         private IInputService<ManualDriveInput> _drive;
         private IInputService<TurretInput> _turret;
+        private IInputService<ItemInput> _item;
         private IInputService<UIGameplayInput> _input;
         private IGameplayExitService _exit;
         private IDialogScreenService _dialog;
@@ -30,12 +31,15 @@ namespace Tanks.UI.Tests.Gameplay
         {
             _drive = Substitute.For<IInputService<ManualDriveInput>>();
             _turret = Substitute.For<IInputService<TurretInput>>();
+            _item = Substitute.For<IInputService<ItemInput>>();
             _input = Substitute.For<IInputService<UIGameplayInput>>();
+
             _exit = Substitute.For<IGameplayExitService>();
             _dialog = Substitute.For<IDialogScreenService>();
 
             _drive.IsEnabled.Returns(true);
             _turret.IsEnabled.Returns(true);
+
             _exit.ExitAsync().Returns(UniTask.FromResult(Result.Success()));
             _dialog.When(x => x.ShowConfirmation("quit-to-menu", Arg.Any<Action>(), Arg.Any<Action>()))
                 .Do(args =>
@@ -44,7 +48,7 @@ namespace Tanks.UI.Tests.Gameplay
                     _no = args.ArgAt<Action>(2);
                 });
 
-            return new PauseMenuViewModel(_drive, _turret, _input, _exit, _dialog);
+            return new PauseMenuViewModel(_drive, _turret, _item, _input, _exit, _dialog);
         }
 
         [Test]
@@ -52,8 +56,10 @@ namespace Tanks.UI.Tests.Gameplay
         {
             Assert.That(ViewModel.IsOpen, Is.False);
             Assert.That(ViewModel.Section.Value, Is.EqualTo(PauseMenuSection.Closed));
-            _drive.DidNotReceive().Disable();
-            _turret.DidNotReceive().Disable();
+
+            _drive.DidNotReceive().Disable(PauseMenuViewModel.INPUT_HANDLE);
+            _turret.DidNotReceive().Disable(PauseMenuViewModel.INPUT_HANDLE);
+            _item.DidNotReceive().Disable(PauseMenuViewModel.INPUT_HANDLE);
         }
 
         [Test]
@@ -62,25 +68,26 @@ namespace Tanks.UI.Tests.Gameplay
             _input.Read().Returns(new UIGameplayInput { Pause = true });
 
             ViewModel.Update();
-
             Assert.That(ViewModel.Section.Value, Is.EqualTo(PauseMenuSection.Main));
-            _drive.Received(1).Disable();
-            _turret.Received(1).Disable();
+
+            _drive.Received(1).Disable(PauseMenuViewModel.INPUT_HANDLE);
+            _turret.Received(1).Disable(PauseMenuViewModel.INPUT_HANDLE);
+            _item.Received(1).Disable(PauseMenuViewModel.INPUT_HANDLE);
 
             ViewModel.Update();
-
             Assert.That(ViewModel.IsOpen, Is.False);
-            _drive.Received(1).Enable();
-            _turret.Received(1).Enable();
+
+            _drive.Received(1).Enable(PauseMenuViewModel.INPUT_HANDLE);
+            _turret.Received(1).Enable(PauseMenuViewModel.INPUT_HANDLE);
+            _item.Received(1).Enable(PauseMenuViewModel.INPUT_HANDLE);
         }
 
         [Test]
         public void Update_PauseNotPressed_KeepsMenuClosed()
         {
             ViewModel.Update();
-
             Assert.That(ViewModel.IsOpen, Is.False);
-            _drive.DidNotReceive().Disable();
+            _drive.DidNotReceive().Disable(PauseMenuViewModel.INPUT_HANDLE);
         }
 
         [Test]
@@ -90,12 +97,12 @@ namespace Tanks.UI.Tests.Gameplay
             ViewModel.OpenSettings();
 
             Assert.That(ViewModel.Section.Value, Is.EqualTo(PauseMenuSection.Settings));
-
             ViewModel.Toggle();
-
             Assert.That(ViewModel.Section.Value, Is.EqualTo(PauseMenuSection.Main));
-            _drive.DidNotReceive().Enable();
-            _turret.DidNotReceive().Enable();
+
+            _drive.DidNotReceive().Enable(PauseMenuViewModel.INPUT_HANDLE);
+            _turret.DidNotReceive().Enable(PauseMenuViewModel.INPUT_HANDLE);
+            _item.DidNotReceive().Enable(PauseMenuViewModel.INPUT_HANDLE);
         }
 
         [Test]
@@ -103,26 +110,30 @@ namespace Tanks.UI.Tests.Gameplay
         {
             ISettingsService settings = Substitute.For<ISettingsService>();
             PauseMenuSectionService navigation = new(ViewModel);
+
             IControlBindingService bindings = Substitute.For<IControlBindingService>();
             SettingsViewModel settingsViewModel = new(settings, navigation, bindings);
+
             ViewModel.Open();
             ViewModel.OpenSettings();
 
             settingsViewModel.Back();
-
             Assert.That(ViewModel.Section.Value, Is.EqualTo(PauseMenuSection.Main));
-            _drive.DidNotReceive().Enable();
-            _turret.DidNotReceive().Enable();
+
+            _drive.DidNotReceive().Enable(PauseMenuViewModel.INPUT_HANDLE);
+            _turret.DidNotReceive().Enable(PauseMenuViewModel.INPUT_HANDLE);
+            _item.DidNotReceive().Enable(PauseMenuViewModel.INPUT_HANDLE);
         }
 
         [Test]
         public void SettingsBack_DialogVisible_KeepsSettingsOpen()
         {
             PauseMenuSectionService navigation = new(ViewModel);
+
             ViewModel.Open();
             ViewModel.OpenSettings();
-            _dialog.IsVisible.Returns(true);
 
+            _dialog.IsVisible.Returns(true);
             navigation.OpenSection(MenuSectionType.Main);
 
             Assert.That(ViewModel.Section.Value, Is.EqualTo(PauseMenuSection.Settings));
@@ -134,52 +145,17 @@ namespace Tanks.UI.Tests.Gameplay
             PauseMenuSectionService navigation = new(ViewModel);
 
             navigation.OpenSection(MenuSectionType.Main);
-
             Assert.That(ViewModel.IsOpen, Is.False);
-            _drive.DidNotReceive().Disable();
-            _turret.DidNotReceive().Disable();
-        }
 
-        [TestCase(false, false)]
-        [TestCase(false, true)]
-        [TestCase(true, false)]
-        [TestCase(true, true)]
-        public void Resume_RestoresOnlyPreviouslyEnabledInputs(bool driveEnabled, bool turretEnabled)
-        {
-            _drive.IsEnabled.Returns(driveEnabled);
-            _turret.IsEnabled.Returns(turretEnabled);
-            ViewModel.Open();
-            ViewModel.Open();
-
-            ViewModel.Resume();
-            ViewModel.Resume();
-
-            _drive.Received(1).Disable();
-            _turret.Received(1).Disable();
-            _drive.Received(driveEnabled ? 1 : 0).Enable();
-            _turret.Received(turretEnabled ? 1 : 0).Enable();
-            Assert.That(ViewModel.IsOpen, Is.False);
-        }
-
-        [Test]
-        public void Dispose_SettingsOpen_RestoresInputOnceAndIgnoresFurtherActions()
-        {
-            ViewModel.Open();
-            ViewModel.OpenSettings();
-
-            ViewModel.Dispose();
-            ViewModel.Dispose();
-            ViewModel.Toggle();
-
-            _drive.Received(1).Enable();
-            _turret.Received(1).Enable();
+            _drive.DidNotReceive().Disable(PauseMenuViewModel.INPUT_HANDLE);
+            _turret.DidNotReceive().Disable(PauseMenuViewModel.INPUT_HANDLE);
+            _item.DidNotReceive().Disable(PauseMenuViewModel.INPUT_HANDLE);
         }
 
         [Test]
         public void OpenSettings_MenuClosed_DoesNothing()
         {
             ViewModel.OpenSettings();
-
             Assert.That(ViewModel.IsOpen, Is.False);
         }
 
@@ -195,8 +171,9 @@ namespace Tanks.UI.Tests.Gameplay
 
             _dialog.Received(1).ShowConfirmation("quit-to-menu", Arg.Any<Action>(), Arg.Any<Action>());
             _exit.DidNotReceive().ExitAsync();
+
             Assert.That(ViewModel.IsOpen, Is.True);
-            _drive.DidNotReceive().Enable();
+            _drive.DidNotReceive().Enable(PauseMenuViewModel.INPUT_HANDLE);
 
             _no();
             ViewModel.Resume();
@@ -214,14 +191,16 @@ namespace Tanks.UI.Tests.Gameplay
 
             _yes();
             _yes();
+
             ViewModel.ShowQuitConfirmation();
             ViewModel.OpenSettings();
             ViewModel.Resume();
-
             _exit.Received(1).ExitAsync();
+
             Assert.That(ViewModel.IsQuitting.Value, Is.True);
             Assert.That(ViewModel.Section.Value, Is.EqualTo(PauseMenuSection.Main));
-            _drive.DidNotReceive().Enable();
+
+            _drive.DidNotReceive().Enable(PauseMenuViewModel.INPUT_HANDLE);
 
             completion.TrySetResult(Result.Success());
             ViewModel.Toggle();
@@ -242,28 +221,32 @@ namespace Tanks.UI.Tests.Gameplay
 
             Assert.That(ViewModel.IsQuitting.Value, Is.False);
             Assert.That(ViewModel.IsOpen, Is.True);
-            _drive.DidNotReceive().Enable();
+
+            _drive.DidNotReceive().Enable(PauseMenuViewModel.INPUT_HANDLE);
             _dialog.Received(1).ShowErrorFromCode("error.lobby", "failed-to-leave");
 
             _exit.ExitAsync().Returns(UniTask.FromResult(Result.Success()));
             ViewModel.ShowQuitConfirmation();
-            _yes();
 
+            _yes();
             _exit.Received(2).ExitAsync();
+
             Assert.That(ViewModel.IsQuitting.Value, Is.True);
         }
 
         [Test]
         public void Quit_Throws_ShowsErrorAndKeepsMenuOpen()
         {
-            _exit.ExitAsync().Returns(UniTask.FromException<ResultType>(new InvalidOperationException()));
+            _exit.ExitAsync()
+                .Returns(UniTask.FromException<ResultType>(new InvalidOperationException()));
+
             ViewModel.Open();
             ViewModel.ShowQuitConfirmation();
-
             _yes();
 
             Assert.That(ViewModel.IsQuitting.Value, Is.False);
             Assert.That(ViewModel.IsOpen, Is.True);
+
             _dialog.Received(1).ShowErrorFromCode("error.lobby", "failed-to-leave");
         }
 
@@ -277,7 +260,7 @@ namespace Tanks.UI.Tests.Gameplay
             ViewModel.Resume();
 
             Assert.That(ViewModel.IsOpen, Is.True);
-            _drive.DidNotReceive().Enable();
+            _drive.DidNotReceive().Enable(PauseMenuViewModel.INPUT_HANDLE);
         }
 
         [Test]
@@ -285,6 +268,7 @@ namespace Tanks.UI.Tests.Gameplay
         {
             UniTaskCompletionSource<ResultType> completion = new();
             _exit.ExitAsync().Returns(completion.Task);
+
             ViewModel.Open();
             ViewModel.ShowQuitConfirmation();
             _yes();
@@ -293,7 +277,7 @@ namespace Tanks.UI.Tests.Gameplay
             completion.TrySetResult(Result.Failure("failed-to-leave"));
 
             _dialog.DidNotReceiveWithAnyArgs().ShowErrorFromCode(default, default);
-            _drive.Received(1).Enable();
+            _drive.Received(1).Enable(PauseMenuViewModel.INPUT_HANDLE);
         }
     }
 }

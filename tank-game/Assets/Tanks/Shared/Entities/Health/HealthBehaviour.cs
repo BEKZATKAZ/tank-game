@@ -26,6 +26,7 @@ namespace Tanks.Shared.Entities.Health
         public HealthState OldState;
         public HealthState AuthoritativeState;
         public HealthEventId EventId;
+        public uint Damage;
     }
 
     public interface IHealthBehaviour : INetworkBehaviourExtended
@@ -57,6 +58,7 @@ namespace Tanks.Shared.Entities.Health
 
         public IReadOnlyBindableProperty<HealthState> ServerState => _serverState;
         public uint InitialHealth => _initialHealth;
+        protected virtual bool HasInfiniteHealth => false;
 
         private readonly BindableProperty<HealthState> _serverState = new();
 
@@ -72,12 +74,19 @@ namespace Tanks.Shared.Entities.Health
             // Avoid constant reduntant updates
             if (oldState.Equals(newState)) return;
 
+            uint damage = newState.Current < oldState.Current
+                ? (uint)((long)oldState.Current - newState.Current)
+                : 0;
+
+            if (HasInfiniteHealth) newState = oldState;
+
             _serverState.Value = newState;
             IEntityBehaviour fromEntity = _entityService.GetById(from);
 
             HealthChangedFromServer message = new HealthChangedFromServer
             {
                 EventId = eventId,
+                Damage = damage,
                 Target = Entity,
                 From = fromEntity,
                 OldState = oldState,

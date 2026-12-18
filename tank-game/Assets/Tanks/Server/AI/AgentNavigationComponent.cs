@@ -5,12 +5,13 @@ using Tanks.Shared.Input;
 using Tanks.Shared.Items;
 using Tanks.Shared.Items.Pickups;
 using Unity.Mathematics;
+using Unity.Netcode.Components;
 using UnityEngine;
 using VContainer;
 
 namespace Tanks.Server.AI
 {
-    [RequireComponent(typeof(AgentInputProviderComponent))]
+    [RequireComponent(typeof(AgentInputProviderComponent), typeof(NetworkTransform))]
     public sealed class AgentNavigationComponent : MonoBehaviour
     {
         public const int WaypointCapacity = AgentRoutePlanner.WaypointCapacity + 1;
@@ -26,7 +27,6 @@ namespace Tanks.Server.AI
         private float _unreachableUntil;
 
         private IInputWriterComponent<ManualDriveInput> _input;
-
         private Unity.Mathematics.Random _repathRandom;
         private float2 _destination;
         private float2 _lastPosition;
@@ -36,20 +36,21 @@ namespace Tanks.Server.AI
         private bool _driving;
         private bool _needsPath;
         private bool _approachExactPosition;
+
+        public ICurrentTilemapService Tilemap { get; private set; }
         public BotRoutePolicy Escape { get; private set; }
         public BotRoutePolicy Travel { get; private set; }
-        public ICurrentTilemapService Tilemap { get; private set; }
         public BotPickupSelector Pickups { get; private set; }
         public BotCombat Combat { get; } = new BotCombat();
+
         public float2 Position => ((float3)transform.position).xy;
+        public bool IsHoldingPosition => _hasDestination == false;
 
         [Inject]
         public void Construct(AgentRoutePlanner planner)
         {
             _defaultPlanner = planner;
         }
-
-        public bool IsHoldingPosition => _hasDestination == false;
 
         public bool IsFollowing(float2 destination, IAgentRoutePlanner planner)
         {
@@ -71,6 +72,17 @@ namespace Tanks.Server.AI
             _currentRoute = default;
             _repathRemaining = 0;
             _input?.Write(default);
+        }
+
+        public void Teleport(Transform point)
+        {
+            GetComponent<NetworkTransform>()
+                .Teleport(point.position, point.rotation, transform.localScale);
+        }
+
+        public void SetDestination(Transform point)
+        {
+            SetDestination(((float3)point.position).xy);
         }
 
         public void SetDestination(

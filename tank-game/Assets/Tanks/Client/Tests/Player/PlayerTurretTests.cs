@@ -1,5 +1,6 @@
-﻿using NSubstitute;
+using NSubstitute;
 using NUnit.Framework;
+using Tanks.Client.Input;
 using Tanks.Client.Player;
 using Tanks.Client.Rendering;
 using Tanks.Shared.Adapters;
@@ -12,6 +13,7 @@ namespace Tanks.Client.Tests.Player
     public class PlayerTurretTests
     {
         private IInputProviderComponent<TurretInput> _input;
+        private IInputService<TurretInput> _inputService;
         private ICamera _mainCamera;
         private PlayerTurret _component;
 
@@ -24,6 +26,8 @@ namespace Tanks.Client.Tests.Player
             ITankTurretBehaviour behaviour = Substitute.For<ITankTurretBehaviour>();
             ITransform transform = Substitute.For<ITransform>();
 
+            _inputService = Substitute.For<IInputService<TurretInput>>();
+            _inputService.IsEnabled.Returns(true);
             cameraService.Get().Returns(_mainCamera);
             behaviour.IsLocalPlayer.Returns(true);
             behaviour.Transform.Returns(transform);
@@ -31,7 +35,7 @@ namespace Tanks.Client.Tests.Player
             behaviour.GetBehaviour<IInputProviderComponent<TurretInput>>()
                 .Returns(_input);
 
-            _component = new PlayerTurret(cameraService);
+            _component = new PlayerTurret(cameraService, _inputService);
 
             _component.Initialize(behaviour);
         }
@@ -47,7 +51,7 @@ namespace Tanks.Client.Tests.Player
             behaviour.GetBehaviour<IInputProviderComponent<TurretInput>>()
                 .Returns((IInputProviderComponent<TurretInput>)null);
 
-            PlayerTurret component = new PlayerTurret(cameraService);
+            PlayerTurret component = new PlayerTurret(cameraService, _inputService);
 
             component.Initialize(behaviour);
 
@@ -124,6 +128,19 @@ namespace Tanks.Client.Tests.Player
             _component.Update(0.01f);
 
             _component.Behaviour.Received(1).Tick(direction, 0.01f);
+        }
+
+        [Test]
+        public void DisabledMouseInputDoesNotTurnTurret()
+        {
+            _input.CurrentScheme.Returns(InputScheme.KeyboardAndMouse);
+            _inputService.IsEnabled.Returns(false);
+
+            _component.Update(0.01f);
+
+            _mainCamera.DidNotReceive().ScreenToWorldPoint(Arg.Any<float2>());
+            _component.Behaviour.DidNotReceive().Tick(
+                Arg.Any<float2>(), Arg.Any<float>());
         }
 
         [Test]

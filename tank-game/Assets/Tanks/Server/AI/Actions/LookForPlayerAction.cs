@@ -21,6 +21,7 @@ namespace Tanks.Server.AI.Actions
         [SerializeReference] public BlackboardVariable<AgentNavigationComponent> Navigation;
         [SerializeReference] public BlackboardVariable<Transform> Target;
         [SerializeReference] public BlackboardVariable<Transform> OutsideAim;
+        [SerializeReference] public BlackboardVariable<bool> KeepKnownTarget;
 
         [SerializeReference]
         public BlackboardVariable<float> Range =
@@ -91,6 +92,13 @@ namespace Tanks.Server.AI.Actions
             }
 
             OutsideAim.Value = outsideAim;
+
+            if (KeepKnownTarget?.Value == true &&
+                BotCombat.CanAttack(Agent.Value, Target.Value))
+            {
+                return Status.Success;
+            }
+
             return Status.Failure;
         }
     }

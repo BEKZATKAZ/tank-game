@@ -1,21 +1,19 @@
 using Tanks.Client.Input.Bindings;
 using Tanks.Shared.Input;
+using Unity.Mathematics;
 using UnityEngine;
 
 namespace Tanks.Client.Input
 {
     public sealed class TurretInputService : InputServiceBase<TurretInput>
     {
-        public TurretInputService(IControlBindingService bindings = null)
-            : base(bindings) { }
-
-        protected override void EnableMaps() => Controls.Turret.Enable();
+        public TurretInputService(IControlBindingService bindings = null) : base(bindings) { }
 
         public override TurretInput Read()
         {
-            if (IsEnabled == false || IsSuspended) return default;
+            if (IsEnabled == false) return default;
 
-            Vector2 turn = Controls.Turret.Turn.ReadValue<Vector2>();
+            float2 turn = Controls.Turret.Turn.ReadValue<Vector2>();
 
             return new TurretInput
             {

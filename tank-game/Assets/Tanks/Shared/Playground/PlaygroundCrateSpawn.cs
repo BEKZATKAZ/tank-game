@@ -12,5 +12,13 @@ namespace Tanks.Shared.Playground
         public ItemTier Tier => _tier;
         public bool CanRespawn => _canRespawn;
         public bool CanDropItems => _canDropItems;
+
+#if UNITY_EDITOR
+        private void OnDrawGizmos()
+        {
+            Gizmos.color = Color.cyan;
+            Gizmos.DrawWireCube(transform.position + (Vector3)Vector2.one, Vector3.one * 2);
+        }
+#endif
     }
 }

@@ -27,6 +27,8 @@ namespace Tanks.Client.GameModes
             _bus.RegisterHandler<GameStartedFromClient>(this);
         }
 
+        public const ushort INPUT_HANDLE = 35270;
+
         private readonly IInputService<ManualDriveInput> _driveInput;
         private readonly IInputService<TurretInput> _turretInput;
         private readonly IInputService<ItemInput> _itemInput;
@@ -39,18 +41,18 @@ namespace Tanks.Client.GameModes
 
         public void Handle(RoundEnded message)
         {
-            _driveInput.Disable();
-            _turretInput.Disable();
-            _itemInput.Disable();
+            _driveInput.Disable(INPUT_HANDLE);
+            _turretInput.Disable(INPUT_HANDLE);
+            _itemInput.Disable(INPUT_HANDLE);
         }
 
         public async void Handle(GameStartedFromClient message, IMessageSender sender)
         {
             await UniTask.Delay(TimeSpan.FromSeconds(message.AdaptedStartDelaySeconds));
 
-            _driveInput.Enable();
-            _turretInput.Enable();
-            _itemInput.Enable();
+            _driveInput.Enable(INPUT_HANDLE);
+            _turretInput.Enable(INPUT_HANDLE);
+            _itemInput.Enable(INPUT_HANDLE);
         }
 
         protected override void OnInitialize()

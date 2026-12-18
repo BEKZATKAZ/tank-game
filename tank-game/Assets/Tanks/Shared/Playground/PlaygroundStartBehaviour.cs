@@ -1,4 +1,5 @@
 using NaughtyAttributes;
+using System;
 using Tanks.Shared.Generation;
 using Tanks.Shared.Messaging;
 using Unity.Netcode;
@@ -11,20 +12,18 @@ namespace Tanks.Shared.Playground
 {
     public struct PlaygroundStartedFromServer { }
 
+    [Serializable]
+    public struct PlaygroundObjectToSpawn
+    {
+        public NetworkObject Prefab;
+        public Transform SpawnPoint;
+    }
+
     public sealed class PlaygroundStartBehaviour :
         NetworkBehaviourExtended, IPlaygroundStartBehaviour, IMessageSender
     {
-        [Required]
-        [SerializeField]
-        private NetworkObject _playerPrefab;
-
-        [Required]
-        [SerializeField]
-        private Transform _spawnPoint;
-
-        [Required]
-        [SerializeField]
-        private Tilemap _wallTilemap;
+        [SerializeField, Required] private Tilemap _wallTilemap;
+        [SerializeField] private PlaygroundObjectToSpawn _playerSpawn;
 
         [Inject] private readonly IObjectResolver _container;
         [Inject] private readonly IMessageBus _bus;
@@ -46,10 +45,11 @@ namespace Tanks.Shared.Playground
             if (clientId == 0) return; // Discard host
 
             NetworkObject player = Instantiate(
-                _playerPrefab, _spawnPoint.position, Quaternion.identity);
+                _playerSpawn.Prefab, 
+                _playerSpawn.SpawnPoint.position,
+                _playerSpawn.SpawnPoint.rotation);
 
             _container.InjectGameObject(player.gameObject);
-
             player.SpawnAsPlayerObject(clientId, destroyWithScene: true);
 
             StartPlaygroundEveryoneRpc();
@@ -60,12 +60,12 @@ namespace Tanks.Shared.Playground
         {
             _bus.Publish(new TilemapGenerated
             {
-                Bounds = new Bounds(new Vector2(125, 34), new Vector2(250, 68)),
+                Bounds = new Bounds(new Vector2(77.5f, 48), new Vector2(155, 96)),
                 WallTilemap = _wallTilemap,
                 Settings = new TilemapGenerationSettings
                 {
                     Seed = 1,
-                    WallWidth = 6
+                    WallWidth = 4
                 }
             }, this);
 

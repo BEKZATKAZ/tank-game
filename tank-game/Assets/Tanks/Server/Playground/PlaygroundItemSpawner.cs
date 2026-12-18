@@ -1,39 +1,31 @@
 ﻿using Tanks.Shared.Items;
-using Tanks.Shared.Items.Data;
 using Tanks.Shared.Items.Pickups;
-using Tanks.Shared.Messaging;
-using Tanks.Shared.Playground;
 using Unity.Mathematics;
+using Unity.Netcode;
 using UnityEngine;
 using VContainer;
 
 namespace Tanks.Server.Playground
 {
-    public sealed class PlaygroundItemSpawner :
-        MonoBehaviour, IMessageHandler<PlaygroundStartedFromServer>
+    [RequireComponent(typeof(BoxCollider2D))]
+    public sealed class PlaygroundItemSpawner : MonoBehaviour
     {
         [SerializeField] private string _targetItemId;
 
         [Inject] private readonly IPickupSpawnBehaviour _spawner;
-        [Inject] private readonly IMessageBus _bus;
 
-        public void Handle(PlaygroundStartedFromServer message, IMessageSender sender)
+        private void OnTriggerEnter2D(Collider2D collision)
         {
+            if (collision.TryGetComponent(out NetworkObject obj) == false) return;
+            if (obj.IsPlayerObject == false) return;
+
             _spawner.SpawnEveryoneRpc(new PickupSpawned
             {
                 ItemId = new ItemIdentifier(_targetItemId),
                 WorldPosition = ((float3)transform.position).xy
             });
-        }
 
-        private void Start()
-        {
-            _bus.RegisterHandler<PlaygroundStartedFromServer>(this);
-        }
-
-        private void OnDestroy()
-        {
-            _bus?.UnregisterHandler<PlaygroundStartedFromServer>(this);
+            Destroy(gameObject);
         }
     }
 }

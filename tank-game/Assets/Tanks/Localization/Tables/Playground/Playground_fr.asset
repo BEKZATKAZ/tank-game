@@ -30,32 +30,128 @@ MonoBehaviour:
     m_Localized: ORDINAIRES
     m_Metadata:
       m_Items: []
-  - m_Id: 5560085209088
-    m_Localized: Visez les caisses et frayez-vous un chemin.
+  - m_Id: 20291753957171200
+    m_Localized: ...
     m_Metadata:
       m_Items: []
-  - m_Id: 5560089403392
-    m_Localized: "Vous avez d\xE9couvert un secret !"
+  - m_Id: 20593519751897089
+    m_Localized: "Appuyez sur {binding:UI/DialogueSkip} pour continuer"
     m_Metadata:
       m_Items: []
-  - m_Id: 5560089403393
-    m_Localized: "Des objets al\xE9atoires peuvent appara\xEEtre dans les caisses. Essayez de les casser !"
+  - m_Id: 19938383048253440
+    m_Localized: "Bienvenue dans T.A.N.K.S. Suivez-moi pour commencer le briefing."
     m_Metadata:
       m_Items: []
-  - m_Id: 5560089403394
-    m_Localized: "R\xE9fl\xE9chissez-y \xE0 deux fois avant de ramasser des objets de ce niveau. Ils pourraient ruiner votre partie ou celle des autres. Vous pouvez passer votre chemin, ou\u2026"
+  - m_Id: 19940193750261760
+    m_Localized: "Mais ne me tirez pas dessus."
     m_Metadata:
       m_Items: []
-  - m_Id: 13200479707136
-    m_Localized: Parfait ! Continuez jusqu'au prochain point.
+  - m_Id: 19940299849375744
+    m_Localized: "Sinon\u2026"
     m_Metadata:
       m_Items: []
-  - m_Id: 24958305001472
-    m_Localized: SORTIE
+  - m_Id: 19940349824507904
+    m_Localized: "\u00c7a risque de mal finir."
     m_Metadata:
       m_Items: []
-  - m_Id: 223570351841280
-    m_Localized: "Voil\xE0 tout ce que vous devez savoir, vous \xEAtes maintenant pr\xEAt \xE0 jouer pour de vrai !"
+  - m_Id: 19939333263630336
+    m_Localized: "Tirez sur les caisses \u00e0 droite pour d\u00e9gager le passage."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20895728414793728
+    m_Localized: "UN JEU DE\n<size=75%>BEKZATKAZ</size>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20165534389411840
+    m_Localized: "Bien. Le passage est libre."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20166142295056384
+    m_Localized: "Allez-y, je vous rattraperai."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20246759552622592
+    m_Localized: "Des objets appara\u00eetront r\u00e9guli\u00e8rement au hasard sur votre chemin."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20246959193104384
+    m_Localized: "Les objets donnent g\u00e9n\u00e9ralement des bonus. Lisez leur description avant de les ramasser."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20247372705341440
+    m_Localized: "Ramassez-le ! Celui-l\u00e0 ne mord pas."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20251118520803328
+    m_Localized: "Le tutoriel est termin\u00e9. \u00c0 partir de maintenant, \u00e0 vous de jouer."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20252161367384064
+    m_Localized: "Tirez sur les caisses pour en r\u00e9cup\u00e9rer les objets. Voici les trois types de caisses."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20252299905245184
+    m_Localized: "Testez vos armes en tirant sur les cibles \u00e0 gauche."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20282920392237056
+    m_Localized: "Un objet de la cat\u00e9gorie Instable\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20283277302341632
+    m_Localized: "Difficile de dire si ces objets sont bons ou mauvais. Tout d\u00e9pend de la situation. R\u00e9fl\u00e9chissez bien avant de les ramasser."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20283486178680832
+    m_Localized: "Vous pouvez ignorer cet objet et continuer, ou le ramasser. \u00c0 vous de choisir."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20292008471732224
+    m_Localized: "Vous n\u2019allez pas me tirer dessus avec ce truc, hein ?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20292189594361856
+    m_Localized: "Faisons comme si vous n\u2019aviez jamais eu cette arme et continuons le briefing."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20502386778611712
+    m_Localized: "STATISTIQUES DU JOUEUR"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20502638071947264
+    m_Localized: "Les objets peuvent augmenter ou r\u00e9duire vos statistiques. Lisez leur description avant de les ramasser. Il y a cinq statistiques.\n\n<b>Vitesse :</b> distance parcourue par seconde.\n<b>D\u00e9g\u00e2ts :</b> d\u00e9g\u00e2ts inflig\u00e9s par tir.\n<b>D\u00e9fense :</b> votre blindage.\n<b>Cadence de tir :</b> nombre de tirs par seconde.\n<b>R\u00e9sistance :</b> recul que vous pouvez supporter."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20504069508210688
+    m_Localized: "COMPRIS"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20589220053426176
+    m_Localized: "Le char avance automatiquement. Vous n\u2019avez qu\u2019\u00e0 le diriger. Des commandes suppl\u00e9mentaires permettent de reculer ou de vous arr\u00eater compl\u00e8tement. Recommand\u00e9 \u00e0 la manette."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20590289722580992
+    m_Localized: "Vous contr\u00f4lez l\u2019acc\u00e9l\u00e9ration, la direction et la marche arri\u00e8re. En avan\u00e7ant, le char suit la direction dans laquelle il est orient\u00e9. Recommand\u00e9 au clavier."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20593056172253184
+    m_Localized: "CHOISISSEZ LES COMMANDES DU CHAR"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20593348167114752
+    m_Localized: "COMMANDES CLASSIQUES"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20593519751897088
+    m_Localized: "COMMANDES SIMPLIFI\u00c9ES"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21317377404477440
+    m_Localized: "Vous pouvez quitter le briefing quand vous voulez. Amusez-vous bien."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21320114280112128
+    m_Localized: "AMUSEZ-VOUS BIEN"
     m_Metadata:
       m_Items: []
   references:

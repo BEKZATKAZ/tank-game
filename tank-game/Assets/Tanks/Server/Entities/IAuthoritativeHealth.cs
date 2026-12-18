@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using Tanks.Shared;
 using Tanks.Shared.Entities;
 using Tanks.Shared.Entities.Health;
@@ -38,6 +39,8 @@ namespace Tanks.Server.Entities
 
         public void SetState(in HealthState newState)
         {
+            if (Behaviour is InfiniteHealthBehaviour) return;
+
             if (_state.Current <= 0 || newState.Current <= 0) _damageHistory.Clear();
             _state = newState;
             Behaviour.UpdateStateEveryoneRpc(_state);
@@ -49,6 +52,15 @@ namespace Tanks.Server.Entities
             HealthEventId eventId = default)
         {
             if (_state.Current <= 0) return;
+
+            if (Behaviour is InfiniteHealthBehaviour)
+            {
+                int damage = (int)Math.Min(amount, int.MaxValue);
+                HealthState hit = new HealthState(_state.Current - damage, _state.Max);
+
+                Behaviour.UpdateStateEveryoneRpc(hit, from?.Id ?? default, eventId);
+                return;
+            }
 
             _damageHistory.RemoveAll(x => _now - x.Time > AssistWindow || !IsPlayer(x.From));
 
@@ -84,7 +96,7 @@ namespace Tanks.Server.Entities
 
         public void Heal(uint amount, IEntityBehaviour from = null)
         {
-            if (Behaviour.CanHeal == false) return;
+            if (Behaviour.CanHeal == false || Behaviour is InfiniteHealthBehaviour) return;
             _state = new HealthState((int)(_state.Current + amount), _state.Max);
             Behaviour.UpdateStateEveryoneRpc(_state, from?.Id ?? default);
         }

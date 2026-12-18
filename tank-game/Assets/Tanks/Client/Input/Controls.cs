@@ -937,6 +937,16 @@ namespace Tanks.Client.Input
             ""id"": ""395a6c68-e712-4a77-8a02-cc1c10c68c34"",
             ""actions"": [
                 {
+                    ""name"": ""DialogueSkip"",
+                    ""type"": ""Button"",
+                    ""id"": ""ddf6be3e-ed85-4d1b-8152-c24184f12a73"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                },
+                {
                     ""name"": ""Pause"",
                     ""type"": ""Button"",
                     ""id"": ""7281545a-4cdd-47f9-9ef1-2b41d6044ac1"",
@@ -997,6 +1007,28 @@ namespace Tanks.Client.Input
                     ""processors"": """",
                     ""groups"": "";Gamepad"",
                     ""action"": ""Pause"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""43e66b12-702d-46a4-acac-faa63f7af073"",
+                    ""path"": ""<Keyboard>/space"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Keyboard & Mouse"",
+                    ""action"": ""DialogueSkip"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""08df121e-d3b9-4f6a-89f6-82c5ad7d897c"",
+                    ""path"": ""<Gamepad>/buttonSouth"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Gamepad"",
+                    ""action"": ""DialogueSkip"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
@@ -1124,6 +1156,7 @@ namespace Tanks.Client.Input
             m_Items_Slot3 = m_Items.FindAction("Slot3", throwIfNotFound: true);
             // UI
             m_UI = asset.FindActionMap("UI", throwIfNotFound: true);
+            m_UI_DialogueSkip = m_UI.FindAction("DialogueSkip", throwIfNotFound: true);
             m_UI_Pause = m_UI.FindAction("Pause", throwIfNotFound: true);
             m_UI_GameStats = m_UI.FindAction("GameStats", throwIfNotFound: true);
             m_UI_PreviousSpectatorTarget = m_UI.FindAction("PreviousSpectatorTarget", throwIfNotFound: true);
@@ -1717,6 +1750,7 @@ namespace Tanks.Client.Input
         // UI
         private readonly InputActionMap m_UI;
         private List<IUIActions> m_UIActionsCallbackInterfaces = new List<IUIActions>();
+        private readonly InputAction m_UI_DialogueSkip;
         private readonly InputAction m_UI_Pause;
         private readonly InputAction m_UI_GameStats;
         private readonly InputAction m_UI_PreviousSpectatorTarget;
@@ -1732,6 +1766,10 @@ namespace Tanks.Client.Input
             /// Construct a new instance of the input action map wrapper class.
             /// </summary>
             public UIActions(@Controls wrapper) { m_Wrapper = wrapper; }
+            /// <summary>
+            /// Provides access to the underlying input action "UI/DialogueSkip".
+            /// </summary>
+            public InputAction @DialogueSkip => m_Wrapper.m_UI_DialogueSkip;
             /// <summary>
             /// Provides access to the underlying input action "UI/Pause".
             /// </summary>
@@ -1774,6 +1812,9 @@ namespace Tanks.Client.Input
             {
                 if (instance == null || m_Wrapper.m_UIActionsCallbackInterfaces.Contains(instance)) return;
                 m_Wrapper.m_UIActionsCallbackInterfaces.Add(instance);
+                @DialogueSkip.started += instance.OnDialogueSkip;
+                @DialogueSkip.performed += instance.OnDialogueSkip;
+                @DialogueSkip.canceled += instance.OnDialogueSkip;
                 @Pause.started += instance.OnPause;
                 @Pause.performed += instance.OnPause;
                 @Pause.canceled += instance.OnPause;
@@ -1797,6 +1838,9 @@ namespace Tanks.Client.Input
             /// <seealso cref="UIActions" />
             private void UnregisterCallbacks(IUIActions instance)
             {
+                @DialogueSkip.started -= instance.OnDialogueSkip;
+                @DialogueSkip.performed -= instance.OnDialogueSkip;
+                @DialogueSkip.canceled -= instance.OnDialogueSkip;
                 @Pause.started -= instance.OnPause;
                 @Pause.performed -= instance.OnPause;
                 @Pause.canceled -= instance.OnPause;
@@ -2012,6 +2056,13 @@ namespace Tanks.Client.Input
         /// <seealso cref="UIActions.RemoveCallbacks(IUIActions)" />
         public interface IUIActions
         {
+            /// <summary>
+            /// Method invoked when associated input action "DialogueSkip" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+            /// </summary>
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+            void OnDialogueSkip(InputAction.CallbackContext context);
             /// <summary>
             /// Method invoked when associated input action "Pause" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
             /// </summary>

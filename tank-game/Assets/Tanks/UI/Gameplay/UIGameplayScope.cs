@@ -1,5 +1,6 @@
 using Tanks.Client.Bootstrap;
 using Tanks.Client.Input;
+using Tanks.Client.Input.Glyphs;
 using Tanks.Core.Common.Scenes;
 using Tanks.Shared.Items.Pickups;
 using Tanks.UI.Gameplay.ActiveItems;
@@ -21,6 +22,10 @@ using Tanks.UI.Gameplay.Timer;
 using Tanks.UI.Menus.Dialogs;
 using Tanks.UI.Menus.Sections;
 using Tanks.UI.Menus.Settings;
+using Tanks.UI.Playground.ContextWindows;
+using Tanks.UI.Playground.Dialogs;
+using Tanks.UI.Playground.Fade;
+using Tanks.UI.Playground.Title;
 using UnityEngine;
 using VContainer;
 using VContainer.Unity;
@@ -30,9 +35,21 @@ namespace Tanks.UI.Gameplay
     public sealed class UIGameplayScope : LifetimeScope
     {
         [SerializeField] private DialogScreenService _pauseDialog;
+        [SerializeField] private PlaygroundTitleService _playgroundTitleService;
 
         protected override void Configure(IContainerBuilder builder)
         {
+            builder.Register<PlaygroundDialogViewModel>(Lifetime.Transient);
+            builder.Register<ContextWindowsViewModel>(Lifetime.Scoped);
+            builder.Register<PlaygroundFadeViewModel>(Lifetime.Transient);
+
+            if (_playgroundTitleService != null)
+            {
+                builder.RegisterComponent(_playgroundTitleService)
+                    .As<IPlaygroundTitleService>();
+                builder.Register<PlaygroundTitleViewModel>(Lifetime.Transient);
+            }
+
             builder.Register<PauseMenuViewModel>(Lifetime.Singleton);
             builder.Register<IMenuSectionService, PauseMenuSectionService>(Lifetime.Singleton);
             builder.Register<IGameplayExitService, GameplayExitService>(Lifetime.Singleton);
@@ -60,15 +77,14 @@ namespace Tanks.UI.Gameplay
             builder.Register<KillfeedViewModel>(Lifetime.Transient);
             builder.Register<PickupFeedViewModel>(Lifetime.Transient);
             builder.Register<MinimapViewModel>(Lifetime.Transient)
-                .WithParameter<IPickupSpawnBehaviour>(resolver =>
+                .WithParameter(resolver =>
                 {
                     resolver.TryResolve(out IPickupSpawnBehaviour spawner);
                     return spawner;
                 });
 
-            builder.Register<
-                IInputService<UIGameplayInput>,
-                UIGameplayInputService>(Lifetime.Singleton);
+            builder.Register<UIGameplayInputService>(Lifetime.Singleton)
+                .As<IInputService<UIGameplayInput>, IInputBindingDisplaySource>();
         }
     }
 }

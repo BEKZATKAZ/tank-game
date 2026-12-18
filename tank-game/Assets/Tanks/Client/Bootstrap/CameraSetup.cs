@@ -22,28 +22,34 @@ namespace Tanks.Client.Bootstrap
             ICameraMainService camera,
             ICameraFollowService follow,
             IInputService<ManualDriveInput> driveInput,
-            IInputService<TurretInput> turretInput)
+            IInputService<TurretInput> turretInput,
+            IInputService<ItemInput> itemInput)
         {
             _audioPlayer = audioPlayer;
             _camera = camera;
             _follow = follow;
             _driveInput = driveInput;
             _turretInput = turretInput;
+            _itemInput = itemInput;
         }
+
+        public const ushort INPUT_HANDLE = 5290;
 
         private readonly IAudioPlayer _audioPlayer;
         private readonly ICameraMainService _camera;
         private readonly ICameraFollowService _follow;
         private readonly IInputService<ManualDriveInput> _driveInput;
         private readonly IInputService<TurretInput> _turretInput;
+        private readonly IInputService<ItemInput> _itemInput;
 
         private Bounds _mapBounds;
 
         public void Handle(TilemapGenerated message)
         {
             _mapBounds = message.Bounds;
-            _driveInput.Disable();
-            _turretInput.Disable();
+            _driveInput.Disable(INPUT_HANDLE);
+            _turretInput.Disable(INPUT_HANDLE);
+            _itemInput.Disable(INPUT_HANDLE);
         }
 
         public async void Handle(GameStartedFromClient message)
@@ -56,8 +62,9 @@ namespace Tanks.Client.Bootstrap
 
             await UniTask.Delay(TimeSpan.FromSeconds(message.AdaptedStartDelaySeconds));
 
-            _driveInput.Enable();
-            _turretInput.Enable();
+            _driveInput.Enable(INPUT_HANDLE);
+            _turretInput.Enable(INPUT_HANDLE);
+            _itemInput.Enable(INPUT_HANDLE);
         }
 
         protected override void OnInitialize()

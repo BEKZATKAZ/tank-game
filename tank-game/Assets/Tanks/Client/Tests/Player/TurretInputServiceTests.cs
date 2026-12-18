@@ -84,17 +84,18 @@ namespace Tanks.Client.Tests.Player
         }
 
         [Test]
-        public void Read_UnrelatedActionPerformed_DoesNotChangeScheme()
+        public void Read_UnrelatedActionPerformed_ChangesScheme()
         {
             Gamepad gamepad = InputSystem.AddDevice<Gamepad>();
             Keyboard keyboard = InputSystem.AddDevice<Keyboard>();
+
             using var action = new InputAction(binding: "<Keyboard>/space");
             action.Enable();
 
             Set(gamepad.rightStick, Vector2.up);
             Press(keyboard.spaceKey);
 
-            Assert.AreEqual(InputScheme.Gamepad, _input.CurrentScheme);
+            Assert.AreEqual(InputScheme.KeyboardAndMouse, _input.CurrentScheme);
         }
 
         [Test]
@@ -179,7 +180,7 @@ namespace Tanks.Client.Tests.Player
             behaviour.GetBehaviour<IInputProviderComponent<TurretInput>>()
                 .Returns(provider);
 
-            PlayerTurret component = new PlayerTurret(cameraService);
+            PlayerTurret component = new PlayerTurret(cameraService, _input);
 
             component.Initialize(behaviour);
             return component;

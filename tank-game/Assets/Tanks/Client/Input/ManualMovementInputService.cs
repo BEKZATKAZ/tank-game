@@ -9,8 +9,7 @@ using UnityEngine.InputSystem;
 
 namespace Tanks.Client.Input
 {
-    public sealed class ManualMovementInputService :
-        InputServiceBase<ManualDriveInput>
+    public sealed class ManualMovementInputService : InputServiceBase<ManualDriveInput>
     {
         public ManualMovementInputService(
             ISettingsService settings,
@@ -22,12 +21,15 @@ namespace Tanks.Client.Input
             _settings.Bind(PlayerSetting.ControlsMode, OnModeChanged);
         }
 
+        private bool CanDrive => IsEnabled && _entities.GetPossessedEntity() is
+        {
+            IsValid: true,
+            IsLocalPlayer: true
+        };
+
         private readonly ISettingsService _settings;
         private readonly IClientEntityService _entities;
         private ControlsMode _mode;
-
-        private bool CanDrive => IsEnabled && IsSuspended == false &&
-            _entities.GetPossessedEntity() is { IsValid: true, IsLocalPlayer: true };
 
         public override ManualDriveInput Read()
         {
@@ -42,38 +44,24 @@ namespace Tanks.Client.Input
                 };
             }
 
-            InputActionMap modern = Controls.asset.FindActionMap("ModernMovement");
-            bool reverse = modern["ToggleReverse"].IsPressed();
-
-            if (reverse)
+            if (Controls.ModernMovement.ToggleReverse.IsPressed())
             {
                 IEntityBehaviour entity = _entities.GetPossessedEntity();
                 IHealthBehaviour health = entity.GetBehaviour<IHealthBehaviour>();
-                if (health != null && health.ServerState.Value.Current <= 0)
-                    return default;
 
+                if (health != null && health.ServerState.Value.Current <= 0) return default;
                 return new ManualDriveInput { IsModern = true, Reverse = true };
             }
+
+            InputAction simplifiedDirection = Controls.ModernMovement.Direction;
+            InputAction simplifiedTurnInPlace = Controls.ModernMovement.TurnInPlace;
 
             return new ManualDriveInput
             {
                 IsModern = true,
-                Direction = Vector2.ClampMagnitude(
-                    modern["Direction"].ReadValue<Vector2>(), 1),
-                TurnInPlace = modern["TurnInPlace"].IsPressed()
+                Direction = Vector2.ClampMagnitude(simplifiedDirection.ReadValue<Vector2>(), 1),
+                TurnInPlace = simplifiedTurnInPlace.IsPressed()
             };
-        }
-
-        protected override void EnableMaps()
-        {
-            string map = _mode == ControlsMode.Classic
-                ? "ManualMovement" : "ModernMovement";
-            InputActionMap actions = Controls.asset.FindActionMap(map, true);
-
-            if (_mode != ControlsMode.Classic)
-                actions["ToggleReverse"].wantsInitialStateCheck = true;
-
-            actions.Enable();
         }
 
         public override void Dispose()
@@ -84,12 +72,7 @@ namespace Tanks.Client.Input
 
         private void OnModeChanged(int value)
         {
-            ControlsMode mode = value == (int)ControlsMode.Classic
-                ? ControlsMode.Classic : ControlsMode.Modern;
-            if (_mode == mode) return;
-
-            _mode = mode;
-            RefreshMaps();
+            _mode = (ControlsMode)value;
         }
     }
 }

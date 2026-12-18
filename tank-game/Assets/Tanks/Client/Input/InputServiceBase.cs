@@ -1,68 +1,99 @@
 using System;
 using Tanks.Client.Input.Bindings;
 using Tanks.Client.Input.Driving;
+using Tanks.Client.Input.Glyphs;
 using Tanks.Shared.Input;
+using Unity.Collections;
 using UnityEngine.InputSystem;
 
 namespace Tanks.Client.Input
 {
-    public abstract class InputServiceBase<T> : IInputService<T>, IDisposable
+    public abstract class InputServiceBase<T> :
+        IInputService<T>, IInputBindingDisplaySource, IDisposable
         where T : unmanaged
     {
         protected InputServiceBase(IControlBindingService bindings = null)
         {
             DirectionalButtonProcessor.Register();
             Controls = new Controls();
+
             _bindings = bindings;
             _bindings?.Register(Controls.asset);
-            if (_bindings != null) _bindings.SuspensionChanged += RefreshMaps;
+
             Enable();
         }
 
-        private readonly IControlBindingService _bindings;
-
-        public bool IsEnabled { get; private set; }
-        protected bool IsSuspended => _bindings?.IsSuspended == true;
+        public bool IsEnabled => _disabled.Count == 0;
         public InputScheme CurrentScheme { get; private set; }
+
         protected Controls Controls { get; }
+
+        private readonly NativeHashSet<ushort> _disabled = new(4, Allocator.Persistent) { 0 };
+        private readonly IControlBindingService _bindings;
 
         public abstract T Read();
 
+        public string GetCurrentBindingPath(string actionPath)
+        {
+            InputAction action = Controls.asset.FindAction(actionPath);
+
+            if (action == null) return null;
+
+            string group = CurrentScheme == InputScheme.Gamepad
+                ? Controls.GamepadScheme.bindingGroup
+                : Controls.KeyboardMouseScheme.bindingGroup;
+
+            InputBinding mask = InputBinding.MaskByGroup(group);
+
+            foreach (InputBinding binding in action.bindings)
+            {
+                string path = binding.effectivePath;
+
+                if (binding.isComposite || string.IsNullOrEmpty(path)) continue;
+                if (mask.Matches(binding)) return path;
+                if (string.IsNullOrEmpty(binding.groups) == false) continue;
+
+                string layout = InputControlPath.TryGetDeviceLayout(path);
+
+                if (CurrentScheme == InputScheme.Gamepad && layout == "Gamepad")
+                    return path;
+
+                if (CurrentScheme == InputScheme.KeyboardAndMouse &&
+                    layout is "Keyboard" or "Mouse")
+                {
+                    return path;
+                }
+            }
+
+            return null;
+        }
+
         public virtual void Dispose()
         {
-            Disable();
-            if (_bindings != null) _bindings.SuspensionChanged -= RefreshMaps;
             _bindings?.Unregister(Controls.asset);
+            _disabled.Dispose();
+
+            Controls.Disable();
             InputAssetLifetime.Destroy(Controls.asset);
         }
 
-        public void Enable()
+        public void Enable(ushort handle = 0)
         {
-            if (IsEnabled) return;
+            if (_disabled.Remove(handle) == false) return;
+            if (_disabled.Count > 0) return;
 
-            IsEnabled = true;
-            RefreshMaps();
-
+            Controls.Enable();
             InputSystem.onActionChange += OnActionChanged;
         }
 
-        public void Disable()
+        public void Disable(ushort handle = 0)
         {
-            if (IsEnabled == false) return;
+            if (_disabled.Add(handle) == false) return;
+            if (_disabled.Count >= 2) return;
 
             Controls.Disable();
-            IsEnabled = false;
-
             InputSystem.onActionChange -= OnActionChanged;
         }
-
-        protected void RefreshMaps()
-        {
-            Controls.Disable();
-            if (IsEnabled && IsSuspended == false) EnableMaps();
-        }
-
-        protected virtual void EnableMaps() => Controls.Enable();
 
         private void OnActionChanged(object obj, InputActionChange change)
         {

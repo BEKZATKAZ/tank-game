@@ -63,7 +63,8 @@ namespace Tanks.Client.Player
 
             if (Behaviour.IsOwner)
             {
-                target = math.abs(_input.Read().Throttle);
+                ManualDriveInput input = _input.Read();
+                target = math.max(math.abs(input.Throttle), math.length(input.Direction));
             }
             else
             {

@@ -1,0 +1,48 @@
+.tutorial-dialogue {
+	position: absolute;
+	display: none;
+	width: 500px;
+	max-width: 90%;
+	border-radius: 0;
+	background-color: black;
+	color: rgb(245, 245, 245);
+	padding: 16px 22px;
+	font-size: 26px;
+	filter: drop-shadow(0 0 20 black);
+	-unity-text-align: middle-center;
+}
+
+.tutorial-dialogue__pointer {
+	position: absolute;
+	bottom: -5px;
+	width: 14px;
+	height: 14px;
+	rotate: 45deg;
+	background-color: black;
+}
+
+.tutorial-dialogue .unity-label {
+	white-space: normal;
+	margin: 0;
+	padding: 0;
+}
+
+#DialogueMeasure {
+	visibility: hidden;
+}
+
+#DialogueText {
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+}
+
+.tutorial-dialogue__footer {
+	margin-top: 8px;
+	height: 46px;
+	font-size: 18px;
+	color: white;
+	justify-content: center;
+	opacity: 0;
+}

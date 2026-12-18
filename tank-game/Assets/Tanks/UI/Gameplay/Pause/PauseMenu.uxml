@@ -3,7 +3,7 @@
     <Style src="project://database/Assets/Tanks/UI/MainStyle.uss?fileID=7433441132597879392&amp;guid=77478ecc0cc878b408414e9bc657328f&amp;type=3#MainStyle"/>
     <Style src="project://database/Assets/Tanks/UI/Menus/MainMenu.uss?fileID=7433441132597879392&amp;guid=76ab9fd928853eb4c9b47cc8f03d4988&amp;type=3#MainMenu"/>
     <Style src="project://database/Assets/Tanks/UI/Gameplay/Pause/PauseMenu.uss?fileID=7433441132597879392&amp;guid=8a8fa1f94a61ffd12e89e23bfdfaf797&amp;type=3#PauseMenu"/>
-    <ui:VisualElement name="PauseOverlay" style="display: none;">
+    <ui:VisualElement name="PauseOverlay">
         <ui:VisualElement name="PauseContent">
             <ui:VisualElement name="Buttons" class="main-buttons">
                 <Tanks.UI.Elements.CustomButton name="ResumeButton" click-sound-path="event:/UI/Click_1">

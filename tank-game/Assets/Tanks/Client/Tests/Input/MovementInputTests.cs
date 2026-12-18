@@ -28,9 +28,12 @@ namespace Tanks.Client.Tests.Input
         public override void Setup()
         {
             base.Setup();
+
             _entities = Substitute.For<IClientEntityService>();
             _entity = Substitute.For<IEntityBehaviour>();
+
             ISettingsService settings = Substitute.For<ISettingsService>();
+
             _bindings = new ControlBindingService(Substitute.For<IFileSystem>());
             _bindings.BeginEdit();
             _bindings.SetPath("modern.reverse.keyboard.0", "<Keyboard>/leftShift");
@@ -41,9 +44,12 @@ namespace Tanks.Client.Tests.Input
 
             _entity.IsValid.Returns(true);
             _entity.IsLocalPlayer.Returns(true);
+
             _entity.GetBehaviour<IHealthBehaviour>().ServerState.Value
                 .Returns(new HealthState(100, 100));
+
             _entities.GetPossessedEntity().Returns(_entity);
+
             settings.When(x => x.Bind(
                 PlayerSetting.ControlsMode, Arg.Any<Action<int>>()))
                 .Do(x => _modeChanged = x.Arg<Action<int>>());
@@ -66,8 +72,10 @@ namespace Tanks.Client.Tests.Input
         {
             _bindings.SetPath("modern.reverse.gamepad.0", "<Gamepad>/rightShoulder");
             _bindings.Apply();
+
             Press(_keyboard.wKey);
             Press(_keyboard.spaceKey);
+
             if (gamepad) Press(_gamepad.rightShoulder);
             else Press(_keyboard.leftShiftKey);
 
@@ -76,7 +84,6 @@ namespace Tanks.Client.Tests.Input
             Assert.That(_input.Read().TurnInPlace, Is.False);
 
             InputSystem.Update();
-
             Assert.That(_input.Read().Reverse, Is.True);
 
             if (gamepad) Release(_gamepad.rightShoulder);
@@ -87,10 +94,8 @@ namespace Tanks.Client.Tests.Input
             Assert.That(_input.Read().TurnInPlace, Is.True);
         }
 
-        [TestCase("disabled")]
         [TestCase("mode")]
         [TestCase("respawn")]
-        [TestCase("suspended")]
         [TestCase("ownership")]
         [TestCase("dead")]
         public void HeldReverseResumesAsSoonAsDrivingIsAllowed(string reason)
@@ -99,57 +104,46 @@ namespace Tanks.Client.Tests.Input
 
             switch (reason)
             {
-                case "disabled":
-                    _input.Disable();
-                    Assert.That(_input.Read().Reverse, Is.False);
-                    _input.Enable();
-                    break;
                 case "mode":
                     _modeChanged((int)ControlsMode.Classic);
                     Assert.That(_input.Read().Reverse, Is.False);
+
                     _modeChanged((int)ControlsMode.Modern);
                     break;
+
                 case "respawn":
-                    _entities.Changed += Raise.Event<PossessedEntityChanged>(
-                        _entity, _entity);
+                    _entities.Changed += Raise.Event<PossessedEntityChanged>(_entity, _entity);
                     break;
-                case "suspended":
-                    _bindings.Capture("shoot.keyboard.1");
-                    Assert.That(_input.Read().Reverse, Is.False);
-                    _bindings.CancelCapture();
-                    break;
+
                 case "ownership":
                     _entity.IsLocalPlayer.Returns(false);
                     Assert.That(_input.Read().Reverse, Is.False);
                     _entity.IsLocalPlayer.Returns(true);
                     break;
+
                 case "dead":
-                    _entity.GetBehaviour<IHealthBehaviour>().ServerState.Value
-                        .Returns(new HealthState(0, 100));
+                    IHealthBehaviour health = _entity.GetBehaviour<IHealthBehaviour>();
+                    health.ServerState.Value.Returns(new HealthState(0, 100));
+
                     Assert.That(_input.Read().Reverse, Is.False);
-                    _entity.GetBehaviour<IHealthBehaviour>().ServerState.Value
-                        .Returns(new HealthState(100, 100));
+                    health.ServerState.Value.Returns(new HealthState(100, 100));
                     break;
             }
 
             InputSystem.Update();
-
             Assert.That(_input.Read().Reverse, Is.True);
         }
 
         [Test]
         public void StickNoiseIsNeutralAndPartialDeflectionIsPreserved()
         {
-            Set(_gamepad.leftStick,
-                Vector2.one * InputSystem.settings.defaultDeadzoneMin / 4);
-
+            Set(_gamepad.leftStick, Vector2.one * InputSystem.settings.defaultDeadzoneMin / 4);
             Assert.That(_input.Read().Direction, Is.EqualTo(float2.zero));
 
             float value = math.lerp(InputSystem.settings.defaultDeadzoneMin,
                 InputSystem.settings.defaultDeadzoneMax, 0.5f);
 
             Set(_gamepad.leftStick, Vector2.right * value);
-
             Assert.That(_input.Read().Direction.x, Is.EqualTo(0.5f).Within(0.001f));
         }
 

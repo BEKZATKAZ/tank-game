@@ -27,32 +27,128 @@ MonoBehaviour:
     m_Key: tutorial.epic-crates-plural
     m_Metadata:
       m_Items: []
-  - m_Id: 24958305001472
-    m_Key: tutorial.exit
+  - m_Id: 20504069508210688
+    m_Key: tutorial.context.got-it
     m_Metadata:
       m_Items: []
-  - m_Id: 5560085209088
+  - m_Id: 20593519751897089
+    m_Key: tutorial.dialogue.continue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20895728414793728
+    m_Key: tutorial.title.a-game-by
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21320114280112128
+    m_Key: tutorial.title.have-fun
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19938383048253440
+    m_Key: tutorial.prompt.beginning
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19939333263630336
     m_Key: tutorial.prompt.clear-way
     m_Metadata:
       m_Items: []
-  - m_Id: 13200479707136
-    m_Key: tutorial.prompt.drive-forward
+  - m_Id: 19940193750261760
+    m_Key: tutorial.prompt.dont-shoot-me-1
     m_Metadata:
       m_Items: []
-  - m_Id: 5560089403392
-    m_Key: tutorial.prompt.secret-way
+  - m_Id: 19940299849375744
+    m_Key: tutorial.prompt.dont-shoot-me-2
     m_Metadata:
       m_Items: []
-  - m_Id: 5560089403393
-    m_Key: tutorial.prompt.looting-crates
+  - m_Id: 19940349824507904
+    m_Key: tutorial.prompt.dont-shoot-me-3
     m_Metadata:
       m_Items: []
-  - m_Id: 5560089403394
-    m_Key: tutorial.prompt.unstable-items
+  - m_Id: 20165534389411840
+    m_Key: tutorial.prompt.clear-way_after-1
     m_Metadata:
       m_Items: []
-  - m_Id: 223570351841280
-    m_Key: tutorial.prompt.conclusion
+  - m_Id: 20166142295056384
+    m_Key: tutorial.prompt.clear-way_after-2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20246759552622592
+    m_Key: tutorial.prompt.first-item-1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20246959193104384
+    m_Key: tutorial.prompt.first-item-2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20247372705341440
+    m_Key: tutorial.prompt.first-item-3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20282920392237056
+    m_Key: tutorial.prompt.unstable-item-1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20283277302341632
+    m_Key: tutorial.prompt.unstable-item-2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20283486178680832
+    m_Key: tutorial.prompt.unstable-item-3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20251118520803328
+    m_Key: tutorial.prompt.weapons-1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20252161367384064
+    m_Key: tutorial.prompt.weapons-2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20252299905245184
+    m_Key: tutorial.prompt.weapons-3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21317377404477440
+    m_Key: tutorial.prompt.weapons-4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20291753957171200
+    m_Key: tutorial.prompt.secret-weapon-1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20292008471732224
+    m_Key: tutorial.prompt.secret-weapon-2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20292189594361856
+    m_Key: tutorial.prompt.secret-weapon-3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20593056172253184
+    m_Key: tutorial.context.controls.header
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20590289722580992
+    m_Key: tutorial.context.controls.classic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20589220053426176
+    m_Key: tutorial.context.controls.simplified
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20593348167114752
+    m_Key: tutorial.context.controls.classic-button
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20593519751897088
+    m_Key: tutorial.context.controls.simplified-button
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20502386778611712
+    m_Key: tutorial.context.stats.header
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20502638071947264
+    m_Key: tutorial.context.stats.description
     m_Metadata:
       m_Items: []
   m_Metadata:

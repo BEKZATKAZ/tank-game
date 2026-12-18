@@ -6,6 +6,8 @@ namespace Tanks.Client.Input
     {
         public override ItemInput Read()
         {
+            if (IsEnabled == false) return default;
+
             Controls.ItemsActions actions = Controls.Items;
 
             int indexOffset = 0;

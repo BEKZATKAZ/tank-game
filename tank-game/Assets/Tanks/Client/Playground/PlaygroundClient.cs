@@ -1,4 +1,3 @@
-using System;
 using Tanks.Audio;
 using Tanks.Client.Rendering;
 using Tanks.Core.Common.Scenes;

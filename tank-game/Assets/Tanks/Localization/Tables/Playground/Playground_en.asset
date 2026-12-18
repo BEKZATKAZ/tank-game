@@ -30,32 +30,141 @@ MonoBehaviour:
     m_Localized: REGULAR
     m_Metadata:
       m_Items: []
-  - m_Id: 5560085209088
-    m_Localized: Aim at the crates and clear your way.
+  - m_Id: 19938383048253440
+    m_Localized: Welcome to T.A.N.K.S. Follow me to begin our briefing.
     m_Metadata:
       m_Items: []
-  - m_Id: 5560089403392
-    m_Localized: You have found a secret!
+  - m_Id: 19940193750261760
+    m_Localized: But don't shoot at me.
     m_Metadata:
       m_Items: []
-  - m_Id: 5560089403393
-    m_Localized: Random items can drop from crates. Try breaking 'em!
+  - m_Id: 19940299849375744
+    m_Localized: Otherwise...
     m_Metadata:
       m_Items: []
-  - m_Id: 5560089403394
-    m_Localized: Think twice before picking up items of this tier. They might ruin your game, or someone else's. You can drive past, or...
+  - m_Id: 19940349824507904
+    m_Localized: Bad things will happen.
     m_Metadata:
       m_Items: []
-  - m_Id: 13200479707136
-    m_Localized: Great! Drive forward until the next point.
+  - m_Id: 19939333263630336
+    m_Localized: Shoot at the crates on the right to clear the way.
     m_Metadata:
       m_Items: []
-  - m_Id: 24958305001472
-    m_Localized: EXIT
+  - m_Id: 20895728414793728
+    m_Localized: 'A GAME BY
+
+      <size=0.75em>BEKZATKAZ</size>'
     m_Metadata:
       m_Items: []
-  - m_Id: 223570351841280
-    m_Localized: This is all you have to know, now you're ready for a real game!
+  - m_Id: 20165534389411840
+    m_Localized: Good. Way's clear.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20166142295056384
+    m_Localized: Go ahead, I'll catch up to you.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20246759552622592
+    m_Localized: Periodically, or quite often, you'll encounter randomly spawning items on your way.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20246959193104384
+    m_Localized: Items mostly give you buffs, yet it's helpful to read their description before picking up.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20247372705341440
+    m_Localized: Pick it up! This one won't bite.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20251118520803328
+    m_Localized: This is the end of the tutorial. And from now on, you are on your own.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20252161367384064
+    m_Localized: Shoot at crates, they drop items. Here are all 3 types of crates.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20252299905245184
+    m_Localized: Test your weapons shooting at the dummies on the left.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20282920392237056
+    m_Localized: An item of the Unstable tier...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20283277302341632
+    m_Localized: I can't tell if it's good or bad. They're situational. Think twice before picking such items up.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20283486178680832
+    m_Localized: You may ignore this item and drive forward, or pick it up. Your call.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20291753957171200
+    m_Localized: ...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20292008471732224
+    m_Localized: You're not gonna shoot me with that thingy, huh?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20292189594361856
+    m_Localized: Let's just act like you don't and didn't have that gun, and follow our briefing.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20502386778611712
+    m_Localized: PLAYER STATS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20502638071947264
+    m_Localized: 'Picking up items might increase or decrease your stats. Read their description before picking them up. There are 5 stats.
+
+
+      <b>Speed:</b> How many units you can drive per second.
+
+      <b>Damage:</b> How much damage you can deal with one single shot.
+
+      <b>Defense:</b> Your armor.
+
+      <b>Rate of fire:</b> Shots per second.
+
+      <b>Resistence:</b> How much recoil you can endure.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20504069508210688
+    m_Localized: GOT IT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20589220053426176
+    m_Localized: Throttle is fully automatic. All you have to do is steer. In order to drive backwards or perform a full stop, you have additional controls. Recommended for gamepads.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20590289722580992
+    m_Localized: Throttle, steering and reverse are manual. When you move forward, the tank will drive in the direction it's currently facing. Recommended for keyboards.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20593056172253184
+    m_Localized: CHOOSE TANK CONTROLS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20593348167114752
+    m_Localized: GO WITH CLASSIC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20593519751897088
+    m_Localized: GO WITH SIMPLIFIED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20593519751897089
+    m_Localized: "Continue: {binding:UI/DialogueSkip}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21317377404477440
+    m_Localized: You may leave the briefing whenever you want. Have fun.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21320114280112128
+    m_Localized: HAVE FUN
     m_Metadata:
       m_Items: []
   references:

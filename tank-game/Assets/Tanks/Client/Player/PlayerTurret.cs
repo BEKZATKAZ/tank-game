@@ -1,4 +1,5 @@
-﻿using System;
+using System;
+using Tanks.Client.Input;
 using Tanks.Client.Rendering;
 using Tanks.Shared;
 using Tanks.Shared.Driving;
@@ -9,12 +10,15 @@ namespace Tanks.Client.Player
 {
     public sealed class PlayerTurret : NetworkComponent<ITankTurretBehaviour>
     {
-        public PlayerTurret(ICameraMainService camera)
+        public PlayerTurret(
+            ICameraMainService camera, IInputService<TurretInput> inputService)
         {
             _camera = camera;
+            _inputService = inputService;
         }
 
         private readonly ICameraMainService _camera;
+        private readonly IInputService<TurretInput> _inputService;
         private IInputProviderComponent<TurretInput> _input;
 
         private float2 _lastDirection;
@@ -39,7 +43,7 @@ namespace Tanks.Client.Player
 
         protected override void OnUpdate(float deltaTime)
         {
-            if (_input is null) return;
+            if (_input is null || _inputService.IsEnabled == false) return;
 
             TurretInput input = _input.Read();
 

@@ -22,16 +22,20 @@ namespace Tanks.UI.Gameplay.Pause
         public PauseMenuViewModel(
             IInputService<ManualDriveInput> drive,
             IInputService<TurretInput> turret,
+            IInputService<ItemInput> item,
             IInputService<UIGameplayInput> input,
             IGameplayExitService exit,
             IDialogScreenService dialog)
         {
             _drive = drive;
             _turret = turret;
+            _item = item;
             _input = input;
             _exit = exit;
             _dialog = dialog;
         }
+
+        public const ushort INPUT_HANDLE = 694;
 
         public BindableProperty<PauseMenuSection> Section { get; } = new();
         public BindableProperty<bool> IsQuitting { get; } = new();
@@ -39,11 +43,11 @@ namespace Tanks.UI.Gameplay.Pause
 
         private readonly IInputService<ManualDriveInput> _drive;
         private readonly IInputService<TurretInput> _turret;
+        private readonly IInputService<ItemInput> _item;
         private readonly IInputService<UIGameplayInput> _input;
         private readonly IGameplayExitService _exit;
         private readonly IDialogScreenService _dialog;
-        private bool _driveWasEnabled;
-        private bool _turretWasEnabled;
+
         private bool _confirming;
         private bool _disposed;
 
@@ -70,10 +74,9 @@ namespace Tanks.UI.Gameplay.Pause
         {
             if (IsOpen || CanNavigate() == false) return;
 
-            _driveWasEnabled = _drive.IsEnabled;
-            _turretWasEnabled = _turret.IsEnabled;
-            _drive.Disable();
-            _turret.Disable();
+            _drive.Disable(INPUT_HANDLE);
+            _turret.Disable(INPUT_HANDLE);
+            _item.Disable(INPUT_HANDLE);
 
             Section.Value = PauseMenuSection.Main;
         }
@@ -105,8 +108,7 @@ namespace Tanks.UI.Gameplay.Pause
         {
             if (_disposed) return;
             _disposed = true;
-
-            if (IsOpen) RestoreInput();
+            RestoreInput();
         }
 
         private bool CanNavigate()
@@ -117,13 +119,15 @@ namespace Tanks.UI.Gameplay.Pause
 
         private void RestoreInput()
         {
-            if (_driveWasEnabled) _drive.Enable();
-            if (_turretWasEnabled) _turret.Enable();
+            _drive.Enable(INPUT_HANDLE);
+            _turret.Enable(INPUT_HANDLE);
+            _item.Enable(INPUT_HANDLE);
         }
 
         private async UniTask QuitAsync()
         {
             if (_disposed || _confirming == false || IsQuitting.Value) return;
+
             _confirming = false;
             IsQuitting.Value = true;
 

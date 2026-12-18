@@ -6,7 +6,7 @@ namespace Tanks.Client.Input.Bindings
     public interface IControlBindingService
     {
         event Action Changed;
-        event Action SuspensionChanged;
+
         bool IsDirty { get; }
         bool IsSuspended { get; }
         bool IsCapturing { get; }

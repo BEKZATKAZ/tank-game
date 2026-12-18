@@ -5,6 +5,7 @@ namespace Tanks.UI.Gameplay.Input
 {
     public struct UIGameplayInput
     {
+        public bool DialogueSkip;
         public bool Pause;
         public bool GameStatsOpen;
         public bool PreviousSpectatorTarget;
@@ -13,23 +14,21 @@ namespace Tanks.UI.Gameplay.Input
 
     public sealed class UIGameplayInputService : InputServiceBase<UIGameplayInput>
     {
-        public UIGameplayInputService(IControlBindingService bindings = null)
-            : base(bindings) { }
-
-        protected override void EnableMaps() => Controls.UI.Enable();
+        public UIGameplayInputService(IControlBindingService bindings = null) : base(bindings) { }
 
         public override UIGameplayInput Read()
         {
-            if (IsEnabled == false || IsSuspended) return default;
+            if (IsEnabled == false) return default;
+
+            Controls.UIActions ui = Controls.UI;
 
             return new UIGameplayInput
             {
-                Pause = Controls.UI.Pause.WasPressedThisFrame(),
-                GameStatsOpen = Controls.UI.GameStats.IsPressed(),
-                PreviousSpectatorTarget = Controls.UI.PreviousSpectatorTarget
-                    .WasPressedThisFrame(),
-                NextSpectatorTarget = Controls.UI.NextSpectatorTarget
-                    .WasPressedThisFrame()
+                DialogueSkip = ui.DialogueSkip.WasPressedThisFrame(),
+                Pause = ui.Pause.WasPressedThisFrame(),
+                GameStatsOpen = ui.GameStats.IsPressed(),
+                PreviousSpectatorTarget = ui.PreviousSpectatorTarget.WasPressedThisFrame(),
+                NextSpectatorTarget = ui.NextSpectatorTarget.WasPressedThisFrame()
             };
         }
     }

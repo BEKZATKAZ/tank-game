@@ -849,6 +849,16 @@
             "id": "395a6c68-e712-4a77-8a02-cc1c10c68c34",
             "actions": [
                 {
+                    "name": "DialogueSkip",
+                    "type": "Button",
+                    "id": "ddf6be3e-ed85-4d1b-8152-c24184f12a73",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
                     "name": "Pause",
                     "type": "Button",
                     "id": "7281545a-4cdd-47f9-9ef1-2b41d6044ac1",
@@ -909,6 +919,28 @@
                     "processors": "",
                     "groups": ";Gamepad",
                     "action": "Pause",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "43e66b12-702d-46a4-acac-faa63f7af073",
+                    "path": "<Keyboard>/space",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard & Mouse",
+                    "action": "DialogueSkip",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "08df121e-d3b9-4f6a-89f6-82c5ad7d897c",
+                    "path": "<Gamepad>/buttonSouth",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Gamepad",
+                    "action": "DialogueSkip",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },

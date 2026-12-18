@@ -8,7 +8,7 @@ namespace Tanks.Client.Input
         InputScheme CurrentScheme { get; }
 
         T Read();
-        void Enable();
-        void Disable();
+        void Enable(ushort handle);
+        void Disable(ushort handle);
     }
 }

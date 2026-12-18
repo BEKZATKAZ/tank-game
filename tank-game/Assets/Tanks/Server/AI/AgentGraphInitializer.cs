@@ -17,6 +17,7 @@ namespace Tanks.Server.AI
         [SerializeField] private AgentNavigationComponent _navigation;
         [SerializeField] private AgentTurretComponent _turret;
         [SerializeField] private WeaponHolderBehaviour _weaponHolder;
+        [SerializeField] private bool _deferGraphAssignment;
 
         [Inject]
         public void Construct(IObjectResolver resolver)
@@ -42,7 +43,14 @@ namespace Tanks.Server.AI
 
         private void Awake()
         {
-            BehaviorGraphAgent agent = GetComponent<BehaviorGraphAgent>();
+            if (_deferGraphAssignment == false)
+            {
+                AssignGraph(GetComponent<BehaviorGraphAgent>());
+            }
+        }
+
+        public void AssignGraph(BehaviorGraphAgent agent)
+        {
             agent.Graph = _graph;
 
             agent.SetVariableValue("Self", gameObject);

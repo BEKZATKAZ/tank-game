@@ -2,8 +2,8 @@
 using System.Runtime.InteropServices;
 using Tanks.Core.Helpers;
 using Tanks.Shared.Adapters;
-using Tanks.Shared.Entities;
 using Tanks.Shared.Effects;
+using Tanks.Shared.Entities;
 using Tanks.Shared.Messaging;
 using Tanks.Shared.Stats;
 using Tanks.Utils;
@@ -11,6 +11,7 @@ using Unity.Mathematics;
 using Unity.Netcode;
 using UnityEngine;
 using VContainer;
+using static Codice.Client.Common.Connection.AskCredentialsToUser;
 
 namespace Tanks.Shared.Weapons
 {
@@ -70,6 +71,7 @@ namespace Tanks.Shared.Weapons
 
         void SwitchTo(Required<Weapon> weapon);
         void SwitchToDefault();
+        void RemoveWeapons();
         void SetDefault(Required<Weapon> weapon);
     }
 
@@ -112,8 +114,16 @@ namespace Tanks.Shared.Weapons
             _currentWeapon.Used += OnWeaponUsed;
         }
 
+        public void RemoveWeapons()
+        {
+            if (_currentWeapon != null) _currentWeapon.Used -= OnWeaponUsed;
+            _currentWeapon = null;
+            _defaultWeapon = null;
+        }
+
         public float GetDeltaMultiplier()
         {
+            if (_currentWeapon is null) return 1;
             float cooldown = _currentWeapon.Cooldown.DurationSeconds;
 
             // Avoid diving by zero
@@ -128,6 +138,8 @@ namespace Tanks.Shared.Weapons
         public bool WeaponTick(float deltaTime, bool isHoldingDown, ShotId id)
         {
             if (deltaTime <= 0) return false;
+
+            if (_currentWeapon is null) return false;
 
             bool blocked = Entity
                 .GetBehaviour<IEffectOwnerBehaviour>()?.Effects

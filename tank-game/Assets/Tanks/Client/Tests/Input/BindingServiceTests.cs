@@ -42,6 +42,33 @@ namespace Tanks.Client.Tests.Input
             base.TearDown();
         }
 
+        [Test]
+        public void GlyphBindingUsesCurrentSchemeAndEffectiveOverride()
+        {
+            const string ACTION = "Turret/Fire";
+            const string PRIMARY = "shoot.keyboard.0";
+            const string ALTERNATE = "shoot.keyboard.1";
+            const string REBOUND = "<Keyboard>/p";
+            const string GAMEPAD = "shoot.gamepad.0";
+
+            using TurretInputService input = new TurretInputService(_service);
+            string keyboardDefault = _service.GetPath(PRIMARY);
+            string gamepadDefault = _service.GetPath(GAMEPAD);
+
+            Assert.That(input.GetCurrentBindingPath(ACTION), Is.EqualTo(keyboardDefault));
+
+            _service.SetPath(PRIMARY, "");
+            _service.SetPath(ALTERNATE, REBOUND);
+
+            Assert.That(input.GetCurrentBindingPath(ACTION), Is.EqualTo(keyboardDefault));
+            Assert.That(_service.Apply(), Is.True);
+            Assert.That(input.GetCurrentBindingPath(ACTION), Is.EqualTo(REBOUND));
+
+            Set(Gamepad.current.rightTrigger, 1);
+
+            Assert.That(input.GetCurrentBindingPath(ACTION), Is.EqualTo(gamepadDefault));
+        }
+
         [TestCase("modern.up.keyboard.0", "<Keyboard>/i")]
         [TestCase("modern.up.keyboard.1", "<Mouse>/rightButton")]
         [TestCase("modern.left.gamepad.0", "<Gamepad>/rightStick/left")]
