@@ -715,7 +715,7 @@ MonoBehaviour:
     - key: 4
       value:
         Duration: -1
-        Value: 0.4
+        Value: 0.3
         ValueType: 0
     _itemStats: []
     _category: 0
