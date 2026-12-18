@@ -1343,6 +1343,42 @@ MonoBehaviour:
     m_Key: menu.lobby.settings.camera.wide
     m_Metadata:
       m_Items: []
+  - m_Id: 44000000000001000
+    m_Key: menu.settings.control.item.use
+    m_Metadata:
+      m_Items: []
+  - m_Id: 44000000000001001
+    m_Key: menu.settings.control.item.drop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 44000000000001002
+    m_Key: menu.settings.control.item.previous-slot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 44000000000001003
+    m_Key: menu.settings.control.item.next-slot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 44000000000001004
+    m_Key: menu.settings.control.item.slot-1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 44000000000001005
+    m_Key: menu.settings.control.item.slot-2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 44000000000001006
+    m_Key: menu.settings.control.item.slot-3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 44000000000001007
+    m_Key: menu.settings.input.scroll/up
+    m_Metadata:
+      m_Items: []
+  - m_Id: 44000000000001008
+    m_Key: menu.settings.input.scroll/down
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

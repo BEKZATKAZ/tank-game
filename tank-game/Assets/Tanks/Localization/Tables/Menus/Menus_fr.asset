@@ -1354,6 +1354,42 @@ MonoBehaviour:
     m_Localized: Large
     m_Metadata:
       m_Items: []
+  - m_Id: 44000000000001000
+    m_Localized: "Utiliser l\u2019objet"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 44000000000001001
+    m_Localized: "Jeter l\u2019objet"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 44000000000001002
+    m_Localized: "Emplacement pr\u00e9c\u00e9dent"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 44000000000001003
+    m_Localized: "Emplacement suivant"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 44000000000001004
+    m_Localized: "Emplacement d\u2019objet 1"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 44000000000001005
+    m_Localized: "Emplacement d\u2019objet 2"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 44000000000001006
+    m_Localized: "Emplacement d\u2019objet 3"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 44000000000001007
+    m_Localized: "Molette vers le haut"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 44000000000001008
+    m_Localized: "Molette vers le bas"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

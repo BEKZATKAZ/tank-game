@@ -94,6 +94,8 @@ namespace Tanks.UI.Menus.Settings.Elements
             "rightStick/down",
             "rightStick/left",
             "rightStick/right",
+            "scroll/up",
+            "scroll/down",
         };
     }
 }

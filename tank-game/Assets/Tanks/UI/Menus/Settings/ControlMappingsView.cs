@@ -58,7 +58,9 @@ namespace Tanks.UI.Menus.Settings
         {
             "shoot", "modern.up", "modern.down", "modern.left", "modern.right",
             "modern.handbrake", "modern.reverse", "classic.forward",
-            "classic.backwards", "classic.turn-left", "classic.turn-right"
+            "classic.backwards", "classic.turn-left", "classic.turn-right",
+            "item.use", "item.drop", "item.previous-slot", "item.next-slot",
+            "item.slot-1", "item.slot-2", "item.slot-3"
         };
 
         private readonly BindingCaptureDialogView _dialog = new();

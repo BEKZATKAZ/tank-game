@@ -1354,6 +1354,42 @@ MonoBehaviour:
     m_Localized: Wide
     m_Metadata:
       m_Items: []
+  - m_Id: 44000000000001000
+    m_Localized: "Use item"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 44000000000001001
+    m_Localized: "Drop item"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 44000000000001002
+    m_Localized: "Previous item slot"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 44000000000001003
+    m_Localized: "Next item slot"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 44000000000001004
+    m_Localized: "Item slot 1"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 44000000000001005
+    m_Localized: "Item slot 2"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 44000000000001006
+    m_Localized: "Item slot 3"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 44000000000001007
+    m_Localized: "Scroll up"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 44000000000001008
+    m_Localized: "Scroll down"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

@@ -1,9 +1,14 @@
-﻿using Tanks.Shared.Input;
+using Tanks.Client.Input.Bindings;
+using Tanks.Shared.Input;
 
 namespace Tanks.Client.Input
 {
     public sealed class ItemInputService : InputServiceBase<ItemInput>
     {
+        public ItemInputService(IControlBindingService bindings) : base(bindings)
+        {
+        }
+
         public override ItemInput Read()
         {
             if (IsEnabled == false) return default;

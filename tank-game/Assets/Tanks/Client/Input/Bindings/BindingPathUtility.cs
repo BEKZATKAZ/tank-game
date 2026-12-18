@@ -32,6 +32,9 @@ namespace Tanks.Client.Input.Bindings
             if (gamepad == false && layout != "Keyboard" && layout != "Mouse")
                 return false;
 
+            if (layout == "Mouse" && controlPath is "scroll/up" or "scroll/down")
+                return true;
+
             InputControl control = InputSystem.FindControl(path);
             if (control != null) return IsAssignable(control, gamepad);
 
@@ -68,6 +71,9 @@ namespace Tanks.Client.Input.Bindings
             if (control.device is Keyboard keyboard &&
                 control == keyboard.escapeKey)
                 return false;
+            if (control.device is Mouse mouse && control.parent == mouse.scroll)
+                return control.name is "up" or "down";
+
             if (control.parent is StickControl || control.parent is DpadControl)
                 return IsDirection(control.name);
 
