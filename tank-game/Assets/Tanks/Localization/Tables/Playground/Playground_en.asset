@@ -156,7 +156,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 20593519751897089
-    m_Localized: "Continue: {binding:UI/DialogueSkip}"
+    m_Localized: Press {binding:UI/DialogueSkip} to continue
     m_Metadata:
       m_Items: []
   - m_Id: 21317377404477440

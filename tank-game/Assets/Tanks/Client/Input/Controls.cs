@@ -1200,7 +1200,7 @@ namespace Tanks.Client.Input
                 {
                     ""name"": """",
                     ""id"": ""43e66b12-702d-46a4-acac-faa63f7af073"",
-                    ""path"": ""<Keyboard>/space"",
+                    ""path"": ""<Keyboard>/c"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": "";Keyboard & Mouse"",
