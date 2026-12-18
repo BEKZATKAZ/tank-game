@@ -100,6 +100,34 @@ MonoBehaviour:
     m_Localized: When there are more than 2 players, sometimes it's easier to wait until they kill each other.
     m_Metadata:
       m_Items: []
+  - m_Id: 14972056541896707
+    m_Localized: "Remember to use active items, remember to drop them, remember that they exist."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14972056541896708
+    m_Localized: "The danger zone damages players, crates, bots, and anything else with HP."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14972056541896709
+    m_Localized: "If you find yourself lost, check the minimap, indeed."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14972056541896710
+    m_Localized: "The standard weapon isn't the only one with an infinite supply of ammo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14972056541896711
+    m_Localized: "Fun fact: The developer started to mix up items after adding the 40th item."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14972056541896712
+    m_Localized: "Fun fact: Many item icons were drawn on the developer's phone."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14972056541896713
+    m_Localized: "Fun fact: Before v0.4.0, almost everyone complained about the music volume."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

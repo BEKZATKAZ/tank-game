@@ -95,6 +95,34 @@ MonoBehaviour:
     m_Key: loading.tip.doing-nothing
     m_Metadata:
       m_Items: []
+  - m_Id: 14972056541896707
+    m_Key: loading.tip.active-items
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14972056541896708
+    m_Key: loading.tip.danger-zone-damage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14972056541896709
+    m_Key: loading.tip.minimap
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14972056541896710
+    m_Key: loading.tip.other-infinite-ammo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14972056541896711
+    m_Key: loading.tip.item-count
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14972056541896712
+    m_Key: loading.tip.phone-icons
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14972056541896713
+    m_Key: loading.tip.music-volume
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

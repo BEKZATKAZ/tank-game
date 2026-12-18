@@ -100,6 +100,34 @@ MonoBehaviour:
     m_Localized: Lorsqu'il y a plus de 2 joueurs, il est parfois plus facile d'attendre qu'ils s'entretuent.
     m_Metadata:
       m_Items: []
+  - m_Id: 14972056541896707
+    m_Localized: "Pensez \u00e0 utiliser vos objets actifs, \u00e0 les jeter, et surtout \u00e0 vous rappeler qu\u2019ils existent."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14972056541896708
+    m_Localized: "La zone de danger inflige des d\u00e9g\u00e2ts aux joueurs, aux caisses, aux bots et \u00e0 tout ce qui a des points de vie."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14972056541896709
+    m_Localized: "Si vous \u00eates perdu, jetez donc un \u0153il \u00e0 la minicarte."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14972056541896710
+    m_Localized: "L\u2019arme standard n\u2019est pas la seule \u00e0 disposer de munitions illimit\u00e9es."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14972056541896711
+    m_Localized: "Anecdote : apr\u00e8s avoir ajout\u00e9 le 40e objet, le d\u00e9veloppeur a commenc\u00e9 \u00e0 confondre les objets."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14972056541896712
+    m_Localized: "Anecdote : de nombreuses ic\u00f4nes d\u2019objets ont \u00e9t\u00e9 dessin\u00e9es sur le t\u00e9l\u00e9phone du d\u00e9veloppeur."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14972056541896713
+    m_Localized: "Anecdote : avant la version 0.4.0, presque tout le monde se plaignait du volume de la musique."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

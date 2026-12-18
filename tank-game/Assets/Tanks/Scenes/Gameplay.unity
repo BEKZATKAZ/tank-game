@@ -171,6 +171,7 @@ MonoBehaviour:
   - event:/Music/Music5
   - event:/Music/Music6
   - event:/Music/Music7
+  - event:/Music/Music8
 --- !u!1 &23867537
 GameObject:
   m_ObjectHideFlags: 0
@@ -920,6 +921,7 @@ MonoBehaviour:
   - {fileID: 900000001}
   - {fileID: 900000011}
   _pauseDialog: {fileID: 900000015}
+  _playgroundTitleService: {fileID: 0}
 --- !u!1 &819411461
 GameObject:
   m_ObjectHideFlags: 0
