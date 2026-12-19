@@ -19,6 +19,18 @@ MonoBehaviour:
     m_Items:
     - rid: 937747718553469027
   m_TableData:
+  - m_Id: 38000000000000001
+    m_Localized: Пассивный
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38000000000000002
+    m_Localized: Активный
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38000000000000003
+    m_Localized: Оружие
+    m_Metadata:
+      m_Items: []
   - m_Id: 1898613006336
     m_Localized: "\u041D\u0435\u0442 \u041F\u0440\u0430\u0432\u0430 \u041D\u0430 \u041E\u0448\u0438\u0431\u043A\u0443"
     m_Metadata:

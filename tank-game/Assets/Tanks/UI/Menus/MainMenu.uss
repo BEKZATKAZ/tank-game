@@ -87,17 +87,26 @@
     margin-bottom: 20px;
 }
 
-.item-browser__name {
+.item-browser__title {
     flex-basis: 0;
     flex-grow: 1;
     flex-shrink: 1;
     min-width: 0;
     margin-left: 20px;
+    justify-content: center;
+}
+
+.item-browser__name {
     font-size: 28px;
     letter-spacing: 2px;
     white-space: normal;
     -unity-text-align: middle-left;
     -unity-font-style: bold;
+}
+
+.item-browser__category {
+    -unity-text-align: middle-left;
+    white-space: normal;
 }
 
 .item-browser__description, .item-browser__tier {

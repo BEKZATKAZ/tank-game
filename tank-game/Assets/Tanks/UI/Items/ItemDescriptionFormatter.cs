@@ -26,10 +26,14 @@ namespace Tanks.UI.Items
         {
             string idString = sharedConfig.Identifier.ToString();
             string tierString = sharedConfig.Tier.ToString().ToLowerInvariant();
+            string category = sharedConfig.Category.ToString();
+
+            string categoryKey = $"item.category.{category.ToLowerInvariant()}";
             string playerStats = FormatPlayerStats(sharedConfig.PlayerStats);
 
             _localization.TryGet("Items", $"item.{idString}.name", out ILocalizedString name);
             _localization.TryGet("Items", $"item.tier.{tierString}", out ILocalizedString tier);
+            _localization.TryGet("Items", categoryKey, out ILocalizedString categoryName);
 
             if (_localization.TryGet(
                 "Items", $"item.{idString}.description", out ILocalizedString description))
@@ -49,7 +53,8 @@ namespace Tanks.UI.Items
             }
 
             return new ItemDescriptionData(sharedConfig, clientConfig,
-                name?.Get() ?? "", (description?.Get() ?? "") + playerStats, tier?.Get() ?? "");
+                name?.Get() ?? "", categoryName?.Get() ?? category,
+                (description?.Get() ?? "") + playerStats, tier?.Get() ?? "");
         }
 
         private void FormatItemStat(string name, ItemStat stat, ILocalizedString description)

@@ -17,6 +17,7 @@ namespace Tanks.UI.Gameplay.ItemDescription
         private VisualElement _fill;
         private VisualElement _icon;
         private Label _name;
+        private Label _category;
         private Label _description;
         private Label _tier;
 
@@ -28,6 +29,7 @@ namespace Tanks.UI.Gameplay.ItemDescription
             _fill = _container.Q("Fill");
             _icon = root.Q("ItemIcon");
             _name = _container.Q<Label>("ItemName");
+            _category = _container.Q<Label>("ItemCategory");
             _description = _container.Q<Label>("ItemDescription");
             _tier = _container.Q<Label>("ItemTier");
         }
@@ -37,11 +39,13 @@ namespace Tanks.UI.Gameplay.ItemDescription
             viewModel.SetConfig(_effectsConfig);
 
             viewModel.Name.Bind(x => _name.text = x);
+            viewModel.CategoryName.Bind(x => _category.text = x);
             viewModel.Description.Bind(x => _description.text = x);
             viewModel.TierName.Bind(x => _tier.text = x);
 
             viewModel.AccentColor.Bind(x =>
             {
+                _category.style.color = x;
                 _tier.style.color = x;
                 _fill.SetSpriteBorderColor(x);
             });

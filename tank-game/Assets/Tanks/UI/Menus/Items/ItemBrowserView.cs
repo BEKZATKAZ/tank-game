@@ -20,6 +20,7 @@ namespace Tanks.UI.Menus.Items
         private VisualElement _fill;
         private VisualElement _icon;
         private Label _name;
+        private Label _category;
         private Label _description;
         private Label _tier;
 
@@ -37,6 +38,7 @@ namespace Tanks.UI.Menus.Items
             _fill = _details.Q("Fill");
             _icon = _details.Q("ItemIcon");
             _name = _details.Q<Label>("ItemName");
+            _category = _details.Q<Label>("ItemCategory");
             _description = _details.Q<Label>("ItemDescription");
             _tier = _details.Q<Label>("ItemTier");
             _back = _root.Q<Button>("BackButton");
@@ -69,8 +71,12 @@ namespace Tanks.UI.Menus.Items
 
         private void OnItemsChanged(ItemDescriptionData[] items)
         {
-            var focused = _grid.focusController?.focusedElement as VisualElement;
-            object focusedId = focused != null && _grid.Contains(focused) ? focused.userData : null;
+            Focusable focusedElement = _grid.focusController?.focusedElement;
+
+            object focusedId = focusedElement is VisualElement focused && _grid.Contains(focused)
+                ? focused.userData
+                : null;
+
             _grid.Clear();
 
             foreach (ItemDescriptionData item in items)
@@ -80,6 +86,7 @@ namespace Tanks.UI.Menus.Items
                     if (highlighted) ViewModel?.Hover(item.Config.Identifier);
                     else ViewModel?.Leave(item.Config.Identifier);
                 });
+
                 box.RegisterCallback<FocusInEvent>(_ => _scroll.ScrollTo(box));
                 _grid.Add(box);
 
@@ -93,8 +100,10 @@ namespace Tanks.UI.Menus.Items
             if (item is null) return;
 
             _name.text = item.Name;
+            _category.text = item.CategoryName;
             _description.text = item.Description;
             _tier.text = item.TierName;
+            _category.style.color = item.ClientConfig.AccentColor;
             _tier.style.color = item.ClientConfig.AccentColor;
             _fill.SetSpriteBorderColor(item.ClientConfig.AccentColor);
             _icon.style.backgroundImage = new StyleBackground(item.ClientConfig.Icon);

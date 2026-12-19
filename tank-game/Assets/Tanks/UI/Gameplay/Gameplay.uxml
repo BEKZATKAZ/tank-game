@@ -64,7 +64,10 @@
         <ui:VisualElement name="Fill" class="bg-fill" style="-unity-material: url(&quot;project://database/Assets/Tanks/Shaders/ElementSprite.shadergraph?fileID=-876546973899608171&amp;guid=625da925d29692e4ca44f436c97f8cdc&amp;type=3#ElementSprite&quot;) prop(&quot;_BorderColor&quot; rgb(0, 255, 255)) prop(&quot;_FillColor&quot; rgba(0, 0, 0, 0.667));"/>
         <ui:VisualElement name="Header" class="item-description__header">
             <ui:VisualElement name="ItemIcon" class="item-description__icon" style="background-image: url(&quot;project://database/Assets/Tanks/Art/Items/Item_HP.png?fileID=21300000&amp;guid=2b35aef68fadf5243a92005fb41c4ed0&amp;type=3#Item_HP&quot;);"/>
-            <ui:Label text="Large Health Up" enable-rich-text="false" emoji-fallback-support="false" name="ItemName" class="item-description__name"/>
+            <ui:VisualElement class="item-description__title">
+                <ui:Label text="Large Health Up" enable-rich-text="false" emoji-fallback-support="false" name="ItemName" class="item-description__name"/>
+                <ui:Label name="ItemCategory" enable-rich-text="false" class="item-description__category"/>
+            </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement name="Body" class="item-description__body">
             <ui:Label text="Every &lt;color=#0f0&gt;9&lt;/color&gt; seconds, your stats increase one by one. Only one stat can be affected at a time, previous stats get back to normal. Once it passes the last stat, the cycle repeats from the first stat." name="ItemDescription" class="item-description__description" style="-unity-font-definition: url(&quot;project://database/Assets/Tanks/UI/Fonts/NanoPlus%20Bitmap.asset?fileID=11400000&amp;guid=7941d67f1ed9bb145b638373d0de683f&amp;type=2#NanoPlus Bitmap&quot;);"/>

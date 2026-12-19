@@ -44,6 +44,7 @@ namespace Tanks.UI.Gameplay.ItemDescription
         }
 
         public BindableProperty<string> Name { get; } = new();
+        public BindableProperty<string> CategoryName { get; } = new();
         public BindableProperty<string> Description { get; } = new();
         public BindableProperty<string> TierName { get; } = new();
         public BindableProperty<Sprite> Icon { get; } = new();
@@ -85,6 +86,7 @@ namespace Tanks.UI.Gameplay.ItemDescription
 
             ItemDescriptionData data = _formatter.Format(sharedConfig, clientConfig);
             Name.Value = data.Name;
+            CategoryName.Value = data.CategoryName;
             Description.Value = data.Description;
             TierName.Value = data.TierName;
             Icon.Value = data.ClientConfig.Icon;

@@ -19,6 +19,18 @@ MonoBehaviour:
     m_Items:
     - rid: 937747718553469026
   m_TableData:
+  - m_Id: 38000000000000001
+    m_Localized: Passive
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38000000000000002
+    m_Localized: Active
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38000000000000003
+    m_Localized: Weapon
+    m_Metadata:
+      m_Items: []
   - m_Id: 37000000000000038
     m_Localized: Broken Heart
     m_Metadata:

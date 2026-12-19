@@ -363,7 +363,10 @@
                         <ui:VisualElement name="Fill" picking-mode="Ignore" class="bg-fill"/>
                         <ui:VisualElement class="item-browser__detail-header">
                             <ui:VisualElement name="ItemIcon" class="item-browser__icon"/>
-                            <ui:Label name="ItemName" enable-rich-text="false" class="item-browser__name"/>
+                            <ui:VisualElement class="item-browser__title">
+                                <ui:Label name="ItemName" enable-rich-text="false" class="item-browser__name"/>
+                                <ui:Label name="ItemCategory" enable-rich-text="false" class="item-browser__category"/>
+                            </ui:VisualElement>
                         </ui:VisualElement>
                         <ui:Label name="ItemDescription" class="item-browser__description"/>
                         <ui:Label name="ItemTier" enable-rich-text="false" class="item-browser__tier"/>

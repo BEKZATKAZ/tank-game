@@ -19,6 +19,18 @@ MonoBehaviour:
     m_Items:
     - rid: 5824281740147687477
   m_TableData:
+  - m_Id: 38000000000000001
+    m_Localized: Passif
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38000000000000002
+    m_Localized: Actif
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38000000000000003
+    m_Localized: Arme
+    m_Metadata:
+      m_Items: []
   - m_Id: 27924629891276800
     m_Localized: "Vous avez ramass\xE9 {item}"
     m_Metadata:

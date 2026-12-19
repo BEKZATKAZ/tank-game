@@ -1,4 +1,4 @@
-﻿using NSubstitute;
+using NSubstitute;
 using NUnit.Framework;
 using Tanks.Client.Items;
 using Tanks.Client.Items.Pickups;
@@ -66,6 +66,31 @@ namespace Tanks.UI.Tests.Gameplay
 
             _sharedDatabase.Get(id).Returns(config);
             _clientDatabase.Get(id).Returns(clientConfig);
+        }
+
+        [TestCase(ItemCategory.Passive)]
+        [TestCase(ItemCategory.Active)]
+        [TestCase(ItemCategory.Weapon)]
+        public void Enter_ValidItem_ShowsLocalizedCategory(ItemCategory category)
+        {
+            ItemIdentifier id = new ItemIdentifier("test-id");
+            string key = $"item.category.{category.ToString().ToLowerInvariant()}";
+            string localizedName = $"Localized {category}";
+
+            RegisterMockItem(id, "", "", ItemTier.Rare, Color.red);
+            _sharedDatabase.Get(id).Category.Returns(category);
+            InitializeTryGet(key, localizedName);
+
+            ViewModel.Handle(new PickupAreaEntered { ItemId = id }, null);
+
+            Assert.AreEqual(localizedName, ViewModel.CategoryName.Value);
+
+            string updatedName = $"Updated {category}";
+
+            InitializeTryGet(key, updatedName);
+            _localization.LocaleChanged += Raise.Event<LocaleChangedEventHandler>("ru");
+
+            Assert.AreEqual(updatedName, ViewModel.CategoryName.Value);
         }
 
         [TestCase("Test Name", null)]

@@ -86,13 +86,23 @@
     flex-direction: row;
 }
 
-.item-description__name {
+.item-description__title {
     flex-shrink: 1;
     margin-left: 20px;
+    justify-content: center;
+}
+
+.item-description__name {
     font-size: 28px;
     letter-spacing: 2px;
     -unity-text-align: middle-left;
     -unity-font-style: bold;
+}
+
+.item-description__category {
+    -unity-text-align: middle-left;
+    font-size: 18px;
+    white-space: normal;
 }
 
 .item-description__icon {
