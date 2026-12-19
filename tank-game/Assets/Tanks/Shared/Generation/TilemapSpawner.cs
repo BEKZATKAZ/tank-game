@@ -38,14 +38,17 @@ namespace Tanks.Shared.Generation
         public Tilemap Tilemap { get; private set; }
 
         public TemporaryArrayResult<GeneratedTile> Spawn(
-            TilemapGenerationSettings settings, int2 resolution, out Bounds bounds)
+            TilemapGenerationSettings settings, int2 originalResolution,
+            out Bounds bounds, out int2 finalResolution)
         {
-            using var cells = _mazeGenerator.Generate(settings.Seed, resolution);
-            var tiles = _tilemapGenerator.Generate(cells.Value, settings, resolution);
+            finalResolution = AddSizeVariation(settings.Seed, originalResolution);
+
+            using var cells = _mazeGenerator.Generate(settings.Seed, finalResolution);
+            var tiles = _tilemapGenerator.Generate(cells.Value, settings, finalResolution);
 
             // Should end at the very top right corner
             // Not at the very last tile origin
-            int2 gridResolution = resolution * (settings.WallWidth * 2);
+            int2 gridResolution = finalResolution * (settings.WallWidth * 2);
             gridResolution += settings.WallWidth;
 
             float3 size = new float3(gridResolution.x, gridResolution.y, 0);
@@ -64,6 +67,7 @@ namespace Tanks.Shared.Generation
             _backgroundRenderer.sprite = null;
 
             int2 gridResolution = resolution * (settings.WallWidth * 2);
+            gridResolution += settings.WallWidth;
 
             for (int y = 0; y < gridResolution.y; y++)
             {
@@ -76,6 +80,32 @@ namespace Tanks.Shared.Generation
                     Tilemap.SetTile(new Vector3Int(x, y, -1), null);
                 }
             }
+        }
+
+        private int2 AddSizeVariation(uint seed, int2 resolution)
+        {
+            if (resolution.x <= 2 || resolution.y <= 2) return resolution;
+            var random = Unity.Mathematics.Random.CreateFromIndex(seed ^ (uint.MaxValue - 1));
+
+            if (random.NextFloat() >= 0.65f) return resolution;
+            bool stripColumns = random.NextBool();
+
+            ref int targetSize = ref stripColumns ? ref resolution.x : ref resolution.y;
+            ref int oppositeSize = ref stripColumns ? ref resolution.y : ref resolution.x;
+
+            int toStrip = random.NextInt(1, targetSize - 1);
+            targetSize -= toStrip;
+
+            int strippedCellCount = oppositeSize * toStrip;
+            int addedCellCount = 0;
+
+            while (addedCellCount <= strippedCellCount - targetSize)
+            {
+                oppositeSize++;
+                addedCellCount += targetSize;
+            }
+
+            return resolution;
         }
 
         private void FillBackground(float3 center, float3 size)

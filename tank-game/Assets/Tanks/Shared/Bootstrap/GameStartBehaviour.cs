@@ -25,6 +25,8 @@ namespace Tanks.Shared.Bootstrap
 
         [Inject] private readonly IObjectResolver _container;
         [Inject] private readonly IMessageBus _bus;
+
+        private int2 _currentMapResolution;
         private string _matchId;
 
         [Rpc(SendTo.SpecifiedInParams)]
@@ -39,22 +41,28 @@ namespace Tanks.Shared.Bootstrap
         private void GenerateTilemapClientRpc(
             TilemapGenerationSettings settings, Vector2Int resolution)
         {
-            GenerateTilemap(settings, resolution).Dispose();
+            GenerateTilemap(settings, resolution, out _).Dispose();
         }
 
 		public TemporaryArrayResult<GeneratedTile> GenerateTilemap(
-			TilemapGenerationSettings settings, Vector2Int resolution)
+            TilemapGenerationSettings settings,
+            Vector2Int resolution,
+            out Vector2Int generatedResolution)
 		{
-			int2 newResolution = new int2(resolution.x, resolution.y);
+			_tilemap.Clear(settings, _currentMapResolution);
 
-			_tilemap.Clear(settings, newResolution);
-			var tiles = _tilemap.Spawn(settings, newResolution, out Bounds bounds);
+			var tiles = _tilemap.Spawn(
+                settings, new int2(resolution.x, resolution.y),
+                out Bounds bounds, out _currentMapResolution);
+
+            generatedResolution = new Vector2Int(
+                _currentMapResolution.x, _currentMapResolution.y);
 
 			TilemapGenerated message = new TilemapGenerated
 			{
 				Bounds = bounds,
 				Settings = settings,
-                Resolution = newResolution,
+                Resolution = _currentMapResolution,
                 WallTilemap = _tilemap.Tilemap
 			};
 

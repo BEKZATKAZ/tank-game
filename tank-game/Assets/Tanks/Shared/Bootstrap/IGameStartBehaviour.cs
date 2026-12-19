@@ -35,7 +35,9 @@ namespace Tanks.Shared.Bootstrap
     public interface IGameStartBehaviour : INetworkBehaviourExtended
     {
         TemporaryArrayResult<GeneratedTile> GenerateTilemap(
-            TilemapGenerationSettings settings, Vector2Int resolution);
+            TilemapGenerationSettings settings,
+            Vector2Int resolution,
+            out Vector2Int generatedResolution);
 
         void SendReadyConfirmationServerRpc(int secretHandle);
         void RequestReadyConfirmation(ulong clientId, int secretHandle);

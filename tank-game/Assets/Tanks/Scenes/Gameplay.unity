@@ -1678,6 +1678,7 @@ MonoBehaviour:
   _teamService: {fileID: 1421461476}
   _lagCompensation: {fileID: 253405767}
   _gameModeService: {fileID: 897301636}
+  _filterSceneInjectionByRole: 0
   _pickupSpawner: {fileID: 415803224}
   _crateSpawner: {fileID: 210262175}
   _debriefing:
@@ -2359,6 +2360,7 @@ MonoBehaviour:
   _teamService: {fileID: 1421461476}
   _lagCompensation: {fileID: 253405767}
   _gameModeService: {fileID: 897301636}
+  _filterSceneInjectionByRole: 0
   _cameraFollowService: {fileID: 824819784}
   _shakeService: {fileID: 51623415}
   _zoomService: {fileID: 2040965952}
@@ -2815,7 +2817,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Multiplayer.Tools.NetworkSimulator.Runtime::Unity.Multiplayer.Tools.NetworkSimulator.Runtime.NetworkSimulator
   m_PresetAsset: {fileID: 0}
   m_PresetReference:
-    rid: 7000036701637705895
+    rid: 7000036814823882902
   m_Scenario:
     rid: -2
   m_IsScenarioSettingsFolded: 0
@@ -2825,7 +2827,7 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 7000036701637705895
+    - rid: 7000036814823882902
       type: {class: NetworkSimulatorPreset, ns: Unity.Multiplayer.Tools.NetworkSimulator.Runtime, asm: Unity.Multiplayer.Tools.NetworkSimulator.Runtime}
       data:
         <Name>k__BackingField: 'Home DSL [ADSL or VDSL]'

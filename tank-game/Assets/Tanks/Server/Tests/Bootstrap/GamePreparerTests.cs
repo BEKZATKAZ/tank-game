@@ -17,13 +17,13 @@ namespace Tanks.Server.Tests.Bootstrap
     {
         private static MapGenerationSettings Map => new MapGenerationSettings
         {
-            Resolution = new Vector2Int(2, 1),
+            Resolution = new Vector2Int(1, 2),
             WallWidth = 6
         };
 
         [TestCase(false)]
         [TestCase(true)]
-        public void Handle_SpawnsAfterPhysicsSyncBeforeReadiness(bool pooled)
+        public void Handle_SpawnsOnGeneratedMapAfterPhysicsSyncBeforeReadiness(bool pooled)
         {
             MapGenerationSettings map = Map;
             using ServerGameModeTestContext context =
@@ -32,6 +32,8 @@ namespace Tanks.Server.Tests.Bootstrap
             IGameStartBehaviour bootstrap = Substitute.For<IGameStartBehaviour>();
             List<string> calls = new List<string>();
             GameObject crate = new GameObject("Spawn blocker");
+            Vector2Int generatedResolution =
+                new Vector2Int(map.Resolution.y, map.Resolution.x);
             float2 blocked = new float2(map.WallWidth * 1.5f);
             float2 available = blocked + new float2(map.WallWidth * 2, 0);
 
@@ -56,9 +58,12 @@ namespace Tanks.Server.Tests.Bootstrap
 
                 bootstrap.GenerateTilemap(
                         Arg.Is<TilemapGenerationSettings>(value =>
-                            value.WallWidth == map.WallWidth), map.Resolution)
-                    .Returns(_ =>
+                            value.WallWidth == map.WallWidth),
+                        map.Resolution,
+                        out Arg.Any<Vector2Int>())
+                    .Returns(call =>
                     {
+                        call[2] = generatedResolution;
                         calls.Add("generate map");
                         return default;
                     });

@@ -40,12 +40,14 @@ namespace Tanks.Server.Bootstrap
             TilemapGenerationSettings settings = GenerateSettings(map.WallWidth);
 
             using TemporaryArrayResult<GeneratedTile> tiles =
-                Behaviour.GenerateTilemap(settings, map.Resolution);
+                Behaviour.GenerateTilemap(
+                    settings, map.Resolution, out Vector2Int generatedResolution);
 
             _crateSpawner.Clear();
             _crateSpawner.Spawn(tiles.Value.AsSpan(), settings.Seed);
             Physics2D.SyncTransforms();
 
+            map.Resolution = generatedResolution;
             mode.SpawnPlayers(Behaviour, map);
             Behaviour.WaitForPlayers();
         }
