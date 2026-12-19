@@ -168,23 +168,59 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 21320114280112129
-    m_Localized: 'Drive{binding:ManualMovement/Throttle/positive}{binding:ManualMovement/Steering/negative}{binding:ManualMovement/Throttle/negative}{binding:ManualMovement/Steering/positive}'
+    m_Localized: Drive {binding:ManualMovement/Throttle/positive}{binding:ManualMovement/Steering/negative}{binding:ManualMovement/Throttle/negative}{binding:ManualMovement/Steering/positive}
     m_Metadata:
       m_Items: []
   - m_Id: 21320114280112130
-    m_Localized: 'Drive{binding:ModernMovement/Direction/up}{binding:ModernMovement/Direction/left}{binding:ModernMovement/Direction/down}{binding:ModernMovement/Direction/right}'
+    m_Localized: Drive {binding:ModernMovement/Direction/up}{binding:ModernMovement/Direction/left}{binding:ModernMovement/Direction/down}{binding:ModernMovement/Direction/right}
     m_Metadata:
       m_Items: []
   - m_Id: 21320114280112131
-    m_Localized: 'Reverse {binding:ModernMovement/ToggleReverse}'
+    m_Localized: Reverse {binding:ModernMovement/ToggleReverse}
     m_Metadata:
       m_Items: []
   - m_Id: 21320114280112132
-    m_Localized: 'Handbrake {binding:ModernMovement/TurnInPlace}'
+    m_Localized: Handbrake {binding:ModernMovement/TurnInPlace}
     m_Metadata:
       m_Items: []
   - m_Id: 21320114280112133
-    m_Localized: 'Shoot {binding:Turret/Fire}'
+    m_Localized: Shoot {binding:Turret/Fire}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21650884362280960
+    m_Localized: Active items may be reused multiple times unlike passive items. You have 3 slots for active items. Once all the slots are taken, you will have to drop one of the active items to free a spot. Dropping an active item will cancel its effects and cause a deletion of the item, which means you can't pick it up back unless you find another instance. Some active items use that as an advantage and work only during deletion. Yet some items are not usable, but only work as long as you hold them.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21651092651417600
+    m_Localized: ACTIVE ITEMS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21652251801853952
+    m_Localized: Behind those crates, there's an active item. Active items, they work a lil' different than passive ones.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21652460682387456
+    m_Localized: Break those crates and try it yourself. Drive down to me whenever you're ready.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21652460682387457
+    m_Localized: FOLLOW THE GUIDE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21652460682387458
+    m_Localized: CLEAR THE WAY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21652460682387459
+    m_Localized: TRY THE ACTIVE ITEM
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21652460682387460
+    m_Localized: Use {binding:Items/Use}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21652460682387461
+    m_Localized: Drop {binding:Items/Drop}
     m_Metadata:
       m_Items: []
   references:

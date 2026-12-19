@@ -123,6 +123,14 @@ MonoBehaviour:
     m_Key: tutorial.prompt.secret-weapon-3
     m_Metadata:
       m_Items: []
+  - m_Id: 21652251801853952
+    m_Key: tutorial.prompt.active-items-1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21652460682387456
+    m_Key: tutorial.prompt.active-items-2
+    m_Metadata:
+      m_Items: []
   - m_Id: 20593056172253184
     m_Key: tutorial.context.controls.header
     m_Metadata:
@@ -151,6 +159,14 @@ MonoBehaviour:
     m_Key: tutorial.context.stats.description
     m_Metadata:
       m_Items: []
+  - m_Id: 21651092651417600
+    m_Key: tutorial.context.active-items-name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21650884362280960
+    m_Key: tutorial.context.active-items-description
+    m_Metadata:
+      m_Items: []
   - m_Id: 21320114280112129
     m_Key: tutorial.input-hint.drive
     m_Metadata:
@@ -169,6 +185,26 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 21320114280112133
     m_Key: tutorial.input-hint.shoot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21652460682387457
+    m_Key: tutorial.input-hint.follow-guide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21652460682387458
+    m_Key: tutorial.input-hint.clear-way
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21652460682387459
+    m_Key: tutorial.input-hint.try-active-item
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21652460682387460
+    m_Key: tutorial.input-hint.use-item
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21652460682387461
+    m_Key: tutorial.input-hint.drop-item
     m_Metadata:
       m_Items: []
   m_Metadata:

@@ -82,19 +82,17 @@
 }
 
 .item-description__header {
-    padding-bottom: 20px;
-    flex-direction: row;
-}
-
-.item-description__title {
-    flex-shrink: 1;
-    margin-left: 20px;
+    min-height: 52px;
+    padding-left: 72px;
+    margin-bottom: 20px;
+    flex-direction: column;
     justify-content: center;
 }
 
 .item-description__name {
     font-size: 28px;
     letter-spacing: 2px;
+    white-space: normal;
     -unity-text-align: middle-left;
     -unity-font-style: bold;
 }
@@ -106,8 +104,10 @@
 }
 
 .item-description__icon {
-    height: auto;
-    aspect-ratio: 1;
+    position: absolute;
+    left: 0;
+    width: 52px;
+    height: 52px;
     -unity-background-scale-mode: scale-to-fit;
     -unity-background-image-tint-color: white;
 }

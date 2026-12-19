@@ -17,11 +17,19 @@ namespace Tanks.UI.Playground.ContextWindows
         private VisualElement _driveHint;
         private VisualElement _simplifiedHint;
         private VisualElement _shootHint;
+        private VisualElement _activeItemsHint;
         private VisualElement _activeHint;
         private List<InputGlyphLabel> _activeLabels;
         private MotionHandle _hintFade;
 
         public void ShowShootHint() => ShowInputHint(_shootHint);
+
+        public void ShowActiveItemsHint() => ShowInputHint(_activeItemsHint);
+
+        public void HideActiveItemsHint()
+        {
+            if (_activeHint == _activeItemsHint) HideInputHint();
+        }
 
         public void HideInputHint()
         {
@@ -57,6 +65,7 @@ namespace Tanks.UI.Playground.ContextWindows
             _driveHint = root.Q("DriveHint");
             _simplifiedHint = root.Q("SimplifiedHint");
             _shootHint = root.Q("ShootHint");
+            _activeItemsHint = root.Q("ActiveItemsHint");
         }
 
         private void ShowDrivingHint(ControlsMode mode)

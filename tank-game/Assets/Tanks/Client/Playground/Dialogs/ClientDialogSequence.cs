@@ -15,6 +15,7 @@ namespace Tanks.Client.Playground.Dialogs
     {
         [SerializeField] private ClientDialog[] _sequence;
         [SerializeField] private UnityEvent _onEnded;
+        [SerializeField] private UnityEvent _onCompleted;
 
         [Inject] private readonly IMessageBus _bus;
         [Inject] private readonly IInputService<ManualDriveInput> _driveInput;
@@ -57,6 +58,8 @@ namespace Tanks.Client.Playground.Dialogs
             ManageInputs(true);
             _onEnded?.Invoke();
 
+            if (_behaviour.IsCancelled == false) _onCompleted?.Invoke();
+
             _bus.Publish(new DialogSequenceEnded
             {
                 Behaviour = _behaviour
@@ -85,6 +88,8 @@ namespace Tanks.Client.Playground.Dialogs
                     await UniTask.Delay(TimeSpan.FromSeconds(_current.DelaySeconds));
                 }
             }
+
+            if (_behaviour.IsCancelled) return;
 
             _bus.Publish(new DialogRequested
             {

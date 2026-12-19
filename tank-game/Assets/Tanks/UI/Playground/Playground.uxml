@@ -21,6 +21,11 @@
     </ui:VisualElement>
     <ui:Label name="Title" picking-mode="Ignore" text="A GAME BY&#10;&lt;size=0.75em&gt;BEKZATKAZ&lt;/size&gt;" class="tutorial-title"/>
     <ui:VisualElement name="DriveHint" picking-mode="Ignore" class="tutorial-input-hint">
+        <ui:Label text="FOLLOW THE GUIDE" picking-mode="Ignore" class="tutorial-input-hint__header">
+            <Bindings>
+                <UnityEngine.Localization.LocalizedString property="text" table="GUID:12dab06b313a1ba45af24c6919d43810" entry="Id(21652460682387457)"/>
+            </Bindings>
+        </ui:Label>
         <Tanks.UI.Elements.InputGlyphLabel format="Drive{binding:ManualMovement/Throttle/positive}{binding:ManualMovement/Steering/negative}{binding:ManualMovement/Throttle/negative}{binding:ManualMovement/Steering/positive}" glyph-size="32" glyph-margin="2" picking-mode="Ignore">
             <Bindings>
                 <UnityEngine.Localization.LocalizedString property="Format" table="GUID:12dab06b313a1ba45af24c6919d43810" entry="Id(21320114280112129)"/>
@@ -28,6 +33,11 @@
         </Tanks.UI.Elements.InputGlyphLabel>
     </ui:VisualElement>
     <ui:VisualElement name="SimplifiedHint" picking-mode="Ignore" class="tutorial-input-hint">
+        <ui:Label text="FOLLOW THE GUIDE" picking-mode="Ignore" class="tutorial-input-hint__header">
+            <Bindings>
+                <UnityEngine.Localization.LocalizedString property="text" table="GUID:12dab06b313a1ba45af24c6919d43810" entry="Id(21652460682387457)"/>
+            </Bindings>
+        </ui:Label>
         <Tanks.UI.Elements.InputGlyphLabel format="Drive{binding:ModernMovement/Direction/up}{binding:ModernMovement/Direction/left}{binding:ModernMovement/Direction/down}{binding:ModernMovement/Direction/right}" glyph-size="32" glyph-margin="2" picking-mode="Ignore">
             <Bindings>
                 <UnityEngine.Localization.LocalizedString property="Format" table="GUID:12dab06b313a1ba45af24c6919d43810" entry="Id(21320114280112130)"/>
@@ -45,9 +55,36 @@
         </Tanks.UI.Elements.InputGlyphLabel>
     </ui:VisualElement>
     <ui:VisualElement name="ShootHint" picking-mode="Ignore" class="tutorial-input-hint">
+        <ui:Label text="CLEAR THE WAY" picking-mode="Ignore" class="tutorial-input-hint__header">
+            <Bindings>
+                <UnityEngine.Localization.LocalizedString property="text" table="GUID:12dab06b313a1ba45af24c6919d43810" entry="Id(21652460682387458)"/>
+            </Bindings>
+        </ui:Label>
         <Tanks.UI.Elements.InputGlyphLabel format="Shoot {binding:Turret/Fire}" glyph-size="32" glyph-margin="2" picking-mode="Ignore">
             <Bindings>
                 <UnityEngine.Localization.LocalizedString property="Format" table="GUID:12dab06b313a1ba45af24c6919d43810" entry="Id(21320114280112133)"/>
+            </Bindings>
+        </Tanks.UI.Elements.InputGlyphLabel>
+    </ui:VisualElement>
+    <ui:VisualElement name="ActiveItemsHint" picking-mode="Ignore" class="tutorial-input-hint">
+        <ui:Label text="TRY THE ACTIVE ITEM" picking-mode="Ignore" class="tutorial-input-hint__header">
+            <Bindings>
+                <UnityEngine.Localization.LocalizedString property="text" table="GUID:12dab06b313a1ba45af24c6919d43810" entry="Id(21652460682387459)"/>
+            </Bindings>
+        </ui:Label>
+        <Tanks.UI.Elements.InputGlyphLabel format="Shoot {binding:Turret/Fire}" glyph-size="32" glyph-margin="2" picking-mode="Ignore">
+            <Bindings>
+                <UnityEngine.Localization.LocalizedString property="Format" table="GUID:12dab06b313a1ba45af24c6919d43810" entry="Id(21320114280112133)"/>
+            </Bindings>
+        </Tanks.UI.Elements.InputGlyphLabel>
+        <Tanks.UI.Elements.InputGlyphLabel format="Use Item {binding:Items/Use}" glyph-size="32" glyph-margin="2" picking-mode="Ignore">
+            <Bindings>
+                <UnityEngine.Localization.LocalizedString property="Format" table="GUID:12dab06b313a1ba45af24c6919d43810" entry="Id(21652460682387460)"/>
+            </Bindings>
+        </Tanks.UI.Elements.InputGlyphLabel>
+        <Tanks.UI.Elements.InputGlyphLabel format="Drop Item {binding:Items/Drop}" glyph-size="32" glyph-margin="2" picking-mode="Ignore">
+            <Bindings>
+                <UnityEngine.Localization.LocalizedString property="Format" table="GUID:12dab06b313a1ba45af24c6919d43810" entry="Id(21652460682387461)"/>
             </Bindings>
         </Tanks.UI.Elements.InputGlyphLabel>
     </ui:VisualElement>
@@ -64,6 +101,12 @@
                 <UnityEngine.Localization.LocalizedString property="Header" table="GUID:12dab06b313a1ba45af24c6919d43810" entry="Id(20502386778611712)"/>
             </Bindings>
             <Tanks.UI.Playground.ContextWindows.Elements.ContextColumn text="stats.description" image="project://database/Assets/Tanks/Art/Playground/Context_PlayerStats.jpg?fileID=2800000&amp;guid=8255f0b1abd6f7748b723998dabce979&amp;type=3#Context_PlayerStats" description-key="stats.description" button-key="got-it"/>
+        </Tanks.UI.Playground.ContextWindows.Elements.ContextWindow>
+        <Tanks.UI.Playground.ContextWindows.Elements.ContextWindow name="ActiveItems" type="ActiveItems" style="display: none;">
+            <Bindings>
+                <UnityEngine.Localization.LocalizedString property="Header" table="GUID:12dab06b313a1ba45af24c6919d43810" entry="Id(21651092651417600)"/>
+            </Bindings>
+            <Tanks.UI.Playground.ContextWindows.Elements.ContextColumn description-key="active-items-description" button-key="got-it" image="project://database/Assets/Tanks/Art/Playground/Context_ActiveItems.png?fileID=2800000&amp;guid=35e06b8e1c726b0459e0e5adbc238bff&amp;type=3#Context_ActiveItems"/>
         </Tanks.UI.Playground.ContextWindows.Elements.ContextWindow>
     </ui:VisualElement>
 </ui:UXML>

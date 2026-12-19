@@ -41,7 +41,7 @@ namespace Tanks.Shared.Playground.Dialogs
             if (_currentIndex < 0 || _currentIndex == int.MaxValue) return;
 
             _currentIndex = int.MaxValue;
-            EndSequenceEveryoneRpc();
+            EndSequenceEveryoneRpc(true);
         }
 
         private void NextOnServer()
@@ -51,7 +51,7 @@ namespace Tanks.Shared.Playground.Dialogs
             if (_currentIndex >= _sequence.Length - 1)
             {
                 _currentIndex = int.MaxValue;
-                EndSequenceEveryoneRpc();
+                EndSequenceEveryoneRpc(false);
                 return;
             }
 
@@ -65,8 +65,9 @@ namespace Tanks.Shared.Playground.Dialogs
         }
 
         [Rpc(SendTo.Everyone, InvokePermission = RpcInvokePermission.Server)]
-        private void EndSequenceEveryoneRpc()
+        private void EndSequenceEveryoneRpc(bool cancelled)
         {
+            IsCancelled = cancelled;
             SequenceEnded?.Invoke();
         }
 

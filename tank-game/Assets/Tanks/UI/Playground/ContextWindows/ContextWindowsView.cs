@@ -68,6 +68,11 @@ namespace Tanks.UI.Playground.ContextWindows
             ShowContextWindow(ContextWindowType.PlayerStats).Forget();
         }
 
+        public void ShowActiveItemsContextWindow()
+        {
+            ShowContextWindow(ContextWindowType.ActiveItems).Forget();
+        }
+
         private async UniTask ShowContextWindow(ContextWindowType type)
         {
             ContextWindowsViewModel viewModel = ViewModel;

@@ -9,17 +9,17 @@ namespace Tanks.UI.Gameplay.ActiveItems
     {
         private Label _header;
         private VisualElement _container;
+        private VisualElement _slotsContainer;
         private List<ActiveItemSlot> _slots;
 
         protected override VisualElement GetRootElement() => _container;
 
         protected override void Initialize(VisualElement root)
         {
-            VisualElement activeItems = root.Q("ActiveItems");
-
-            _header = activeItems.Q<Label>("ActiveItemsHeader");
-            _container = activeItems.Q("Slots");
-            _slots = _container.Query<ActiveItemSlot>().ToList();
+            _container = root.Q("ActiveItemsContainer");
+            _header = _container.Q<Label>("ActiveItemsHeader");
+            _slotsContainer = _container.Q("Slots");
+            _slots = _slotsContainer.Query<ActiveItemSlot>().ToList();
         }
 
         protected override void Bind(ActiveItemsViewModel viewModel)
@@ -51,7 +51,7 @@ namespace Tanks.UI.Gameplay.ActiveItems
             {
                 ActiveItemSlot slot = new ActiveItemSlot();
 
-                _container.Add(slot);
+                _slotsContainer.Add(slot);
                 _slots.Add(slot);
             }
 

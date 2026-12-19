@@ -35,15 +35,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 20593519751897089
-    m_Localized: "Appuyez sur {binding:UI/DialogueSkip} pour continuer"
+    m_Localized: Appuyez sur {binding:UI/DialogueSkip} pour continuer
     m_Metadata:
       m_Items: []
   - m_Id: 19938383048253440
-    m_Localized: "Bienvenue dans T.A.N.K.S. Suivez-moi pour commencer le briefing."
+    m_Localized: Bienvenue dans T.A.N.K.S. Suivez-moi pour commencer le briefing.
     m_Metadata:
       m_Items: []
   - m_Id: 19940193750261760
-    m_Localized: "Mais ne me tirez pas dessus."
+    m_Localized: Mais ne me tirez pas dessus.
     m_Metadata:
       m_Items: []
   - m_Id: 19940299849375744
@@ -51,59 +51,61 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 19940349824507904
-    m_Localized: "\u00c7a risque de mal finir."
+    m_Localized: "\xC7a risque de mal finir."
     m_Metadata:
       m_Items: []
   - m_Id: 19939333263630336
-    m_Localized: "Tirez sur les caisses \u00e0 droite pour d\u00e9gager le passage."
+    m_Localized: "Tirez sur les caisses \xE0 droite pour d\xE9gager le passage."
     m_Metadata:
       m_Items: []
   - m_Id: 20895728414793728
-    m_Localized: "UN JEU DE\n<size=75%>BEKZATKAZ</size>"
+    m_Localized: 'UN JEU DE
+
+      <size=75%>BEKZATKAZ</size>'
     m_Metadata:
       m_Items: []
   - m_Id: 20165534389411840
-    m_Localized: "Bien. Le passage est libre."
+    m_Localized: Bien. Le passage est libre.
     m_Metadata:
       m_Items: []
   - m_Id: 20166142295056384
-    m_Localized: "Allez-y, je vous rattraperai."
+    m_Localized: Allez-y, je vous rattraperai.
     m_Metadata:
       m_Items: []
   - m_Id: 20246759552622592
-    m_Localized: "Des objets appara\u00eetront r\u00e9guli\u00e8rement au hasard sur votre chemin."
+    m_Localized: "Des objets appara\xEEtront r\xE9guli\xE8rement au hasard sur votre chemin."
     m_Metadata:
       m_Items: []
   - m_Id: 20246959193104384
-    m_Localized: "Les objets donnent g\u00e9n\u00e9ralement des bonus. Lisez leur description avant de les ramasser."
+    m_Localized: "Les objets donnent g\xE9n\xE9ralement des bonus. Lisez leur description avant de les ramasser."
     m_Metadata:
       m_Items: []
   - m_Id: 20247372705341440
-    m_Localized: "Ramassez-le ! Celui-l\u00e0 ne mord pas."
+    m_Localized: "Ramassez-le ! Celui-l\xE0 ne mord pas."
     m_Metadata:
       m_Items: []
   - m_Id: 20251118520803328
-    m_Localized: "Le tutoriel est termin\u00e9. \u00c0 partir de maintenant, \u00e0 vous de jouer."
+    m_Localized: "Le tutoriel est termin\xE9. \xC0 partir de maintenant, \xE0 vous de jouer."
     m_Metadata:
       m_Items: []
   - m_Id: 20252161367384064
-    m_Localized: "Tirez sur les caisses pour en r\u00e9cup\u00e9rer les objets. Voici les trois types de caisses."
+    m_Localized: "Tirez sur les caisses pour en r\xE9cup\xE9rer les objets. Voici les trois types de caisses."
     m_Metadata:
       m_Items: []
   - m_Id: 20252299905245184
-    m_Localized: "Testez vos armes en tirant sur les cibles \u00e0 gauche."
+    m_Localized: "Testez vos armes en tirant sur les cibles \xE0 gauche."
     m_Metadata:
       m_Items: []
   - m_Id: 20282920392237056
-    m_Localized: "Un objet de la cat\u00e9gorie Instable\u2026"
+    m_Localized: "Un objet de la cat\xE9gorie Instable\u2026"
     m_Metadata:
       m_Items: []
   - m_Id: 20283277302341632
-    m_Localized: "Difficile de dire si ces objets sont bons ou mauvais. Tout d\u00e9pend de la situation. R\u00e9fl\u00e9chissez bien avant de les ramasser."
+    m_Localized: "Difficile de dire si ces objets sont bons ou mauvais. Tout d\xE9pend de la situation. R\xE9fl\xE9chissez bien avant de les ramasser."
     m_Metadata:
       m_Items: []
   - m_Id: 20283486178680832
-    m_Localized: "Vous pouvez ignorer cet objet et continuer, ou le ramasser. \u00c0 vous de choisir."
+    m_Localized: "Vous pouvez ignorer cet objet et continuer, ou le ramasser. \xC0 vous de choisir."
     m_Metadata:
       m_Items: []
   - m_Id: 20292008471732224
@@ -115,63 +117,99 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 20502386778611712
-    m_Localized: "STATISTIQUES DU JOUEUR"
+    m_Localized: STATISTIQUES DU JOUEUR
     m_Metadata:
       m_Items: []
   - m_Id: 20502638071947264
-    m_Localized: "Les objets peuvent augmenter ou r\u00e9duire vos statistiques. Lisez leur description avant de les ramasser. Il y a cinq statistiques.\n\n<b>Vitesse :</b> distance parcourue par seconde.\n<b>D\u00e9g\u00e2ts :</b> d\u00e9g\u00e2ts inflig\u00e9s par tir.\n<b>D\u00e9fense :</b> votre blindage.\n<b>Cadence de tir :</b> nombre de tirs par seconde.\n<b>R\u00e9sistance :</b> recul que vous pouvez supporter."
+    m_Localized: "Les objets peuvent augmenter ou r\xE9duire vos statistiques. Lisez leur description avant de les ramasser. Il y a cinq statistiques.\n\n<b>Vitesse :</b> distance parcourue par seconde.\n<b>D\xE9g\xE2ts :</b> d\xE9g\xE2ts inflig\xE9s par tir.\n<b>D\xE9fense :</b> votre blindage.\n<b>Cadence de tir :</b> nombre de tirs par seconde.\n<b>R\xE9sistance :</b> recul que vous pouvez supporter."
     m_Metadata:
       m_Items: []
   - m_Id: 20504069508210688
-    m_Localized: "COMPRIS"
+    m_Localized: COMPRIS
     m_Metadata:
       m_Items: []
   - m_Id: 20589220053426176
-    m_Localized: "Le char avance automatiquement. Vous n\u2019avez qu\u2019\u00e0 le diriger. Des commandes suppl\u00e9mentaires permettent de reculer ou de vous arr\u00eater compl\u00e8tement. Recommand\u00e9 \u00e0 la manette."
+    m_Localized: "Le char avance automatiquement. Vous n\u2019avez qu\u2019\xE0 le diriger. Des commandes suppl\xE9mentaires permettent de reculer ou de vous arr\xEAter compl\xE8tement. Recommand\xE9 \xE0 la manette."
     m_Metadata:
       m_Items: []
   - m_Id: 20590289722580992
-    m_Localized: "Vous contr\u00f4lez l\u2019acc\u00e9l\u00e9ration, la direction et la marche arri\u00e8re. En avan\u00e7ant, le char suit la direction dans laquelle il est orient\u00e9. Recommand\u00e9 au clavier."
+    m_Localized: "Vous contr\xF4lez l\u2019acc\xE9l\xE9ration, la direction et la marche arri\xE8re. En avan\xE7ant, le char suit la direction dans laquelle il est orient\xE9. Recommand\xE9 au clavier."
     m_Metadata:
       m_Items: []
   - m_Id: 20593056172253184
-    m_Localized: "CHOISISSEZ LES COMMANDES DU CHAR"
+    m_Localized: CHOISISSEZ LES COMMANDES DU CHAR
     m_Metadata:
       m_Items: []
   - m_Id: 20593348167114752
-    m_Localized: "COMMANDES CLASSIQUES"
+    m_Localized: COMMANDES CLASSIQUES
     m_Metadata:
       m_Items: []
   - m_Id: 20593519751897088
-    m_Localized: "COMMANDES SIMPLIFI\u00c9ES"
+    m_Localized: "COMMANDES SIMPLIFI\xC9ES"
     m_Metadata:
       m_Items: []
   - m_Id: 21317377404477440
-    m_Localized: "Vous pouvez quitter le briefing quand vous voulez. Amusez-vous bien."
+    m_Localized: Vous pouvez quitter le briefing quand vous voulez. Amusez-vous bien.
     m_Metadata:
       m_Items: []
   - m_Id: 21320114280112128
-    m_Localized: "AMUSEZ-VOUS BIEN"
+    m_Localized: AMUSEZ-VOUS BIEN
     m_Metadata:
       m_Items: []
   - m_Id: 21320114280112129
-    m_Localized: 'Conduire{binding:ManualMovement/Throttle/positive}{binding:ManualMovement/Steering/negative}{binding:ManualMovement/Throttle/negative}{binding:ManualMovement/Steering/positive}'
+    m_Localized: Conduire {binding:ManualMovement/Throttle/positive}{binding:ManualMovement/Steering/negative}{binding:ManualMovement/Throttle/negative}{binding:ManualMovement/Steering/positive}
     m_Metadata:
       m_Items: []
   - m_Id: 21320114280112130
-    m_Localized: 'Conduire{binding:ModernMovement/Direction/up}{binding:ModernMovement/Direction/left}{binding:ModernMovement/Direction/down}{binding:ModernMovement/Direction/right}'
+    m_Localized: Conduire {binding:ModernMovement/Direction/up}{binding:ModernMovement/Direction/left}{binding:ModernMovement/Direction/down}{binding:ModernMovement/Direction/right}
     m_Metadata:
       m_Items: []
   - m_Id: 21320114280112131
-    m_Localized: 'Marche arrière {binding:ModernMovement/ToggleReverse}'
+    m_Localized: "Marche arri\xE8re {binding:ModernMovement/ToggleReverse}"
     m_Metadata:
       m_Items: []
   - m_Id: 21320114280112132
-    m_Localized: 'Frein à main {binding:ModernMovement/TurnInPlace}'
+    m_Localized: "Frein \xE0 main {binding:ModernMovement/TurnInPlace}"
     m_Metadata:
       m_Items: []
   - m_Id: 21320114280112133
-    m_Localized: 'Tirer {binding:Turret/Fire}'
+    m_Localized: Tirer {binding:Turret/Fire}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21652460682387457
+    m_Localized: SUIVEZ LE GUIDE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21652460682387458
+    m_Localized: "D\xC9GAGEZ LE PASSAGE"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21652460682387459
+    m_Localized: "ESSAYEZ L\u2019OBJET ACTIF"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21652460682387460
+    m_Localized: Utiliser {binding:Items/Use}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21652460682387461
+    m_Localized: Abandonner {binding:Items/Drop}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21651092651417600
+    m_Localized: OBJETS ACTIFS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21652251801853952
+    m_Localized: "Il y a un objet actif derri\xE8re ces caisses. Les objets actifs fonctionnent un peu diff\xE9remment des objets passifs."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21652460682387456
+    m_Localized: "D\xE9truisez ces caisses et essayez-le. Rejoignez-moi en bas quand vous \xEAtes pr\xEAt."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21650884362280960
+    m_Localized: "Contrairement aux objets passifs, les objets actifs peuvent servir plusieurs fois. Vous disposez de trois emplacements. Lorsqu\u2019ils sont tous occup\xE9s, abandonnez un objet actif pour lib\xE9rer une place. Abandonner un objet annule ses effets et le d\xE9truit. Pour le r\xE9cup\xE9rer, vous devrez trouver un autre exemplaire. Certains objets ne se d\xE9clenchent qu\u2019\xE0 leur destruction. D\u2019autres ne s\u2019utilisent pas directement et agissent tant que vous les gardez."
     m_Metadata:
       m_Items: []
   references:
