@@ -559,15 +559,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 45000000000000100
-    m_Localized: Display
+    m_Localized: DISPLAY
     m_Metadata:
       m_Items: []
   - m_Id: 45000000000000101
-    m_Localized: Audio
+    m_Localized: AUDIO
     m_Metadata:
       m_Items: []
   - m_Id: 45000000000000102
-    m_Localized: Controls
+    m_Localized: CONTROLS
     m_Metadata:
       m_Items: []
   - m_Id: 45000000000000103
@@ -1283,23 +1283,23 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 45000000000000418
-    m_Localized: Match
+    m_Localized: MATCH
     m_Metadata:
       m_Items: []
   - m_Id: 45000000000000419
-    m_Localized: Player
+    m_Localized: PLAYER
     m_Metadata:
       m_Items: []
   - m_Id: 45000000000000420
-    m_Localized: Arena
+    m_Localized: ARENA
     m_Metadata:
       m_Items: []
   - m_Id: 45000000000000421
-    m_Localized: Danger Zone
+    m_Localized: DANGER ZONE
     m_Metadata:
       m_Items: []
   - m_Id: 45000000000000422
-    m_Localized: Minimap
+    m_Localized: MINIMAP
     m_Metadata:
       m_Items: []
   - m_Id: 45000000000000423
@@ -1359,39 +1359,39 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 44000000000001000
-    m_Localized: "Use item"
+    m_Localized: Use item
     m_Metadata:
       m_Items: []
   - m_Id: 44000000000001001
-    m_Localized: "Drop item"
+    m_Localized: Drop item
     m_Metadata:
       m_Items: []
   - m_Id: 44000000000001002
-    m_Localized: "Previous item slot"
+    m_Localized: Previous item slot
     m_Metadata:
       m_Items: []
   - m_Id: 44000000000001003
-    m_Localized: "Next item slot"
+    m_Localized: Next item slot
     m_Metadata:
       m_Items: []
   - m_Id: 44000000000001004
-    m_Localized: "Item slot 1"
+    m_Localized: Item slot 1
     m_Metadata:
       m_Items: []
   - m_Id: 44000000000001005
-    m_Localized: "Item slot 2"
+    m_Localized: Item slot 2
     m_Metadata:
       m_Items: []
   - m_Id: 44000000000001006
-    m_Localized: "Item slot 3"
+    m_Localized: Item slot 3
     m_Metadata:
       m_Items: []
   - m_Id: 44000000000001007
-    m_Localized: "Scroll up"
+    m_Localized: Scroll up
     m_Metadata:
       m_Items: []
   - m_Id: 44000000000001008
-    m_Localized: "Scroll down"
+    m_Localized: Scroll down
     m_Metadata:
       m_Items: []
   references:

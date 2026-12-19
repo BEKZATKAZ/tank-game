@@ -559,15 +559,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 45000000000000100
-    m_Localized: Affichage
+    m_Localized: AFFICHAGE
     m_Metadata:
       m_Items: []
   - m_Id: 45000000000000101
-    m_Localized: Audio
+    m_Localized: AUDIO
     m_Metadata:
       m_Items: []
   - m_Id: 45000000000000102
-    m_Localized: Commandes
+    m_Localized: COMMANDES
     m_Metadata:
       m_Items: []
   - m_Id: 45000000000000103
@@ -1283,23 +1283,23 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 45000000000000418
-    m_Localized: Partie
+    m_Localized: PARTIE
     m_Metadata:
       m_Items: []
   - m_Id: 45000000000000419
-    m_Localized: Joueur
+    m_Localized: JOUEUR
     m_Metadata:
       m_Items: []
   - m_Id: 45000000000000420
-    m_Localized: "Ar\xE8ne"
+    m_Localized: "AR\xC8NE"
     m_Metadata:
       m_Items: []
   - m_Id: 45000000000000421
-    m_Localized: Zone dangereuse
+    m_Localized: ZONE DANGEREUSE
     m_Metadata:
       m_Items: []
   - m_Id: 45000000000000422
-    m_Localized: Minicarte
+    m_Localized: MINICARTE
     m_Metadata:
       m_Items: []
   - m_Id: 45000000000000423
@@ -1367,11 +1367,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 44000000000001002
-    m_Localized: "Emplacement pr\u00e9c\u00e9dent"
+    m_Localized: "Emplacement pr\xE9c\xE9dent"
     m_Metadata:
       m_Items: []
   - m_Id: 44000000000001003
-    m_Localized: "Emplacement suivant"
+    m_Localized: Emplacement suivant
     m_Metadata:
       m_Items: []
   - m_Id: 44000000000001004
@@ -1387,11 +1387,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 44000000000001007
-    m_Localized: "Molette vers le haut"
+    m_Localized: Molette vers le haut
     m_Metadata:
       m_Items: []
   - m_Id: 44000000000001008
-    m_Localized: "Molette vers le bas"
+    m_Localized: Molette vers le bas
     m_Metadata:
       m_Items: []
   references:
