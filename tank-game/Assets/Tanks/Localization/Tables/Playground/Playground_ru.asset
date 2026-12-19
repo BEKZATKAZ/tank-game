@@ -154,6 +154,26 @@ MonoBehaviour:
     m_Localized: "\u041D\u0410\u0421\u041B\u0410\u0416\u0414\u0410\u0419\u0422\u0415\u0421\u042C"
     m_Metadata:
       m_Items: []
+  - m_Id: 21320114280112129
+    m_Localized: 'Движение{binding:ManualMovement/Throttle/positive}{binding:ManualMovement/Steering/negative}{binding:ManualMovement/Throttle/negative}{binding:ManualMovement/Steering/positive}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21320114280112130
+    m_Localized: 'Движение{binding:ModernMovement/Direction/up}{binding:ModernMovement/Direction/left}{binding:ModernMovement/Direction/down}{binding:ModernMovement/Direction/right}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21320114280112131
+    m_Localized: 'Задний ход {binding:ModernMovement/ToggleReverse}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21320114280112132
+    m_Localized: 'Ручной тормоз {binding:ModernMovement/TurnInPlace}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21320114280112133
+    m_Localized: 'Стрельба {binding:Turret/Fire}'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

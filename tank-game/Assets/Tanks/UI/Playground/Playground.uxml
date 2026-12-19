@@ -11,7 +11,7 @@
                 <ui:Label name="DialogueText" picking-mode="Ignore"/>
             </ui:VisualElement>
             <ui:VisualElement name="DialogueFooter" picking-mode="Ignore" class="tutorial-dialogue__footer">
-                <Tanks.UI.Elements.InputGlyphLabel format="Continue {binding:UI/DialogueSkip}" picking-mode="Ignore">
+                <Tanks.UI.Elements.InputGlyphLabel format="Continue {binding:UI/DialogueSkip}" picking-mode="Ignore" class="tutorial-dialogue__footer-content">
                     <Bindings>
                         <UnityEngine.Localization.LocalizedString property="Format" table="GUID:12dab06b313a1ba45af24c6919d43810" entry="Id(20593519751897089)"/>
                     </Bindings>
@@ -20,6 +20,37 @@
         </ui:VisualElement>
     </ui:VisualElement>
     <ui:Label name="Title" picking-mode="Ignore" text="A GAME BY&#10;&lt;size=0.75em&gt;BEKZATKAZ&lt;/size&gt;" class="tutorial-title"/>
+    <ui:VisualElement name="DriveHint" picking-mode="Ignore" class="tutorial-input-hint">
+        <Tanks.UI.Elements.InputGlyphLabel format="Drive{binding:ManualMovement/Throttle/positive}{binding:ManualMovement/Steering/negative}{binding:ManualMovement/Throttle/negative}{binding:ManualMovement/Steering/positive}" glyph-size="32" glyph-margin="2" picking-mode="Ignore">
+            <Bindings>
+                <UnityEngine.Localization.LocalizedString property="Format" table="GUID:12dab06b313a1ba45af24c6919d43810" entry="Id(21320114280112129)"/>
+            </Bindings>
+        </Tanks.UI.Elements.InputGlyphLabel>
+    </ui:VisualElement>
+    <ui:VisualElement name="SimplifiedHint" picking-mode="Ignore" class="tutorial-input-hint">
+        <Tanks.UI.Elements.InputGlyphLabel format="Drive{binding:ModernMovement/Direction/up}{binding:ModernMovement/Direction/left}{binding:ModernMovement/Direction/down}{binding:ModernMovement/Direction/right}" glyph-size="32" glyph-margin="2" picking-mode="Ignore">
+            <Bindings>
+                <UnityEngine.Localization.LocalizedString property="Format" table="GUID:12dab06b313a1ba45af24c6919d43810" entry="Id(21320114280112130)"/>
+            </Bindings>
+        </Tanks.UI.Elements.InputGlyphLabel>
+        <Tanks.UI.Elements.InputGlyphLabel format="Reverse {binding:ModernMovement/ToggleReverse}" glyph-size="32" glyph-margin="2" picking-mode="Ignore">
+            <Bindings>
+                <UnityEngine.Localization.LocalizedString property="Format" table="GUID:12dab06b313a1ba45af24c6919d43810" entry="Id(21320114280112131)"/>
+            </Bindings>
+        </Tanks.UI.Elements.InputGlyphLabel>
+        <Tanks.UI.Elements.InputGlyphLabel format="Handbrake {binding:ModernMovement/TurnInPlace}" glyph-size="32" glyph-margin="2" picking-mode="Ignore">
+            <Bindings>
+                <UnityEngine.Localization.LocalizedString property="Format" table="GUID:12dab06b313a1ba45af24c6919d43810" entry="Id(21320114280112132)"/>
+            </Bindings>
+        </Tanks.UI.Elements.InputGlyphLabel>
+    </ui:VisualElement>
+    <ui:VisualElement name="ShootHint" picking-mode="Ignore" class="tutorial-input-hint">
+        <Tanks.UI.Elements.InputGlyphLabel format="Shoot {binding:Turret/Fire}" glyph-size="32" glyph-margin="2" picking-mode="Ignore">
+            <Bindings>
+                <UnityEngine.Localization.LocalizedString property="Format" table="GUID:12dab06b313a1ba45af24c6919d43810" entry="Id(21320114280112133)"/>
+            </Bindings>
+        </Tanks.UI.Elements.InputGlyphLabel>
+    </ui:VisualElement>
     <ui:VisualElement name="ContextWindows" picking-mode="Ignore" class="playground-overlay">
         <Tanks.UI.Playground.ContextWindows.Elements.ContextWindow name="Controls" style="display: none;">
             <Bindings>

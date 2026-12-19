@@ -14,9 +14,9 @@
 
 .tutorial-dialogue__pointer {
 	position: absolute;
-	bottom: -5px;
-	width: 14px;
-	height: 14px;
+	bottom: -10px;
+	width: 20px;
+	height: 20px;
 	rotate: 45deg;
 	background-color: black;
 }
@@ -25,6 +25,24 @@
 	white-space: normal;
 	margin: 0;
 	padding: 0;
+}
+
+.tutorial-dialogue__footer {
+	margin-top: 8px;
+	min-height: 46px;
+	font-size: 18px;
+	color: white;
+	justify-content: center;
+	opacity: 0;
+}
+
+.tutorial-dialogue__footer-content {
+	flex-wrap: wrap;
+}
+
+.tutorial-dialogue .tutorial-dialogue__footer-content .input-glyph-label__text {
+	white-space: nowrap;
+	flex-shrink: 0;
 }
 
 #DialogueMeasure {
@@ -36,13 +54,4 @@
 	top: 0;
 	left: 0;
 	right: 0;
-}
-
-.tutorial-dialogue__footer {
-	margin-top: 8px;
-	height: 46px;
-	font-size: 18px;
-	color: white;
-	justify-content: center;
-	opacity: 0;
 }

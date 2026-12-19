@@ -8,11 +8,12 @@ using UnityEngine.UIElements;
 
 namespace Tanks.UI.Playground.ContextWindows
 {
-    public sealed class ContextWindowsView : ViewBase<ContextWindowsViewModel>
+    public sealed partial class ContextWindowsView : ViewBase<ContextWindowsViewModel>
     {
         private VisualElement _root;
         private Dictionary<ContextWindowType, ContextWindow> _windows;
         private ContextWindow _openWindow;
+        private ControlsMode _selectedControls;
 
         private int _bindingVersion;
         private MotionHandle _fade;
@@ -23,6 +24,7 @@ namespace Tanks.UI.Playground.ContextWindows
         {
             _root = root.Q("ContextWindows");
             _windows = _root.Query<ContextWindow>().Build().ToDictionary(x => x.Type);
+            InitializeInputHints(root);
         }
 
         protected override void Unbind(ContextWindowsViewModel viewModel)
@@ -30,6 +32,7 @@ namespace Tanks.UI.Playground.ContextWindows
             _windows[ContextWindowType.TankControls].ButtonSelected -= OnControlsSelected;
             _bindingVersion++;
             HideOpenWindow();
+            ResetInputHint();
             viewModel.Close();
         }
 
@@ -43,12 +46,16 @@ namespace Tanks.UI.Playground.ContextWindows
             switch (buttonKey)
             {
                 case "controls.classic-button":
-                    ViewModel.SaveControlsMode(ControlsMode.Classic);
+                    _selectedControls = ControlsMode.Classic;
                     break;
                 case "controls.simplified-button":
-                    ViewModel.SaveControlsMode(ControlsMode.Modern);
+                    _selectedControls = ControlsMode.Modern;
                     break;
+                default:
+                    return;
             }
+
+            ViewModel.SaveControlsMode(_selectedControls);
         }
 
         public void ShowControlsContextWindow()
@@ -98,10 +105,14 @@ namespace Tanks.UI.Playground.ContextWindows
 
         private void OnWindowClosed()
         {
+            bool closedControls = _openWindow.Type == ContextWindowType.TankControls;
+
             _fade.TryCancel();
             _openWindow.Closed -= OnWindowClosed;
             _openWindow = null;
             ViewModel.Close();
+
+            if (closedControls) ShowDrivingHint(_selectedControls);
         }
     }
 }

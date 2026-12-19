@@ -21,6 +21,7 @@
 .context-window__columns {
 	flex-direction: row;
 	flex-grow: 1;
+	align-items: stretch;
 	justify-content: center;
 }
 
@@ -49,10 +50,13 @@
 	-unity-text-align: upper-left;
 	white-space: normal;
 	flex-grow: 1;
+	flex-shrink: 1;
 	padding: 0 0 35px 0;
 	color: var(--text-secondary-color);
 }
 
 .context-window__column-button {
 	width: 100%;
+	flex-shrink: 0;
+	margin-top: auto;
 }

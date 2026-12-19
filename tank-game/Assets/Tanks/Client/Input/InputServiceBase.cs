@@ -35,6 +35,12 @@ namespace Tanks.Client.Input
 
         public string GetCurrentBindingPath(string actionPath)
         {
+            int mapSeparator = actionPath.IndexOf('/');
+            int partSeparator = actionPath.IndexOf('/', mapSeparator + 1);
+            string part = partSeparator < 0 ? null : actionPath[(partSeparator + 1)..];
+
+            if (part != null) actionPath = actionPath[..partSeparator];
+
             InputAction action = Controls.asset.FindAction(actionPath);
 
             if (action == null) return null;
@@ -50,6 +56,14 @@ namespace Tanks.Client.Input
                 string path = binding.effectivePath;
 
                 if (binding.isComposite || string.IsNullOrEmpty(path)) continue;
+
+                if (part != null && (binding.isPartOfComposite == false ||
+                    string.Equals(
+                        binding.name, part, StringComparison.OrdinalIgnoreCase) == false))
+                {
+                    continue;
+                }
+
                 if (mask.Matches(binding)) return path;
                 if (string.IsNullOrEmpty(binding.groups) == false) continue;
 

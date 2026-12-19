@@ -5355,6 +5355,18 @@ MonoBehaviour:
     OnStart:
       m_PersistentCalls:
         m_Calls:
+        - m_Target: {fileID: 1303042300}
+          m_TargetAssemblyTypeName: Tanks.UI.Playground.ContextWindows.ContextWindowsView, Tanks.UI
+          m_MethodName: HideInputHint
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument:
+            m_BoolArgument: 0
+          m_CallState: 2
         - m_Target: {fileID: 1970362622}
           m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
           m_MethodName: SetActive
@@ -6405,7 +6417,19 @@ MonoBehaviour:
     DelaySeconds: 0
     OnStart:
       m_PersistentCalls:
-        m_Calls: []
+        m_Calls:
+        - m_Target: {fileID: 1303042300}
+          m_TargetAssemblyTypeName: Tanks.UI.Playground.ContextWindows.ContextWindowsView, Tanks.UI
+          m_MethodName: HideInputHint
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument:
+            m_BoolArgument: 0
+          m_CallState: 2
   - Key: dont-shoot-me-2
     DelaySeconds: 0.5
     OnStart:
@@ -6419,6 +6443,18 @@ MonoBehaviour:
   _onEnded:
     m_PersistentCalls:
       m_Calls:
+      - m_Target: {fileID: 1303042300}
+        m_TargetAssemblyTypeName: Tanks.UI.Playground.ContextWindows.ContextWindowsView, Tanks.UI
+        m_MethodName: ShowShootHint
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument:
+          m_BoolArgument: 0
+        m_CallState: 2
       - m_Target: {fileID: 1530439015}
         m_TargetAssemblyTypeName: Tanks.UI.Gameplay.PlayerStats.PlayerAmmoView, Tanks.UI
         m_MethodName: Show

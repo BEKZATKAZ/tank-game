@@ -22,7 +22,7 @@ namespace Tanks.UI.Elements
         public InputGlyphLabel(
             string format,
             IInputBindingDisplaySource bindings,
-            float glyphSize = 44) : this()
+            float glyphSize = 32) : this()
         {
             _bindings = bindings;
             _glyphSize = glyphSize;
@@ -50,8 +50,19 @@ namespace Tanks.UI.Elements
             set
             {
                 if (_glyphSize == value) return;
-
                 _glyphSize = value;
+                Rebuild();
+            }
+        }
+
+        [UxmlAttribute]
+        public float GlyphMargin
+        {
+            get => _glyphMargin;
+            set
+            {
+                if (_glyphMargin == value) return;
+                _glyphMargin = value;
                 Rebuild();
             }
         }
@@ -59,7 +70,6 @@ namespace Tanks.UI.Elements
         public void SetBindingDisplaySource(IInputBindingDisplaySource bindings)
         {
             if (_bindings == bindings) return;
-
             _bindings = bindings;
             Rebuild();
         }
@@ -70,7 +80,6 @@ namespace Tanks.UI.Elements
             _glyphs.Clear();
 
             string format = _format;
-
             if (string.IsNullOrEmpty(format)) return;
 
             int textStart = 0;
@@ -93,8 +102,8 @@ namespace Tanks.UI.Elements
 
                 glyph.style.unityBackgroundImageTintColor = Color.white;
                 glyph.style.flexShrink = 0;
-                glyph.style.marginLeft = 10;
-                glyph.style.marginRight = 10;
+                glyph.style.marginLeft = _glyphMargin;
+                glyph.style.marginRight = _glyphMargin;
 
                 Add(glyph);
                 _glyphs.Add((token.Groups[1].Value, glyph));
@@ -111,7 +120,8 @@ namespace Tanks.UI.Elements
         private readonly List<(string Action, Label Label)> _glyphs = new();
         private IInputBindingDisplaySource _bindings;
         private string _format;
-        private float _glyphSize = 44;
+        private float _glyphSize = 32;
+        private float _glyphMargin = 8;
 
         public void Refresh()
         {
@@ -154,7 +164,11 @@ namespace Tanks.UI.Elements
         private void AddText(string text)
         {
             if (string.IsNullOrEmpty(text)) return;
-            Add(new Label(text) { pickingMode = PickingMode.Ignore });
+
+            Label label = new Label(text) { pickingMode = PickingMode.Ignore };
+
+            label.AddToClassList("input-glyph-label__text");
+            Add(label);
         }
     }
 }

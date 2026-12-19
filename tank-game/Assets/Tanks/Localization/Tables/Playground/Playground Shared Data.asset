@@ -151,6 +151,26 @@ MonoBehaviour:
     m_Key: tutorial.context.stats.description
     m_Metadata:
       m_Items: []
+  - m_Id: 21320114280112129
+    m_Key: tutorial.input-hint.drive
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21320114280112130
+    m_Key: tutorial.input-hint.throttle-and-steer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21320114280112131
+    m_Key: tutorial.input-hint.reverse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21320114280112132
+    m_Key: tutorial.input-hint.handbrake
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21320114280112133
+    m_Key: tutorial.input-hint.shoot
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

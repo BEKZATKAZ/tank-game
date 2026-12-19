@@ -154,6 +154,26 @@ MonoBehaviour:
     m_Localized: "AMUSEZ-VOUS BIEN"
     m_Metadata:
       m_Items: []
+  - m_Id: 21320114280112129
+    m_Localized: 'Conduire{binding:ManualMovement/Throttle/positive}{binding:ManualMovement/Steering/negative}{binding:ManualMovement/Throttle/negative}{binding:ManualMovement/Steering/positive}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21320114280112130
+    m_Localized: 'Conduire{binding:ModernMovement/Direction/up}{binding:ModernMovement/Direction/left}{binding:ModernMovement/Direction/down}{binding:ModernMovement/Direction/right}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21320114280112131
+    m_Localized: 'Marche arrière {binding:ModernMovement/ToggleReverse}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21320114280112132
+    m_Localized: 'Frein à main {binding:ModernMovement/TurnInPlace}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21320114280112133
+    m_Localized: 'Tirer {binding:Turret/Fire}'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

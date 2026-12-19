@@ -97,6 +97,31 @@ namespace Tanks.Client.Tests.Input
             InputAssetLifetime.Destroy(newControls.asset);
         }
 
+        [TestCase("ModernMovement/Direction/right", "modern.right")]
+        [TestCase("ManualMovement/Throttle/positive", "classic.forward")]
+        [TestCase("ManualMovement/Steering/positive", "classic.turn-right")]
+        public void GlyphBindingUsesRequestedCompositePart(string action, string slot)
+        {
+            const string REBOUND = "<Keyboard>/p";
+            using TurretInputService input = new TurretInputService(_service);
+            string primary = slot + ".keyboard.0";
+            string alternate = slot + ".keyboard.1";
+            string keyboardDefault = _service.GetPath(primary);
+            string gamepadDefault = _service.GetPath(slot + ".gamepad.0");
+
+            Assert.That(input.GetCurrentBindingPath(action), Is.EqualTo(keyboardDefault));
+
+            _service.SetPath(primary, "");
+            _service.SetPath(alternate, REBOUND);
+
+            Assert.That(_service.Apply(), Is.True);
+            Assert.That(input.GetCurrentBindingPath(action), Is.EqualTo(REBOUND));
+
+            Set(Gamepad.current.rightTrigger, 1);
+
+            Assert.That(input.GetCurrentBindingPath(action), Is.EqualTo(gamepadDefault));
+        }
+
         [TestCase("modern.up.keyboard.0")]
         [TestCase("modern.up.keyboard.1")]
         [TestCase("modern.up.gamepad.0")]
