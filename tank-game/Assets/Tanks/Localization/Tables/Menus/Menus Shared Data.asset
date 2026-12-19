@@ -483,6 +483,10 @@ MonoBehaviour:
     m_Key: currency.pride.description
     m_Metadata:
       m_Items: []
+  - m_Id: 43000000000000022
+    m_Key: menu.items.downloading
+    m_Metadata:
+      m_Items: []
   - m_Id: 44000000000000000
     m_Key: debriefing.title
     m_Metadata:

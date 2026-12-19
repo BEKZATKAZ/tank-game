@@ -351,6 +351,11 @@
             </ui:VisualElement>
             <ui:VisualElement class="item-browser__body">
                 <ui:ScrollView horizontal-scroller-visibility="Hidden" class="item-browser__scroll">
+                    <ui:Label name="ItemCatalogLoading" picking-mode="Ignore" style="display: none;">
+                        <Bindings>
+                            <UnityEngine.Localization.LocalizedString property="text" table="Menus" entry="menu.items.downloading"/>
+                        </Bindings>
+                    </ui:Label>
                     <ui:VisualElement name="ItemGrid" class="item-browser__grid"/>
                 </ui:ScrollView>
                 <ui:ScrollView horizontal-scroller-visibility="Hidden" class="item-browser__details-scroll">

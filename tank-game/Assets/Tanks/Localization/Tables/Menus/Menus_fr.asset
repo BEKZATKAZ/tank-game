@@ -494,6 +494,10 @@ MonoBehaviour:
     m_Localized: "Obtenus gr\xE2ce aux <b><color=#ff0>victoires</color></b> et aux <b><color=#ff0>manches gagn\xE9es</color></b>."
     m_Metadata:
       m_Items: []
+  - m_Id: 43000000000000022
+    m_Localized: "T\xE9l\xE9chargement des objets\u2026"
+    m_Metadata:
+      m_Items: []
   - m_Id: 44000000000000000
     m_Localized: BILAN DE LA PARTIE
     m_Metadata:

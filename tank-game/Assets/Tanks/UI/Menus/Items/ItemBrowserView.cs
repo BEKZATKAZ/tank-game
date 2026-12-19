@@ -13,6 +13,7 @@ namespace Tanks.UI.Menus.Items
 
         private VisualElement _root;
         private VisualElement _grid;
+        private VisualElement _loading;
         private ScrollView _scroll;
         private Button _back;
         private VisualElement _details;
@@ -29,6 +30,7 @@ namespace Tanks.UI.Menus.Items
             _root = root.Q("ItemBrowserSection");
             _root.AddManipulator(new MenuHighlightManipulator());
             _grid = _root.Q("ItemGrid");
+            _loading = _root.Q("ItemCatalogLoading");
             _scroll = _grid.GetFirstAncestorOfType<ScrollView>();
             _scroll.focusable = false;
             _details = _root.Q("ItemDetails");
@@ -46,6 +48,7 @@ namespace Tanks.UI.Menus.Items
         {
             viewModel.Items.Bind(OnItemsChanged);
             viewModel.HoveredItem.Bind(OnHoveredItemChanged);
+            viewModel.IsLoading.Bind(OnLoadingChanged);
             viewModel.InitializeAsync(_effectsConfig).Forget();
         }
 
@@ -53,8 +56,15 @@ namespace Tanks.UI.Menus.Items
         {
             viewModel.Items.Unbind(OnItemsChanged);
             viewModel.HoveredItem.Unbind(OnHoveredItemChanged);
+            viewModel.IsLoading.Unbind(OnLoadingChanged);
+            OnLoadingChanged(false);
             _grid.Clear();
             _details.style.visibility = Visibility.Hidden;
+        }
+
+        private void OnLoadingChanged(bool loading)
+        {
+            _loading.style.display = loading ? DisplayStyle.Flex : DisplayStyle.None;
         }
 
         private void OnItemsChanged(ItemDescriptionData[] items)

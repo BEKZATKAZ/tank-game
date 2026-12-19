@@ -494,6 +494,10 @@ MonoBehaviour:
     m_Localized: Collected from <b><color=#ff0>victories</color></b> and <b><color=#ff0>winning rounds</color></b>.
     m_Metadata:
       m_Items: []
+  - m_Id: 43000000000000022
+    m_Localized: "Downloading items\u2026"
+    m_Metadata:
+      m_Items: []
   - m_Id: 44000000000000000
     m_Localized: MATCH DEBRIEFING
     m_Metadata:

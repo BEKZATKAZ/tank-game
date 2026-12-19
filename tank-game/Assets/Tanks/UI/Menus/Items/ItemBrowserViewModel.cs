@@ -1,5 +1,6 @@
 using Cysharp.Threading.Tasks;
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using Tanks.Client.Effects;
@@ -26,6 +27,7 @@ namespace Tanks.UI.Menus.Items
 
         public BindableProperty<ItemDescriptionData[]> Items { get; } = new(Array.Empty<ItemDescriptionData>());
         public BindableProperty<ItemDescriptionData> HoveredItem { get; } = new();
+        public BindableProperty<bool> IsLoading { get; } = new();
 
         private readonly IItemCatalog _catalog;
         private readonly ILocalizationDatabase _localization;
@@ -37,15 +39,27 @@ namespace Tanks.UI.Menus.Items
 
         public async UniTask InitializeAsync(IEffectListConfig effects)
         {
-            _formatter.SetConfig(effects);
-            await _localization.WaitForInitializationAsync();
-            if (_disposed) return;
+            if (_disposed || IsLoading.Value) return;
 
-            var entries = await _catalog.LoadAsync();
-            if (_disposed) return;
+            IsLoading.Value = true;
 
-            _entries = entries.ToArray();
-            Refresh();
+            try
+            {
+                _formatter.SetConfig(effects);
+                await _localization.WaitForInitializationAsync();
+
+                if (_disposed) return;
+                IReadOnlyList<ItemCatalogEntry> entries = await _catalog.LoadAsync();
+
+                if (_disposed) return;
+                _entries = entries.ToArray();
+
+                Refresh();
+            }
+            finally
+            {
+                IsLoading.Value = false;
+            }
         }
 
         public void Hover(ItemIdentifier id)

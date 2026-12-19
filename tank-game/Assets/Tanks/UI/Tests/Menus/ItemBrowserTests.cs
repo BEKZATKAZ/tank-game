@@ -62,6 +62,40 @@ namespace Tanks.UI.Tests.Menus
         }
 
         [Test]
+        public async Task Initialize_ShowsLoadingUntilItemsArePublished()
+        {
+            var download = new UniTaskCompletionSource<IReadOnlyList<ItemCatalogEntry>>();
+            ItemCatalogEntry entry = Entry("a", ItemTier.Rare, "Alpha");
+
+            _catalog.LoadAsync().Returns(download.Task);
+
+            UniTask initialization = ViewModel.InitializeAsync(null);
+
+            Assert.IsTrue(ViewModel.IsLoading.Value);
+            Assert.IsEmpty(ViewModel.Items.Value);
+
+            download.TrySetResult(new[] { entry });
+            await initialization;
+
+            Assert.IsFalse(ViewModel.IsLoading.Value);
+            Assert.AreEqual(entry.Config, ViewModel.Items.Value.Single().Config);
+        }
+
+        [Test]
+        public void Initialize_ClearsLoadingWhenCatalogFails()
+        {
+            var download = new UniTaskCompletionSource<IReadOnlyList<ItemCatalogEntry>>();
+
+            _catalog.LoadAsync().Returns(download.Task);
+
+            Task initialization = ViewModel.InitializeAsync(null).AsTask();
+            download.TrySetException(new System.InvalidOperationException());
+
+            Assert.ThrowsAsync<System.InvalidOperationException>(() => initialization);
+            Assert.IsFalse(ViewModel.IsLoading.Value);
+        }
+
+        [Test]
         public async Task LatestHighlight_ReplacesPreviousItemAndIgnoresItsLateLeave()
         {
             SetEntries(Entry("a", ItemTier.Rare, "Alpha"), Entry("b", ItemTier.Rare, "Beta"));
