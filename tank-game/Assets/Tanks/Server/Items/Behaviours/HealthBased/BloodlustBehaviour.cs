@@ -25,7 +25,7 @@ namespace Tanks.Server.Items.Behaviours.HealthBased
             if (Owner.GetInstanceCountOf(Config.Identifier) > 1)
             {
                 _damageService.Damage(
-                    uint.MaxValue, Owner.Entity, Owner.Entity, includeStats: false);
+                    int.MaxValue, Owner.Entity, Owner.Entity, includeStats: false);
 
                 return;
             }

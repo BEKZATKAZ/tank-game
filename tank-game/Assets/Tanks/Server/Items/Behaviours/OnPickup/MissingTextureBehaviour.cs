@@ -19,7 +19,7 @@ namespace Tanks.Server.Items.Behaviours.OnPickup
 
             if (count < 2) return;
 
-            _damageService.Damage(uint.MaxValue, Owner.Entity, Owner.Entity, includeStats: false);
+            _damageService.Damage(int.MaxValue, Owner.Entity, Owner.Entity, includeStats: false);
         }
     }
 }

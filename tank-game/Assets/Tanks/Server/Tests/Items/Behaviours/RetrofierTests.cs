@@ -44,7 +44,7 @@ namespace Tanks.Server.Tests.Items.Behaviours
             stats.Received(1).AddStat(StatType.Defense, StatValueType.Flat, Config.GetStat("first").Value);
             stats.Received(1).AddStat(StatType.Damage, StatValueType.Flat, 100);
             stats.DidNotReceiveWithAnyArgs().RemoveStat(default);
-            _damage.Received(1).Damage(uint.MaxValue, MockOwner.Entity, includeStats: false);
+            _damage.Received(1).Damage(int.MaxValue, MockOwner.Entity, includeStats: false);
         }
     }
 }

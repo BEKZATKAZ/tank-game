@@ -36,7 +36,7 @@ namespace Tanks.Server.Tests.Items.Behaviours
 
             _damageService
                 .Received(1)
-                .Damage(uint.MaxValue, MockOwner.Entity, MockOwner.Entity, includeStats: false);
+                .Damage(int.MaxValue, MockOwner.Entity, MockOwner.Entity, includeStats: false);
         }
     }
 }

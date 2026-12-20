@@ -48,6 +48,9 @@ namespace Tanks.Shared.Entities.Health
         {
             if (target is not { IsValid: true }) return;
 
+            // Prevent signed int overflow
+            baseAmount = math.min(baseAmount, int.MaxValue);
+
             if (includeStats == false)
             {
                 OnDamage(baseAmount, target, from, eventId);

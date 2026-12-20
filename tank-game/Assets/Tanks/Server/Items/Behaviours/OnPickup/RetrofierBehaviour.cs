@@ -17,7 +17,7 @@ namespace Tanks.Server.Items.Behaviours.OnPickup
 
             if (copies >= 3)
             {
-                _damage.Damage(uint.MaxValue, Owner.Entity, includeStats: false);
+                _damage.Damage(int.MaxValue, Owner.Entity, includeStats: false);
                 return;
             }
 
