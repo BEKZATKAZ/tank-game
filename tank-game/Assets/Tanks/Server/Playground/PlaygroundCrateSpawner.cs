@@ -16,7 +16,7 @@ namespace Tanks.Server.Playground
         }
 
         private readonly ICrateSpawner _spawner;
-        private byte _remainingAttemptsToSpawn = 1;
+        private byte _remainingAttemptsToSpawn = 7;
 
         private void SpawnCrate()
         {
@@ -35,14 +35,14 @@ namespace Tanks.Server.Playground
 
             if (Physics2D.OverlapBox(center, size, angle: 0))
             {
-                _remainingAttemptsToSpawn = 4;
+                _remainingAttemptsToSpawn = 7;
                 return;
             }
 
             // Prevent spawning crates right after breaking
             if (--_remainingAttemptsToSpawn > 0) return;
 
-            if (Behaviour.CanRespawn) _remainingAttemptsToSpawn = 4;
+            if (Behaviour.CanRespawn) _remainingAttemptsToSpawn = 7;
 
             SpawnCrate();
         }
