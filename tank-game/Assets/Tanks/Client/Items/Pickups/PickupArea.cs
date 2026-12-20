@@ -1,4 +1,5 @@
-﻿using Tanks.Shared;
+using Tanks.Shared;
+using Tanks.Shared.Adapters;
 using Tanks.Shared.Items;
 using Tanks.Shared.Items.Pickups;
 using Tanks.Shared.Messaging;
@@ -12,6 +13,7 @@ namespace Tanks.Client.Items.Pickups
     {
         public ItemIdentifier ItemId;
         public PickupId PickupId;
+        public ITransform PickupTransform;
     }
 
     public struct PickupAreaLeft
@@ -38,7 +40,8 @@ namespace Tanks.Client.Items.Pickups
             _bus.Publish(new PickupAreaEntered
             {
                 ItemId = Behaviour.ItemId,
-                PickupId = Behaviour.PickupId
+                PickupId = Behaviour.PickupId,
+                PickupTransform = Transform
             }, this);
 
             _hasEntered = true;

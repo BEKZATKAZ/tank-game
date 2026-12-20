@@ -670,7 +670,7 @@ MonoBehaviour:
         Type: 0
     - key: interval
       value:
-        Value: 60
+        Value: 40
         Type: 2
     _category: 0
     _weaponConfig: {fileID: 0}
