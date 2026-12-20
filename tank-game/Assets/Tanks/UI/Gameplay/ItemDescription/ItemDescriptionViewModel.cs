@@ -1,10 +1,11 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
-using System.Linq;
 using Tanks.Client.Effects;
+using Tanks.Client.Entities;
 using Tanks.Client.Items;
 using Tanks.Client.Items.Pickups;
 using Tanks.Localization;
+using Tanks.Shared.Entities;
 using Tanks.Shared.Generation;
 using Tanks.Shared.Items;
 using Tanks.Shared.Items.Data;
@@ -12,6 +13,7 @@ using Tanks.Shared.Items.Pickups;
 using Tanks.Shared.Messaging;
 using Tanks.UI.Items;
 using Tanks.Utils;
+using Unity.Mathematics;
 using UnityEngine;
 
 namespace Tanks.UI.Gameplay.ItemDescription
@@ -27,9 +29,11 @@ namespace Tanks.UI.Gameplay.ItemDescription
             ILocalizationDatabase localization,
             IClientItemDatabase clientItemDatabase,
             IItemDatabase itemDatabase,
-            IMessageBus bus)
+            IMessageBus bus,
+            IClientEntityService entities)
         {
             _bus = bus;
+            _entities = entities;
             _bus.RegisterHandler<TilemapGenerated>(this);
             _bus.RegisterHandler<PickupAreaEntered>(this);
             _bus.RegisterHandler<PickupAreaLeft>(this);
@@ -40,7 +44,7 @@ namespace Tanks.UI.Gameplay.ItemDescription
 
             _clientDatabase = clientItemDatabase;
             _sharedDatabase = itemDatabase;
-            _enteredPickups = new Dictionary<PickupId, ItemIdentifier>();
+            _enteredPickups = new Dictionary<PickupId, PickupAreaEntered>();
         }
 
         public BindableProperty<string> Name { get; } = new();
@@ -51,11 +55,12 @@ namespace Tanks.UI.Gameplay.ItemDescription
         public BindableProperty<Color> AccentColor { get; } = new();
         public BindableProperty<float> Opacity { get; } = new();
 
-        private readonly Dictionary<PickupId, ItemIdentifier> _enteredPickups;
+        private readonly Dictionary<PickupId, PickupAreaEntered> _enteredPickups;
         private readonly ILocalizationDatabase _localization;
         private readonly IClientItemDatabase _clientDatabase;
         private readonly IItemDatabase _sharedDatabase;
         private readonly IMessageBus _bus;
+        private readonly IClientEntityService _entities;
         private readonly ItemDescriptionFormatter _formatter;
 
         private ItemIdentifier _currentEnteredItemId;
@@ -104,23 +109,52 @@ namespace Tanks.UI.Gameplay.ItemDescription
         public void Handle(PickupAreaLeft message, IMessageSender sender)
         {
             _enteredPickups.Remove(message.PickupId);
-
-            if (_enteredPickups.Count > 0)
-            {
-                _currentEnteredItemId = _enteredPickups.Last().Value;
-                Reset(_currentEnteredItemId);
-                return;
-            }
-
-            _currentEnteredItemId = default;
-            Opacity.Value = 0;
+            RefreshClosestPickup();
         }
 
         public void Handle(PickupAreaEntered message, IMessageSender sender)
         {
-            _currentEnteredItemId = message.ItemId;
-            _enteredPickups.Add(message.PickupId, message.ItemId);
-            Reset(message.ItemId);
+            _enteredPickups[message.PickupId] = message;
+            RefreshClosestPickup();
+        }
+
+        public void RefreshClosestPickup()
+        {
+            ItemIdentifier closestItemId = default;
+            float closestDistance = float.PositiveInfinity;
+            IEntityBehaviour player = _entities.GetPossessedEntity();
+
+            if (player is not { IsValid: true })
+            {
+                _currentEnteredItemId = default;
+                Opacity.Value = 0;
+                return;
+            }
+
+            float2 playerPosition = player.Transform.WorldPosition;
+
+            foreach (PickupAreaEntered pickup in _enteredPickups.Values)
+            {
+                float distance = math.distancesq(
+                    playerPosition, pickup.PickupTransform.WorldPosition);
+
+                if (distance >= closestDistance) continue;
+
+                closestDistance = distance;
+                closestItemId = pickup.ItemId;
+            }
+
+            if (closestItemId == _currentEnteredItemId) return;
+
+            _currentEnteredItemId = closestItemId;
+
+            if (closestItemId == default)
+            {
+                Opacity.Value = 0;
+                return;
+            }
+
+            Reset(closestItemId);
         }
     }
 }

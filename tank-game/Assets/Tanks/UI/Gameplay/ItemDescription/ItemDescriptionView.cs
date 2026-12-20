@@ -1,4 +1,4 @@
-﻿using NaughtyAttributes;
+using NaughtyAttributes;
 using Tanks.Client.Effects;
 using Tanks.UI.Elements;
 using UnityEngine;
@@ -32,6 +32,11 @@ namespace Tanks.UI.Gameplay.ItemDescription
             _category = _container.Q<Label>("ItemCategory");
             _description = _container.Q<Label>("ItemDescription");
             _tier = _container.Q<Label>("ItemTier");
+        }
+
+        private void LateUpdate()
+        {
+            ViewModel?.RefreshClosestPickup();
         }
 
         protected override void Bind(ItemDescriptionViewModel viewModel)

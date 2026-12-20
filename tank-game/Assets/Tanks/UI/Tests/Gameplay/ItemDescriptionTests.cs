@@ -1,14 +1,18 @@
 using NSubstitute;
 using NUnit.Framework;
+using Tanks.Client.Entities;
 using Tanks.Client.Items;
 using Tanks.Client.Items.Pickups;
 using Tanks.Localization;
+using Tanks.Shared.Adapters;
+using Tanks.Shared.Entities;
 using Tanks.Shared.Generation;
 using Tanks.Shared.Items;
 using Tanks.Shared.Items.Data;
 using Tanks.Shared.Items.Pickups;
 using Tanks.Shared.Messaging;
 using Tanks.UI.Gameplay.ItemDescription;
+using Unity.Mathematics;
 using UnityEngine;
 
 namespace Tanks.UI.Tests.Gameplay
@@ -19,6 +23,7 @@ namespace Tanks.UI.Tests.Gameplay
         private IClientItemDatabase _clientDatabase;
         private IItemDatabase _sharedDatabase;
         private IMessageBus _bus;
+        private ITransform _playerTransform;
 
         protected override ItemDescriptionViewModel CreateViewModel()
         {
@@ -27,8 +32,26 @@ namespace Tanks.UI.Tests.Gameplay
             _sharedDatabase = Substitute.For<IItemDatabase>();
             _bus = Substitute.For<IMessageBus>();
 
+            IClientEntityService entities = Substitute.For<IClientEntityService>();
+            IEntityBehaviour player = Substitute.For<IEntityBehaviour>();
+            _playerTransform = Substitute.For<ITransform>();
+
+            player.IsValid.Returns(true);
+            player.Transform.Returns(_playerTransform);
+            entities.GetPossessedEntity().Returns(player);
+
             return new ItemDescriptionViewModel(
-                _localization, _clientDatabase, _sharedDatabase, _bus);
+                _localization, _clientDatabase, _sharedDatabase, _bus, entities);
+        }
+
+        private void EnterPickup(ItemIdentifier id)
+        {
+            ViewModel.Handle(new PickupAreaEntered
+            {
+                ItemId = id,
+                PickupId = new PickupId(1),
+                PickupTransform = Substitute.For<ITransform>()
+            }, null);
         }
 
         private void InitializeTryGet(string entryName, string value)
@@ -81,7 +104,7 @@ namespace Tanks.UI.Tests.Gameplay
             _sharedDatabase.Get(id).Category.Returns(category);
             InitializeTryGet(key, localizedName);
 
-            ViewModel.Handle(new PickupAreaEntered { ItemId = id }, null);
+            EnterPickup(id);
 
             Assert.AreEqual(localizedName, ViewModel.CategoryName.Value);
 
@@ -104,7 +127,7 @@ namespace Tanks.UI.Tests.Gameplay
             Color accentColor = Color.red;
 
             RegisterMockItem(id, name, description, tier, accentColor);
-            ViewModel.Handle(new PickupAreaEntered { ItemId = id }, null);
+            EnterPickup(id);
 
             Assert.AreEqual(name ?? "", ViewModel.Name.Value);
             Assert.AreEqual(description ?? "", ViewModel.Description.Value);
@@ -122,30 +145,49 @@ namespace Tanks.UI.Tests.Gameplay
         }
 
         [Test]
-        public void Exit_WithHistory_ShowsPreviousPickup()
+        public void OverlappingPickups_ShowClosestAsPlayerMoves()
         {
             ItemIdentifier id1 = new ItemIdentifier("id1");
             ItemIdentifier id2 = new ItemIdentifier("id2");
+            PickupId pickup1 = new PickupId(1);
+            PickupId pickup2 = new PickupId(2);
+            ITransform firstPickup = Substitute.For<ITransform>();
+            ITransform secondPickup = Substitute.For<ITransform>();
+
+            firstPickup.WorldPosition.Returns(new float2(1, 0));
+            secondPickup.WorldPosition.Returns(new float2(4, 0));
 
             RegisterMockItem(id1, "item-1", "", ItemTier.Epic, Color.red);
             RegisterMockItem(id2, "item-2", "", ItemTier.Legendary, Color.yellow);
 
-            ViewModel.Handle(new PickupAreaEntered { ItemId = id1, PickupId = new(1) }, null);
-            ViewModel.Handle(new PickupAreaEntered { ItemId = id2, PickupId = new(2) }, null);
+            ViewModel.Handle(new PickupAreaEntered
+            {
+                ItemId = id1,
+                PickupId = pickup1,
+                PickupTransform = firstPickup
+            }, null);
+
+            ViewModel.Handle(new PickupAreaEntered
+            {
+                ItemId = id2,
+                PickupId = pickup2,
+                PickupTransform = secondPickup
+            }, null);
+
+            Assert.AreEqual("item-1", ViewModel.Name.Value);
+            _playerTransform.WorldPosition.Returns(new float2(4, 0));
+
+            ViewModel.RefreshClosestPickup();
+            Assert.AreEqual("item-2", ViewModel.Name.Value);
+
+            ViewModel.Handle(new PickupAreaLeft { PickupId = pickup2 }, null);
 
             Assert.AreEqual(1, ViewModel.Opacity.Value);
-            Assert.AreEqual("item-2", ViewModel.Name.Value,
-                "Should show the second item");
+            Assert.AreEqual("item-1", ViewModel.Name.Value);
 
-            ViewModel.Handle(new PickupAreaLeft { PickupId = new PickupId(2) }, null);
+            ViewModel.Handle(new PickupAreaLeft { PickupId = pickup1 }, null);
 
-            Assert.AreEqual(1, ViewModel.Opacity.Value, "Should be shown now");
-            Assert.AreEqual("item-1", ViewModel.Name.Value,
-                "Should show the previous item from the history");
-
-            ViewModel.Handle(new PickupAreaLeft { PickupId = new PickupId(1) }, null);
-            Assert.AreEqual(0, ViewModel.Opacity.Value,
-                "No pick-ups left, the view should be hidden now");
+            Assert.AreEqual(0, ViewModel.Opacity.Value);
         }
 
         [Test]
@@ -173,7 +215,7 @@ namespace Tanks.UI.Tests.Gameplay
         {
             ItemIdentifier id = new ItemIdentifier("test-id");
             RegisterMockItem(id, "Test", "Description", ItemTier.Rare, Color.red);
-            ViewModel.Handle(new PickupAreaEntered { ItemId = id, PickupId = new(1) }, null);
+            EnterPickup(id);
 
             if (resetRound) ViewModel.Handle(new TilemapGenerated(), null);
             else ViewModel.Handle(new PickupAreaLeft { PickupId = new(1) }, null);
@@ -188,7 +230,8 @@ namespace Tanks.UI.Tests.Gameplay
         {
             ItemIdentifier id = new ItemIdentifier("id1");
 
-            ViewModel.Handle(new PickupAreaEntered { ItemId = id, PickupId = new(1) }, null);
+            RegisterMockItem(id, "Test", "", ItemTier.Rare, Color.red);
+            EnterPickup(id);
             Assert.AreEqual(ViewModel.Opacity.Value, 1);
 
             ViewModel.Handle(new TilemapGenerated(), null);
