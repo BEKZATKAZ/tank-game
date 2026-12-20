@@ -6,14 +6,16 @@ namespace Tanks.Core.Lobbies.Sessions.DTOs
     {
         Thin,
         Medium,
-        Thick
+        Thick,
+        Enormous
     }
 
     public enum MapSize
     {
         Small,
         Medium,
-        Large
+        Large,
+        Diabolical
     }
 
     [Serializable]

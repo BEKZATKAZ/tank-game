@@ -7,7 +7,8 @@ namespace Tanks.Core.Lobbies.Sessions.DTOs
         Slow,
         Normal,
         Fast,
-        Chaos
+        Chaos,
+        JustDont
     }
 
     [Serializable]

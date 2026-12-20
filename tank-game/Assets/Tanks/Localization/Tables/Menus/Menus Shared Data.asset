@@ -275,6 +275,10 @@ MonoBehaviour:
     m_Key: menu.lobby.settings.map-size.large
     m_Metadata:
       m_Items: []
+  - m_Id: 52240723478355968
+    m_Key: menu.lobby.settings.map-size.diabolical
+    m_Metadata:
+      m_Items: []
   - m_Id: 41000000000000011
     m_Key: menu.lobby.settings.wall-thickness.thin
     m_Metadata:
@@ -301,6 +305,10 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 41000000000000017
     m_Key: menu.lobby.settings.item-spawn-rate.chaos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 52241714793717760
+    m_Key: menu.lobby.settings.item-spawn-rate.just-dont
     m_Metadata:
       m_Items: []
   - m_Id: 41000000000000018
@@ -1381,6 +1389,10 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 44000000000001008
     m_Key: menu.settings.input.scroll/down
+    m_Metadata:
+      m_Items: []
+  - m_Id: 52243446718308352
+    m_Key: menu.lobby.settings.wall-thickness.enormous
     m_Metadata:
       m_Items: []
   m_Metadata:

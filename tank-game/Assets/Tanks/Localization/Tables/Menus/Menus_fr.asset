@@ -1394,6 +1394,18 @@ MonoBehaviour:
     m_Localized: Molette vers le bas
     m_Metadata:
       m_Items: []
+  - m_Id: 52240723478355968
+    m_Localized: "D\xE9lirante"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 52241714793717760
+    m_Localized: "Peut-\xEAtre pas ?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 52243446718308352
+    m_Localized: "\xC9normes"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

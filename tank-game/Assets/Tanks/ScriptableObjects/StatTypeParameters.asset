@@ -21,7 +21,7 @@ MonoBehaviour:
   - key: 1
     value:
       MinValue: 2
-      MaxValue: 30
+      MaxValue: 40
       DiminishingBase: 0
   - key: 2
     value:
