@@ -27,6 +27,8 @@ namespace Tanks.Client.GameModes
         private IAudioInstance _music;
         private IStressService _stress;
         private int _currentMusicIndex = -1;
+        private int _roundVersion;
+        private bool _acceptDeathStress;
 
         [Inject]
         public void Inject(IAudioFactory audioFactory, IMessageBus bus, IStressService stress)
@@ -58,6 +60,7 @@ namespace Tanks.Client.GameModes
         public async void Handle(GameStartedFromClient message, IMessageSender sender)
         {
             _stress.ResetStress();
+            _acceptDeathStress = true;
 
             // Play only at the beginning of the first round
             if (_music != null) return;
@@ -68,11 +71,17 @@ namespace Tanks.Client.GameModes
 
         public async void Handle(Died message, IMessageSender sender)
         {
+            if (_acceptDeathStress == false) return;
+
             // Discard non-player entities
             if (message.Target.GetBehaviour<ITeamParticipantBehaviour>() is null) return;
 
+            int roundVersion = _roundVersion;
+
             // Let player objects destroy before processing
             await UniTask.DelayFrame(2);
+
+            if (roundVersion != _roundVersion) return;
 
             var allClients = NetworkManager.Singleton.ConnectedClients;
             int totalClientCount = allClients.Count - 1;
@@ -82,6 +91,8 @@ namespace Tanks.Client.GameModes
 
         public void Handle(RoundEnded message, IMessageSender sender)
         {
+            _acceptDeathStress = false;
+            _roundVersion++;
             DisposeMusic();
             PlayNext();
         }
@@ -94,6 +105,7 @@ namespace Tanks.Client.GameModes
             _currentMusicIndex = ++_currentMusicIndex % _musicPaths.Length;
 
             _stress.ResetStress();
+            _music.SetParameter("Stress", _stress.Stress);
             _music.Play();
         }
 

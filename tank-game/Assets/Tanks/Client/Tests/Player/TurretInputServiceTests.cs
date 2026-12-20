@@ -14,22 +14,17 @@ namespace Tanks.Client.Tests.Player
     public class TurretInputServiceTests : InputTestFixture
     {
         private TurretInputService _input;
-        private InputActionAsset _asset;
 
         public override void Setup()
         {
             base.Setup();
 
             _input = new TurretInputService();
-            _asset = InputSystem.ListEnabledActions()[0].actionMap.asset;
         }
 
         public override void TearDown()
         {
-            _input.Disable();
-
-            // The generated Controls.Dispose uses Destroy, which is unavailable in EditMode.
-            Object.DestroyImmediate(_asset);
+            _input.Dispose();
             base.TearDown();
         }
 
