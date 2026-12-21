@@ -4,7 +4,6 @@ using Tanks.Client.Items;
 using Tanks.Client.Items.Pickups;
 using Tanks.Shared.Items;
 using Tanks.Shared.Items.Pickups;
-using Unity.Mathematics;
 using UnityEngine;
 
 namespace Tanks.Client.Tests.Items.Pickups
@@ -12,13 +11,16 @@ namespace Tanks.Client.Tests.Items.Pickups
     public class PickupVisualTests
     {
         private PickupView _component;
-        private IClientItemDatabase _database;
+        private IItemDatabase _sharedDatabase;
+        private IClientItemDatabase _clientDatabase;
 
         [SetUp]
         public void Setup()
         {
-            _database = Substitute.For<IClientItemDatabase>();
-            _component = new PickupView(_database);
+            _sharedDatabase = Substitute.For<IItemDatabase>();
+            _clientDatabase = Substitute.For<IClientItemDatabase>();
+
+            _component = new PickupView(_sharedDatabase, _clientDatabase);
             _component.Initialize(Substitute.For<IPickupBehaviour>());
         }
 
@@ -43,7 +45,7 @@ namespace Tanks.Client.Tests.Items.Pickups
             config.Icon.Returns(icon);
             config.AccentColor.Returns(Color.red);
 
-            _database.Get(id).Returns(config);
+            _clientDatabase.Get(id).Returns(config);
             _component.Handle(new PickupSpawned { ItemId = id });
 
             Assert.AreEqual(

@@ -1,5 +1,7 @@
 ﻿using Tanks.Shared;
 using Tanks.Shared.Adapters;
+using Tanks.Shared.Items;
+using Tanks.Shared.Items.Data;
 using Tanks.Shared.Items.Pickups;
 using Unity.Mathematics;
 using UnityEngine;
@@ -11,9 +13,10 @@ namespace Tanks.Client.Items.Pickups
         NetworkComponent<IPickupBehaviour>,
         INetworkMessageHandler<PickupSpawned>
     {
-        public PickupView(IClientItemDatabase database)
+        public PickupView(IItemDatabase sharedDatabase, IClientItemDatabase clientDatabase)
         {
-            _database = database;
+            _sharedDatabase = sharedDatabase;
+            _clientDatabase = clientDatabase;
         }
 
         public SpriteRenderer IconRenderer { get; private set; }
@@ -22,20 +25,26 @@ namespace Tanks.Client.Items.Pickups
         public ITransform IconTransform { get; private set; }
         public ITransform GlowTransform { get; private set; }
 
-        private readonly IClientItemDatabase _database;
+        private readonly IItemDatabase _sharedDatabase;
+        private readonly IClientItemDatabase _clientDatabase;
         private float _elapsedSinceReset;
 
         public void Handle(PickupSpawned message)
         {
-            IClientItemConfig config = _database.Get(message.ItemId);
+            IItemConfig sharedConfig = _sharedDatabase.Get(message.ItemId);
+            IClientItemConfig clientConfig = _clientDatabase.Get(message.ItemId);
 
-            if (IconRenderer.sharedMaterial != config.IconMaterial)
+            if (IconRenderer.sharedMaterial != clientConfig.IconMaterial)
             {
-                IconRenderer.sharedMaterial = config.IconMaterial;
+                IconRenderer.sharedMaterial = clientConfig.IconMaterial;
             }
 
-            GlowRenderer.color = config.AccentColor;
-            IconRenderer.sprite = config.Icon;
+            float g = sharedConfig.Tier is ItemTier.Unstable ? 1 : 0;
+
+            GlowRenderer.color = clientConfig.AccentColor;
+            IconRenderer.color = new Color(0, g, 1, 1);
+            IconRenderer.sprite = clientConfig.Icon;
+
             _elapsedSinceReset = 0;
         }
 
@@ -68,12 +77,16 @@ namespace Tanks.Client.Items.Pickups
             if (GlowRenderer) GlowRenderer.gameObject.SetActive(false);
         }
 
-        protected override void OnUpdate(float deltaTime)
+        protected override void OnLateUpdate(float deltaTime)
         {
+            Color current = IconRenderer.color;
+            if (current.r >= 1) return;
+
             _elapsedSinceReset += deltaTime;
             float alpha = math.saturate(_elapsedSinceReset);
+            current.r = alpha;
 
-            IconRenderer.color = new Color(alpha, 1, 1, 1);
+            IconRenderer.color = current;
             GlowRenderer.intensity = math.lerp(8, 4, alpha);
         }
     }
