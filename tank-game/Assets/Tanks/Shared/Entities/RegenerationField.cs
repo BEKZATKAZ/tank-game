@@ -30,7 +30,7 @@ namespace Tanks.Shared.Entities
             _remaining -= tickDelta;
 
             // 3 seconds for a fade out animation
-            while (_remaining > 3 && tick % 20 == 0)
+            if (_remaining > 3 && tick % 20 == 0)
             {
                 HealEntities();
             }
