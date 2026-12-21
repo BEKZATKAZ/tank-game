@@ -88,6 +88,7 @@ GameObject:
   - component: {fileID: 5744209467174844544}
   - component: {fileID: 998581430350831358}
   - component: {fileID: 7308833652396915332}
+  - component: {fileID: 1884777452120174105}
   m_Layer: 3
   m_Name: Sprite
   m_TagString: Untagged
@@ -179,6 +180,18 @@ MultiplayerRolesData:
   m_GameObject: {fileID: 464355341517542018}
   m_GameObjectRolesMask: 1
   m_ComponentsRolesMasks: []
+--- !u!114 &1884777452120174105
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 464355341517542018}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 24bd95e805e9fb6419ccdd9c5156e744, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Tanks.Client::Tanks.Client.Visuals.SpriteTexelSizeAssigner
 --- !u!1 &980042091046413426
 GameObject:
   m_ObjectHideFlags: 0
@@ -641,8 +654,8 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 900000000000000001}
   - component: {fileID: 2254764853037302780}
+  - component: {fileID: 900000000000000001}
   - component: {fileID: 2776071564906462077}
   m_Layer: 3
   m_Name: MenuTank
@@ -670,6 +683,23 @@ Transform:
   - {fileID: 6166160920069661326}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &900000000000000001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7983979346145053049}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 035004f38a92576fbe4857e53f7743a9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Tanks.Client::Tanks.Client.Player.CosmeticApplier
+  _bodySprite: {fileID: 998581430350831358}
+  _turretSprite: {fileID: 6982754619946961884}
+  _database: {fileID: 11400000, guid: 944a76525fd732d469a9b64ff6e8082e, type: 2}
+  _defaultBody: {fileID: 11400000, guid: eeda3558e2693ea4e960e2ae2d5b85a2, type: 2}
+  _defaultTurret: {fileID: 11400000, guid: b38527120af100c45af3a5b8fb00606a, type: 2}
 --- !u!1652712579 &2776071564906462077
 MultiplayerRolesData:
   m_ObjectHideFlags: 2
@@ -690,6 +720,7 @@ GameObject:
   - component: {fileID: 5769774272370822025}
   - component: {fileID: 6982754619946961884}
   - component: {fileID: 6595187382794789170}
+  - component: {fileID: 2011313062451115643}
   m_Layer: 3
   m_Name: Sprite
   m_TagString: Untagged
@@ -781,15 +812,15 @@ MultiplayerRolesData:
   m_GameObject: {fileID: 8750889528304404789}
   m_GameObjectRolesMask: 1
   m_ComponentsRolesMasks: []
---- !u!114 &900000000000000001
+--- !u!114 &2011313062451115643
 MonoBehaviour:
-  m_GameObject: {fileID: 7983979346145053049}
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8750889528304404789}
   m_Enabled: 1
-  m_Script: {fileID: 11500000, guid: 035004f38a92576fbe4857e53f7743a9, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Tanks.Client::Tanks.Client.Player.CosmeticApplier
-  _bodySprite: {fileID: 998581430350831358}
-  _turretSprite: {fileID: 6982754619946961884}
-  _database: {fileID: 11400000, guid: 944a76525fd732d469a9b64ff6e8082e, type: 2}
-  _defaultBody: {fileID: 11400000, guid: eeda3558e2693ea4e960e2ae2d5b85a2, type: 2}
-  _defaultTurret: {fileID: 11400000, guid: b38527120af100c45af3a5b8fb00606a, type: 2}
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 24bd95e805e9fb6419ccdd9c5156e744, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Tanks.Client::Tanks.Client.Visuals.SpriteTexelSizeAssigner

@@ -13,10 +13,11 @@ GameObject:
   - component: {fileID: 4956648690744538358}
   - component: {fileID: 6605864559640854184}
   - component: {fileID: 2781067287960659945}
-  - component: {fileID: 1293790399252252227}
+  - component: {fileID: 5499894723833775464}
   - component: {fileID: 5526169902453907121}
   - component: {fileID: 4117567523113653689}
   - component: {fileID: 6177902944196644832}
+  - component: {fileID: 1293790399252252227}
   - component: {fileID: 1291027748903406671}
   m_Layer: 3
   m_Name: Crate_Epic
@@ -142,7 +143,7 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   _initialHealth: 120
   _despawnOnZeroHealth: 0
---- !u!114 &1293790399252252227
+--- !u!114 &5499894723833775464
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -151,14 +152,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 210906497672202846}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6a175f31a2b87f6419230ed5336d9d02, type: 3}
+  m_Script: {fileID: 11500000, guid: 042a9b8bceb53d0478ee8547bea2570e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Tanks.Client::Tanks.Client.Entities.EntityVisuals
-  _config: {fileID: 11400000, guid: ebf93ec8090bd984a9c2ff28c45c9a43, type: 2}
-  _customHitParticle: {fileID: 0}
-  _customDestroyParticle: {fileID: 0}
-  _bodySprites:
-  - {fileID: 6177902944196644832}
+  m_EditorClassIdentifier: Tanks.Shared::Tanks.Shared.Effects.EffectOwnerBehaviour
+  ShowTopMostFoldoutHeaderGroup: 1
 --- !u!114 &5526169902453907121
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -285,6 +282,23 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &1293790399252252227
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 210906497672202846}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a175f31a2b87f6419230ed5336d9d02, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Tanks.Client::Tanks.Client.Entities.EntityVisuals
+  _config: {fileID: 11400000, guid: ebf93ec8090bd984a9c2ff28c45c9a43, type: 2}
+  _customHitParticle: {fileID: 0}
+  _customDestroyParticle: {fileID: 0}
+  _bodySprites:
+  - {fileID: 6177902944196644832}
 --- !u!1652712579 &1291027748903406671
 MultiplayerRolesData:
   m_ObjectHideFlags: 2

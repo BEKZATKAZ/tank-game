@@ -54,12 +54,13 @@ GameObject:
   - component: {fileID: 8438899190253832109}
   - component: {fileID: 4399120635249287189}
   - component: {fileID: 976219025691085696}
+  - component: {fileID: 1974842185725616913}
   - component: {fileID: 6605864559640854184}
   - component: {fileID: 2781067287960659945}
-  - component: {fileID: 2606624113520425617}
-  - component: {fileID: 1974842185725616913}
+  - component: {fileID: 5499894723833775464}
   - component: {fileID: 4117567523113653689}
   - component: {fileID: 6177902944196644832}
+  - component: {fileID: 2606624113520425617}
   - component: {fileID: 1291027748903406671}
   m_Layer: 3
   m_Name: Crate_Regular
@@ -157,6 +158,24 @@ MonoBehaviour:
   SwitchTransformSpaceWhenParented: 0
   Interpolate: 0
   SlerpPosition: 0
+--- !u!114 &1974842185725616913
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 210906497672202846}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 955c17fa0dc2e894cb0e1a55659319d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Tanks.Shared::Tanks.Shared.Items.CrateBehaviour
+  ShowTopMostFoldoutHeaderGroup: 1
+  _chances:
+  - key: 0
+    value: 0.45
+  - key: 3
+    value: 0.04
 --- !u!114 &6605864559640854184
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -186,7 +205,7 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   _initialHealth: 30
   _despawnOnZeroHealth: 0
---- !u!114 &2606624113520425617
+--- !u!114 &5499894723833775464
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -195,32 +214,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 210906497672202846}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6a175f31a2b87f6419230ed5336d9d02, type: 3}
+  m_Script: {fileID: 11500000, guid: 042a9b8bceb53d0478ee8547bea2570e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Tanks.Client::Tanks.Client.Entities.EntityVisuals
-  _config: {fileID: 11400000, guid: c0b00d061c5f343469611fd8135ec085, type: 2}
-  _customHitParticle: {fileID: 67427074271049933}
-  _customDestroyParticle: {fileID: 8910084545161127229}
-  _bodySprites:
-  - {fileID: 6177902944196644832}
---- !u!114 &1974842185725616913
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 210906497672202846}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 955c17fa0dc2e894cb0e1a55659319d7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Tanks.Shared::Tanks.Shared.Items.CrateBehaviour
+  m_EditorClassIdentifier: Tanks.Shared::Tanks.Shared.Effects.EffectOwnerBehaviour
   ShowTopMostFoldoutHeaderGroup: 1
-  _chances:
-  - key: 0
-    value: 0.45
-  - key: 3
-    value: 0.04
 --- !u!61 &4117567523113653689
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -327,6 +324,23 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &2606624113520425617
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 210906497672202846}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a175f31a2b87f6419230ed5336d9d02, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Tanks.Client::Tanks.Client.Entities.EntityVisuals
+  _config: {fileID: 11400000, guid: c0b00d061c5f343469611fd8135ec085, type: 2}
+  _customHitParticle: {fileID: 67427074271049933}
+  _customDestroyParticle: {fileID: 8910084545161127229}
+  _bodySprites:
+  - {fileID: 6177902944196644832}
 --- !u!1652712579 &1291027748903406671
 MultiplayerRolesData:
   m_ObjectHideFlags: 2

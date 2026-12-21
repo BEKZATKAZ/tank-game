@@ -153,6 +153,7 @@ GameObject:
   - component: {fileID: 5744209467174844544}
   - component: {fileID: 998581430350831358}
   - component: {fileID: 7308833652396915332}
+  - component: {fileID: 1581127097964060999}
   m_Layer: 3
   m_Name: Sprite
   m_TagString: Untagged
@@ -244,6 +245,18 @@ MultiplayerRolesData:
   m_GameObject: {fileID: 464355341517542018}
   m_GameObjectRolesMask: 1
   m_ComponentsRolesMasks: []
+--- !u!114 &1581127097964060999
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 464355341517542018}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 24bd95e805e9fb6419ccdd9c5156e744, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Tanks.Client::Tanks.Client.Visuals.SpriteTexelSizeAssigner
 --- !u!1 &980042091046413426
 GameObject:
   m_ObjectHideFlags: 0
@@ -4099,6 +4112,7 @@ GameObject:
   - component: {fileID: 5769774272370822025}
   - component: {fileID: 6982754619946961884}
   - component: {fileID: 6595187382794789170}
+  - component: {fileID: 4182757986061313841}
   m_Layer: 3
   m_Name: Sprite
   m_TagString: Untagged
@@ -4190,6 +4204,18 @@ MultiplayerRolesData:
   m_GameObject: {fileID: 8750889528304404789}
   m_GameObjectRolesMask: 1
   m_ComponentsRolesMasks: []
+--- !u!114 &4182757986061313841
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8750889528304404789}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 24bd95e805e9fb6419ccdd9c5156e744, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Tanks.Client::Tanks.Client.Visuals.SpriteTexelSizeAssigner
 --- !u!1001 &3474424029690558595
 PrefabInstance:
   m_ObjectHideFlags: 0

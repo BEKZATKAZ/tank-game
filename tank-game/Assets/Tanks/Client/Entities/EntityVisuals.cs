@@ -13,6 +13,7 @@ using Tanks.Shared.Entities;
 using Tanks.Shared.Entities.Health;
 using UnityEngine;
 using VContainer;
+using System.Collections.Generic;
 
 namespace Tanks.Client.Entities.Runtime
 {
@@ -27,14 +28,12 @@ namespace Tanks.Client.Entities.Runtime
         [SerializeField]
         private EntityVisualConfig _config;
 
-        [SerializeField]
-        private ParticleSystem _customHitParticle;
+        [SerializeField] private ParticleSystem _customHitParticle;
+        [SerializeField] private ParticleSystem _customDestroyParticle;
+        [SerializeField] private Renderer[] _bodySprites;
 
-        [SerializeField]
-        private ParticleSystem _customDestroyParticle;
-
-        [SerializeField]
-        private Renderer[] _bodySprites;
+        private readonly Dictionary<Renderer, MaterialPropertyBlock> _propertyBlocks = new();
+        private EffectVisualState[] _effectVisuals = Array.Empty<EffectVisualState>();
 
         private IHealthBehaviour _health;
         private IEffectOwnerBehaviour _effectOwner;
@@ -46,7 +45,6 @@ namespace Tanks.Client.Entities.Runtime
         private ICameraShakeService _cameraShake;
         private bool _hasPredictedDestroy;
         private float _lastHitTime;
-        private EffectVisualState[] _effectVisuals = Array.Empty<EffectVisualState>();
 
         private ITransform _hitParticleTransform;
         private ITransform _destroyParticleTransform;
@@ -137,9 +135,11 @@ namespace Tanks.Client.Entities.Runtime
             float currentTime = Time.time;
             _lastHitTime = currentTime;
 
-            foreach (Renderer renderer in _bodySprites)
+            foreach ((Renderer renderer, MaterialPropertyBlock block) in _propertyBlocks)
             {
-                renderer.material.SetFloat("_HitAlpha", 1);
+                renderer.GetPropertyBlock(block);
+                block.SetFloat("_HitAlpha", 1);
+                renderer.SetPropertyBlock(block);
             }
 
             bool isLocalPlayer = message.Target.IsPossessed;
@@ -163,9 +163,11 @@ namespace Tanks.Client.Entities.Runtime
             // Prevent effect from applying when the entity is destroyed
             if (this == false) return;
 
-            foreach (Renderer renderer in _bodySprites)
+            foreach ((Renderer renderer, MaterialPropertyBlock block) in _propertyBlocks)
             {
-                renderer.material.SetFloat("_HitAlpha", 0);
+                renderer.GetPropertyBlock(block);
+                block.SetFloat("_HitAlpha", 0);
+                renderer.SetPropertyBlock(block);
             }
         }
 
@@ -252,6 +254,12 @@ namespace Tanks.Client.Entities.Runtime
             {
                 _effectVisuals[i] = new EffectVisualState(effects[i]);
             }
+
+            foreach (Renderer renderer in _bodySprites)
+            {
+                _propertyBlocks[renderer] = new MaterialPropertyBlock();
+                renderer.GetPropertyBlock(_propertyBlocks[renderer]);
+            }
         }
 
         private void LateUpdate()
@@ -278,15 +286,17 @@ namespace Tanks.Client.Entities.Runtime
         {
             if (_bodySprites is null) return;
 
-            foreach (Renderer renderer in _bodySprites)
+            foreach ((Renderer renderer, MaterialPropertyBlock block) in _propertyBlocks)
             {
                 if (renderer == false) continue;
 
-                Material material = renderer.material;
                 foreach (EffectVisualState effect in _effectVisuals)
                 {
-                    if (material.HasProperty(effect.PropertyId) == false) continue;
-                    material.SetFloat(effect.PropertyId, effect.Intensity);
+                    if (renderer.sharedMaterial.HasProperty(effect.PropertyId) == false) continue;
+                    renderer.GetPropertyBlock(block);
+
+                    block.SetFloat(effect.PropertyId, effect.Intensity);
+                    renderer.SetPropertyBlock(block);
                 }
             }
         }

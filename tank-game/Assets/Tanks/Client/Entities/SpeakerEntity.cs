@@ -27,17 +27,10 @@ namespace Tanks.Client.Entities
     [RequireComponent(typeof(SpawnableEntity), typeof(EffectOwnerBehaviour))]
     public sealed class SpeakerEntity : MonoBehaviour, IMessageHandler<WeaponUsed>
     {
-        [SerializeField, Range(0, 2)]
-        private float _delaySeconds = 0.4f;
-
-        [SerializeField, Required]
-        private Light2D _light;
-
-        [SerializeField, Required]
-        private SpriteRenderer _renderer;
-
-        [SerializeField, Required]
-        private SpriteRenderer _animation;
+        [SerializeField, Range(0, 2)] private float _delaySeconds = 0.4f;
+        [SerializeField, Required] private Light2D _light;
+        [SerializeField, Required] private SpriteRenderer _renderer;
+        [SerializeField, Required] private SpriteRenderer _animation;
 
         [SerializeField] private SpeakerSprites _friendly;
         [SerializeField] private SpeakerSprites _hostile;
@@ -100,7 +93,11 @@ namespace Tanks.Client.Entities
             _entity = GetComponent<SpawnableEntity>();
             _effectOwner = GetComponent<EffectOwnerBehaviour>();
 
-            _startingAnimation = LMotion.Create(0f, 1f, duration: 0.95f)
+            MaterialPropertyBlock block = new MaterialPropertyBlock();
+            _animation.GetPropertyBlock(block);
+
+            _startingAnimation = LMotion
+                .Create(0f, 1f, duration: 0.95f)
                 .WithOnComplete(() =>
                 {
                     if (_animation) _animation.enabled = false;
@@ -108,7 +105,12 @@ namespace Tanks.Client.Entities
                 })
                 .Bind(h =>
                 {
-                    if (_animation) _animation.material.SetFloat("_SpeakerHue", h);
+                    if (_animation)
+                    {
+                        block.SetFloat("_SpeakerHue", h);
+                        _animation.SetPropertyBlock(block);
+                    }
+
                     if (_light) _light.intensity = math.lerp(5, 1, h);
                 });
         }
