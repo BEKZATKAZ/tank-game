@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -14,6 +15,8 @@ namespace Tanks.UI.Gameplay.Minimap
         private static readonly Color _teamColor = new Color32(84, 232, 120, 255);
         private static readonly Color _enemyColor = new Color(1, 0.23f, 0.23f);
         private static readonly Color _outlineColor = new Color32(16, 23, 29, 255);
+        private static readonly Func<MinimapAffiliation, Color> _getMarkerColor =
+            GetMarkerColor;
 
         [SerializeField] private bool _allowUnassignedOpponents;
 
@@ -24,6 +27,22 @@ namespace Tanks.UI.Gameplay.Minimap
         private MinimapMap _map;
         private Rect? _safeArea;
         private readonly MinimapGroundCircle _groundCircle = new MinimapGroundCircle();
+        private readonly MinimapMesh _pickupMesh = new MinimapMesh();
+        private readonly MinimapMesh _projectileMesh = new MinimapMesh();
+        private readonly MinimapMesh _wallMesh = new MinimapMesh();
+        private readonly MinimapMesh _vignetteMesh = new MinimapMesh();
+        private readonly MinimapMesh _dangerZoneMesh = new MinimapMesh();
+        private readonly MinimapMesh _groundCircleMesh = new MinimapMesh();
+
+        protected override void OnDestroy()
+        {
+            _pickupMesh.Dispose();
+            _projectileMesh.Dispose();
+            _wallMesh.Dispose();
+            _vignetteMesh.Dispose();
+            _dangerZoneMesh.Dispose();
+            _groundCircleMesh.Dispose();
+        }
 
         protected override VisualElement GetRootElement() => _root;
 
@@ -40,7 +59,8 @@ namespace Tanks.UI.Gameplay.Minimap
             _markers.AddToClassList("minimap__arena");
             vignette.StretchToParentSize();
             vignette.generateVisualContent += context =>
-                MinimapGeometry.DrawVignette(context, vignette.contentRect.size);
+                MinimapGeometry.DrawVignette(
+                    context, _vignetteMesh, vignette.contentRect.size);
 
             _walls.generateVisualContent += DrawWalls;
             _zone.generateVisualContent += DrawDangerZone;
@@ -147,14 +167,16 @@ namespace Tanks.UI.Gameplay.Minimap
         {
             if (_safeArea is not Rect safeArea) return;
 
-            MinimapGeometry.DrawDangerZone(context, safeArea, _zone.contentRect.size);
+            MinimapGeometry.DrawDangerZone(
+                context, _dangerZoneMesh, safeArea, _zone.contentRect.size);
         }
 
         private void DrawWalls(MeshGenerationContext context)
         {
             if (_map == null) return;
 
-            MinimapGeometry.DrawWalls(context, _map.Walls, _walls.contentRect.size);
+            MinimapGeometry.DrawWalls(
+                context, _wallMesh, _map.Walls, _walls.contentRect.size);
         }
 
         private void DrawMarkers(MeshGenerationContext context)
@@ -168,25 +190,21 @@ namespace Tanks.UI.Gameplay.Minimap
             {
                 if (affiliation != MinimapAffiliation.Local) continue;
 
-                _groundCircle.Draw(context, _map.Walls, size, Vector2.Scale(position, size));
+                _groundCircle.Draw(
+                    context, _groundCircleMesh, _map.Walls, size,
+                    Vector2.Scale(position, size));
                 break;
             }
 
-            foreach (var (position, color) in ViewModel.Pickups)
-            {
-                MinimapGeometry.DrawPickup(painter, Vector2.Scale(position, size), color);
-            }
+            MinimapGeometry.DrawPickups(context, _pickupMesh, ViewModel.Pickups, size);
 
             foreach (var (position, progress) in ViewModel.Pulses)
             {
                 DrawPulse(painter, Vector2.Scale(position, size), progress);
             }
 
-            foreach (var (position, affiliation) in ViewModel.Projectiles)
-            {
-                Color color = GetMarkerColor(affiliation);
-                FillDot(painter, Vector2.Scale(position, size), 1.5f, color);
-            }
+            MinimapGeometry.DrawProjectiles(
+                context, _projectileMesh, ViewModel.Projectiles, size, _getMarkerColor);
 
             foreach (var (position, aim, affiliation) in ViewModel.Tanks)
             {

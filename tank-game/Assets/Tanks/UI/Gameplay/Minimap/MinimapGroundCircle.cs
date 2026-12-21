@@ -16,6 +16,7 @@ namespace Tanks.UI.Gameplay.Minimap
 
         public void Draw(
             MeshGenerationContext context,
+            MinimapMesh mesh,
             IReadOnlyList<Rect> walls,
             Vector2 arenaSize,
             Vector2 center)
@@ -49,7 +50,17 @@ namespace Tanks.UI.Gameplay.Minimap
                 _circle[index] = center + direction * RADIUS;
             }
 
-            foreach (Rect ground in _ground) DrawClippedCircle(context, ground);
+            int maxVertices = _second.Length;
+
+            mesh.Begin(_ground.Count * maxVertices,
+                _ground.Count * (maxVertices - 2) * 3);
+
+            foreach (Rect ground in _ground)
+            {
+                AddClippedCircle(context, mesh, ground);
+            }
+
+            mesh.Draw(context);
         }
 
         private void SubtractWall(Rect wall)
@@ -80,7 +91,8 @@ namespace Tanks.UI.Gameplay.Minimap
             _ground.Add(Rect.MinMaxRect(left, top, right, bottom));
         }
 
-        private void DrawClippedCircle(MeshGenerationContext context, Rect ground)
+        private void AddClippedCircle(
+            MeshGenerationContext context, MinimapMesh mesh, Rect ground)
         {
             int count = Clip(_circle, SIDES, _first, 0, ground.xMin, true);
             count = Clip(_first, count, _second, 0, ground.xMax, false);
@@ -88,26 +100,23 @@ namespace Tanks.UI.Gameplay.Minimap
             count = Clip(_first, count, _second, 1, ground.yMax, false);
 
             if (count < 3) return;
+            if (mesh.VertexCount + count > ushort.MaxValue) mesh.Draw(context);
 
-            MeshWriteData mesh = context.Allocate(count, (count - 2) * 3);
-            Color tint = new Color(1, 1, 1, 0.01f);
+            int firstVertex = mesh.VertexCount;
+            Color32 tint = new Color(1, 1, 1, 0.01f);
 
             for (int index = 0; index < count; index++)
             {
                 Vector2 position = _second[index];
 
-                mesh.SetNextVertex(new Vertex
-                {
-                    position = new Vector3(position.x, position.y, Vertex.nearZ),
-                    tint = tint
-                });
+                mesh.WriteVertex(position.x, position.y, tint);
             }
 
-            for (ushort index = 1; index < count - 1; index++)
+            for (int index = 1; index < count - 1; index++)
             {
-                mesh.SetNextIndex(0);
-                mesh.SetNextIndex(index);
-                mesh.SetNextIndex((ushort)(index + 1));
+                mesh.WriteIndex(firstVertex);
+                mesh.WriteIndex(firstVertex + index);
+                mesh.WriteIndex(firstVertex + index + 1);
             }
         }
 

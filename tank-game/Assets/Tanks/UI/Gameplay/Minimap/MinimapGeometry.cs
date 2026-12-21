@@ -13,31 +13,50 @@ namespace Tanks.UI.Gameplay.Minimap
 
         private static readonly Color32 _wallColor = new Color32(64, 64, 64, 204);
 
-        public static void DrawPickup(Painter2D painter, Vector2 position, Color color)
+        public static void DrawPickups(
+            MeshGenerationContext context,
+            MinimapMesh mesh,
+            IReadOnlyList<(Vector2 Position, Color AccentColor)> pickups,
+            Vector2 size)
         {
             const float HALF_DIAGONAL = 4;
+            const int MAX_PICKUPS_PER_MESH = ushort.MaxValue / 4;
 
-            Vector2 horizontal = Vector2.right * HALF_DIAGONAL;
-            Vector2 vertical = Vector2.up * HALF_DIAGONAL;
+            mesh.Begin(pickups.Count * 4, pickups.Count * 6);
 
-            painter.fillColor = color;
-            painter.BeginPath();
-            painter.MoveTo(position - vertical);
-            painter.LineTo(position + horizontal);
-            painter.LineTo(position + vertical);
-            painter.LineTo(position - horizontal);
-            painter.ClosePath();
-            painter.Fill();
+            for (int offset = 0; offset < pickups.Count; offset += MAX_PICKUPS_PER_MESH)
+            {
+                int count = Mathf.Min(MAX_PICKUPS_PER_MESH, pickups.Count - offset);
+
+                for (int index = 0; index < count; index++)
+                {
+                    (Vector2 position, Color color) = pickups[offset + index];
+                    Vector2 center = Vector2.Scale(position, size);
+                    Color32 tint = color;
+                    int vertex = index * 4;
+
+                    mesh.WriteVertex(center.x, center.y - HALF_DIAGONAL, tint);
+                    mesh.WriteVertex(center.x + HALF_DIAGONAL, center.y, tint);
+                    mesh.WriteVertex(center.x, center.y + HALF_DIAGONAL, tint);
+                    mesh.WriteVertex(center.x - HALF_DIAGONAL, center.y, tint);
+                    WriteQuad(mesh, vertex, vertex + 1, vertex + 2, vertex + 3);
+                }
+
+                mesh.Draw(context);
+            }
         }
 
         public static void DrawWalls(
-            MeshGenerationContext context, IReadOnlyList<Rect> walls, Vector2 size)
+            MeshGenerationContext context,
+            MinimapMesh mesh,
+            IReadOnlyList<Rect> walls,
+            Vector2 size)
         {
+            mesh.Begin(walls.Count * 4, walls.Count * 6);
+
             for (int offset = 0; offset < walls.Count; offset += MAX_WALLS_PER_MESH)
             {
                 int count = Mathf.Min(MAX_WALLS_PER_MESH, walls.Count - offset);
-                MeshWriteData mesh = context.Allocate(count * 4, count * 6);
-
                 for (int index = 0; index < count; index++)
                 {
                     Rect wall = walls[offset + index];
@@ -48,15 +67,17 @@ namespace Tanks.UI.Gameplay.Minimap
                     WriteCorners(mesh, min, max, _wallColor);
                     WriteQuad(mesh, vertex, vertex + 1, vertex + 2, vertex + 3);
                 }
+
+                mesh.Draw(context);
             }
         }
 
-        public static void DrawVignette(MeshGenerationContext context, Vector2 size)
+        public static void DrawVignette(
+            MeshGenerationContext context, MinimapMesh mesh, Vector2 size)
         {
             if (size.x <= 0 || size.y <= 0) return;
 
-            MeshWriteData mesh = context.Allocate((VIGNETTE_STEPS + 1) * 4,
-                VIGNETTE_STEPS * 4 * 6);
+            mesh.Begin((VIGNETTE_STEPS + 1) * 4, VIGNETTE_STEPS * 4 * 6);
 
             for (int step = 0; step <= VIGNETTE_STEPS; step++)
             {
@@ -81,34 +102,27 @@ namespace Tanks.UI.Gameplay.Minimap
                         inner + next, inner + side);
                 }
             }
+
+            mesh.Draw(context);
         }
 
         private static void WriteCorners(
-            MeshWriteData mesh, Vector2 min, Vector2 max, Color32 tint)
+            MinimapMesh mesh, Vector2 min, Vector2 max, Color32 tint)
         {
-            WriteVertex(mesh, min.x, min.y, tint);
-            WriteVertex(mesh, max.x, min.y, tint);
-            WriteVertex(mesh, max.x, max.y, tint);
-            WriteVertex(mesh, min.x, max.y, tint);
+            mesh.WriteVertex(min.x, min.y, tint);
+            mesh.WriteVertex(max.x, min.y, tint);
+            mesh.WriteVertex(max.x, max.y, tint);
+            mesh.WriteVertex(min.x, max.y, tint);
         }
 
-        private static void WriteVertex(MeshWriteData mesh, float x, float y, Color32 tint)
+        private static void WriteQuad(MinimapMesh mesh, int a, int b, int c, int d)
         {
-            mesh.SetNextVertex(new Vertex
-            {
-                position = new Vector3(x, y, Vertex.nearZ),
-                tint = tint
-            });
-        }
-
-        private static void WriteQuad(MeshWriteData mesh, int a, int b, int c, int d)
-        {
-            mesh.SetNextIndex((ushort)a);
-            mesh.SetNextIndex((ushort)b);
-            mesh.SetNextIndex((ushort)c);
-            mesh.SetNextIndex((ushort)a);
-            mesh.SetNextIndex((ushort)c);
-            mesh.SetNextIndex((ushort)d);
+            mesh.WriteIndex(a);
+            mesh.WriteIndex(b);
+            mesh.WriteIndex(c);
+            mesh.WriteIndex(a);
+            mesh.WriteIndex(c);
+            mesh.WriteIndex(d);
         }
     }
 }

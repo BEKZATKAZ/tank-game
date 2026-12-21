@@ -8,8 +8,11 @@ namespace Tanks.UI.Gameplay.Minimap
         private static readonly Color32 _dangerFill = new Color32(11, 255, 59, 31);
         private static readonly Color32 _dangerEdge = new Color32(255, 255, 255, 255);
 
-        public static void DrawDangerZone(
-            MeshGenerationContext context, Rect safeArea, Vector2 size)
+        internal static void DrawDangerZone(
+            MeshGenerationContext context,
+            MinimapMesh mesh,
+            Rect safeArea,
+            Vector2 size)
         {
             if (size.x <= 0 || size.y <= 0) return;
 
@@ -21,18 +24,22 @@ namespace Tanks.UI.Gameplay.Minimap
             float right = Mathf.Clamp(max.x, 0, size.x);
             float bottom = Mathf.Clamp(max.y, 0, size.y);
 
+            mesh.Begin(16, 24);
+
             if (left >= right || top >= bottom)
             {
-                DrawDangerFill(context, 0, 0, size.x, size.y);
+                AddDangerFill(mesh, 0, 0, size.x, size.y);
+                mesh.Draw(context);
                 return;
             }
 
             if (left == 0 && top == 0 && right == size.x && bottom == size.y) return;
 
-            DrawDangerFill(context, 0, 0, size.x, top);
-            DrawDangerFill(context, 0, bottom, size.x, size.y);
-            DrawDangerFill(context, 0, top, left, bottom);
-            DrawDangerFill(context, right, top, size.x, bottom);
+            AddDangerFill(mesh, 0, 0, size.x, top);
+            AddDangerFill(mesh, 0, bottom, size.x, size.y);
+            AddDangerFill(mesh, 0, top, left, bottom);
+            AddDangerFill(mesh, right, top, size.x, bottom);
+            mesh.Draw(context);
 
             Painter2D painter = context.painter2D;
 
@@ -48,8 +55,8 @@ namespace Tanks.UI.Gameplay.Minimap
             if (min.y >= 0 || max.x <= size.x || max.y <= size.y || min.x >= 0)painter.Stroke();
         }
 
-        private static void DrawDangerFill(
-            MeshGenerationContext context,
+        private static void AddDangerFill(
+            MinimapMesh mesh,
             float left,
             float top,
             float right,
@@ -57,12 +64,12 @@ namespace Tanks.UI.Gameplay.Minimap
         {
             if (left >= right || top >= bottom) return;
 
-            MeshWriteData mesh = context.Allocate(4, 6);
+            int vertex = mesh.VertexCount;
             Vector2 min = new Vector2(left, top);
             Vector2 max = new Vector2(right, bottom);
 
             WriteCorners(mesh, min, max, _dangerFill);
-            WriteQuad(mesh, 0, 1, 2, 3);
+            WriteQuad(mesh, vertex, vertex + 1, vertex + 2, vertex + 3);
         }
 
         private static void AddEdge(
