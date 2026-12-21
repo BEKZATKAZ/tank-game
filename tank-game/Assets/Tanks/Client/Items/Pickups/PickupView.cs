@@ -21,7 +21,6 @@ namespace Tanks.Client.Items.Pickups
 
         public ITransform IconTransform { get; private set; }
         public ITransform GlowTransform { get; private set; }
-        public MaterialPropertyBlock IconBlock { get; private set; }
 
         private readonly IClientItemDatabase _database;
         private float _elapsedSinceReset;
@@ -36,8 +35,6 @@ namespace Tanks.Client.Items.Pickups
             }
 
             GlowRenderer.color = config.AccentColor;
-            IconRenderer.SetPropertyBlock(IconBlock);
-
             IconRenderer.sprite = config.Icon;
             _elapsedSinceReset = 0;
         }
@@ -54,9 +51,6 @@ namespace Tanks.Client.Items.Pickups
 
             IconTransform.SetParent(Transform, keepWorldPosition: false);
             GlowTransform.SetParent(Transform, keepWorldPosition: false);
-
-            IconBlock = new MaterialPropertyBlock();
-            IconRenderer.GetPropertyBlock(IconBlock);
 
             Behaviour.RegisterMessageHandler(this);
             OnDisable();
@@ -79,8 +73,7 @@ namespace Tanks.Client.Items.Pickups
             _elapsedSinceReset += deltaTime;
             float alpha = math.saturate(_elapsedSinceReset);
 
-            IconBlock.SetFloat("_Brightness", math.lerp(10, 1, alpha));
-            IconRenderer.SetPropertyBlock(IconBlock);
+            IconRenderer.color = new Color(alpha, 1, 1, 1);
             GlowRenderer.intensity = math.lerp(8, 4, alpha);
         }
     }
