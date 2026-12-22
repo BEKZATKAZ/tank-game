@@ -26,6 +26,7 @@ void EntityOutline_float(
     float3 In,
     float2 UV,
     UnityTexture2D MainTex,
+    float2 TexelSize,
     float3 OutlineColor,
     float OutlineWidth,
     out float4 Out)
@@ -36,7 +37,7 @@ void EntityOutline_float(
         UV
     );
 
-    float2 offset = MainTex.texelSize.xy * OutlineWidth;
+    float2 offset = TexelSize * OutlineWidth;
     float uvOutline = SampleUVOutline(UV, offset) * color.a;
     float sideOutline = 0;
 

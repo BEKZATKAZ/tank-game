@@ -185,6 +185,9 @@
         },
         {
             "m_Id": "0a170d84d051422395b481bdc321efe2"
+        },
+        {
+            "m_Id": "513ba8de986a43099a796de31b7d1a39"
         }
     ],
     "m_GroupDatas": [],
@@ -384,6 +387,20 @@
                     "m_Id": "7ec5b2b69eb14a91b4301afb63850b6c"
                 },
                 "m_SlotId": 1
+            }
+        },
+        {
+            "m_OutputSlot": {
+                "m_Node": {
+                    "m_Id": "513ba8de986a43099a796de31b7d1a39"
+                },
+                "m_SlotId": 0
+            },
+            "m_InputSlot": {
+                "m_Node": {
+                    "m_Id": "33a0184c506a4ae897e2c15f0d71a30e"
+                },
+                "m_SlotId": 6
             }
         },
         {
@@ -1765,6 +1782,9 @@
             "m_Id": "5de6c9d1d1c94f679b72fc2ddce4aaae"
         },
         {
+            "m_Id": "f8fe1acf396f48cfabefd6f7bd901535"
+        },
+        {
             "m_Id": "4273a4bf02eb4b4d82ca32ed8f74b20b"
         },
         {
@@ -2169,6 +2189,42 @@
         "w": 0.0
     },
     "m_LiteralMode": false
+}
+
+{
+    "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.PropertyNode",
+    "m_ObjectId": "513ba8de986a43099a796de31b7d1a39",
+    "m_Group": {
+        "m_Id": ""
+    },
+    "m_Name": "Property",
+    "m_DrawState": {
+        "m_Expanded": true,
+        "m_Position": {
+            "serializedVersion": "2",
+            "x": 8.79998779296875,
+            "y": 418.4000244140625,
+            "width": 126.4000244140625,
+            "height": 33.5999755859375
+        }
+    },
+    "m_Slots": [
+        {
+            "m_Id": "dae5a6a45c4c4630b032c018d5ad14ef"
+        }
+    ],
+    "synonyms": [],
+    "m_Precision": 0,
+    "m_PreviewExpanded": true,
+    "m_DismissedVersion": 0,
+    "m_PreviewMode": 0,
+    "m_CustomColors": {
+        "m_SerializableColors": []
+    },
+    "m_Property": {
+        "m_Id": "3b36c24f90e4403aa3409d69e458d0e4"
+    }
 }
 
 {
@@ -2859,10 +2915,10 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": -7.199989318847656,
-            "y": 418.3999938964844,
-            "width": 142.39996337890625,
-            "height": 33.5999755859375
+            "x": -7.20001220703125,
+            "y": 452.0,
+            "width": 142.4000244140625,
+            "height": 33.60003662109375
         }
     },
     "m_Slots": [
@@ -3591,10 +3647,10 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": -7.199989318847656,
-            "y": 451.9999694824219,
-            "width": 142.39996337890625,
-            "height": 33.600067138671875
+            "x": -7.20001220703125,
+            "y": 485.60003662109375,
+            "width": 142.4000244140625,
+            "height": 33.5999755859375
         }
     },
     "m_Slots": [
@@ -4582,6 +4638,29 @@
 
 {
     "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.Vector2MaterialSlot",
+    "m_ObjectId": "dae5a6a45c4c4630b032c018d5ad14ef",
+    "m_Id": 0,
+    "m_DisplayName": "TexelSize",
+    "m_SlotType": 1,
+    "m_Hidden": false,
+    "m_HideConnector": false,
+    "m_ShaderOutputName": "Out",
+    "m_StageCapability": 3,
+    "m_CustomBinding": "",
+    "m_Value": {
+        "x": 0.0,
+        "y": 0.0
+    },
+    "m_DefaultValue": {
+        "x": 0.0,
+        "y": 0.0
+    },
+    "m_Labels": []
+}
+
+{
+    "m_SGVersion": 0,
     "m_Type": "UnityEditor.ShaderGraph.UVNode",
     "m_ObjectId": "dcf37876ba464bc2963ac1e1412ea841",
     "m_Group": {
@@ -4830,6 +4909,29 @@
         "m_SerializableColors": []
     },
     "m_OutputChannel": 0
+}
+
+{
+    "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.Vector2MaterialSlot",
+    "m_ObjectId": "f8fe1acf396f48cfabefd6f7bd901535",
+    "m_Id": 6,
+    "m_DisplayName": "TexelSize",
+    "m_SlotType": 0,
+    "m_Hidden": false,
+    "m_HideConnector": false,
+    "m_ShaderOutputName": "TexelSize",
+    "m_StageCapability": 3,
+    "m_CustomBinding": "",
+    "m_Value": {
+        "x": 0.0,
+        "y": 0.0
+    },
+    "m_DefaultValue": {
+        "x": 0.0,
+        "y": 0.0
+    },
+    "m_Labels": []
 }
 
 {
