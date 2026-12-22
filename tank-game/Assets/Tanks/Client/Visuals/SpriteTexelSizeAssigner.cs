@@ -13,8 +13,7 @@ namespace Tanks.Client.Visuals
             MaterialPropertyBlock block = new MaterialPropertyBlock();
             renderer.GetPropertyBlock(block);
 
-            float value = 1f / sprite.pixelsPerUnit;
-            block.SetVector("_TexelSize", Vector2.one * value);
+            block.SetVector("_TexelSize", sprite.texture.texelSize);
             renderer.SetPropertyBlock(block);
         }
     }
