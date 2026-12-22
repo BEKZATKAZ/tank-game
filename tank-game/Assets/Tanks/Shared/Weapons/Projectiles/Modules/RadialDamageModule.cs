@@ -64,6 +64,9 @@ namespace Tanks.Shared.Weapons.Projectiles.Modules
                     float2 direction = point - center;
                     float length = math.length(direction);
 
+                    // Check within a smaller radius to prevent too sensitive damage prediction
+                    if (IsServer == false && length > Radius * 0.75f) continue;
+
                     if (length > Radius) continue;
                     if (length > math.EPSILON &&
                         Physics2D.Raycast(center, direction / length, length, 1).collider)
