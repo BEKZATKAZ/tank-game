@@ -7,6 +7,8 @@ namespace Tanks.Audio
 {
     public interface IAudioPlayer
     {
+        GameObject Default { get; }
+
         void SetDefault(ITransform target);
         void PlayOneShot(string path, float2 position = default);
         void PlayOneShotAttached(
