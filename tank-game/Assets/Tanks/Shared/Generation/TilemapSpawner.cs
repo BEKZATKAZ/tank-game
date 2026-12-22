@@ -21,13 +21,8 @@ namespace Tanks.Shared.Generation
     [RequireComponent(typeof(Tilemap), typeof(Grid), typeof(TilemapCollider2D))]
     public sealed class TilemapSpawner : MonoBehaviour
     {
-        [Required]
-        [SerializeField]
-        private TilemapThemeConfig _config;
-
-        [Required]
-        [SerializeField]
-        private SpriteRenderer _backgroundRenderer;
+        [SerializeField, Required] private TilemapThemeConfig _config;
+        [SerializeField, Required] private SpriteRenderer _backgroundRenderer;
 
         [Inject] private readonly IMazeGenerator _mazeGenerator;
         [Inject] private readonly ITilemapGenerator _tilemapGenerator;
@@ -150,6 +145,12 @@ namespace Tanks.Shared.Generation
         private void Awake()
         {
             Tilemap = GetComponent<Tilemap>();
+        }
+
+        private void Start()
+        {
+            if (TryGetComponent(out TilemapRenderer renderer) == false) return;
+            renderer.chunkSize = new Vector3Int(64, 64, 64);
         }
 
         private void OnDestroy()

@@ -2048,6 +2048,7 @@ GameObject:
   - component: {fileID: 1563795408}
   - component: {fileID: 1563795411}
   - component: {fileID: 1563795407}
+  - component: {fileID: 1563795412}
   m_Layer: 0
   m_Name: Tilemap
   m_TagString: Untagged
@@ -2256,6 +2257,17 @@ TilemapRenderer:
   m_SortOrder: 0
   m_Mode: 0
   m_DetectChunkCullingBounds: 0
+--- !u!1652712579 &1563795412
+MultiplayerRolesData:
+  m_ObjectHideFlags: 2
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1563795402}
+  m_GameObjectRolesMask: 3
+  m_ComponentsRolesMasks:
+  - m_Object: {fileID: 1563795411}
+    m_RolesMask: 1
 --- !u!1 &1622637408
 GameObject:
   m_ObjectHideFlags: 0
